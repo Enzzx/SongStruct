@@ -93,19 +93,18 @@ export function ProgressionPlayer({
     .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
   return (
-    <section className="my-6 rounded-2xl border p-4 sm:p-5 space-y-4 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <section className="my-6 rounded-xl border p-4 sm:p-5 space-y-4 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="text-xs uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
             {title}
           </span>
           <h3 className="font-serif text-xl font-bold mt-0.5">{prog.name}</h3>
-          <div className="flex flex-wrap items-center gap-2 mt-1">
-            {prog.subtitle && (
-              <span className="font-mono text-xs opacity-75">{prog.subtitle}</span>
-            )}
+          <div className="flex flex-wrap items-center gap-2 mt-1 text-xs font-mono text-stone-500 dark:text-stone-400">
+            {prog.subtitle && <span>{prog.subtitle}</span>}
+            {prog.subtitle && prog.romanNumerals && <span>·</span>}
             {prog.romanNumerals && (
-              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-600/15 text-amber-800 dark:text-amber-300">
+              <span className="font-medium text-amber-800 dark:text-amber-400">
                 {prog.romanNumerals}
               </span>
             )}
@@ -153,7 +152,7 @@ export function ProgressionPlayer({
 
       {/* Controles de execução */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs pt-1">
-        <div className="inline-flex rounded-lg p-0.5 border border-stone-300/60 dark:border-[#3A342E]">
+        <div className="inline-flex rounded-lg p-0.5 bg-stone-900/[0.05] dark:bg-white/[0.05]">
           {(
             [
               { id: 'strum-down', label: 'Rasgueio ↓' },
@@ -164,10 +163,10 @@ export function ProgressionPlayer({
               key={m.id}
               type="button"
               onClick={() => handleModeChange(m.id)}
-              className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                 playMode === m.id
-                  ? 'bg-stone-800 text-white dark:bg-amber-600'
-                  : 'opacity-70 hover:opacity-100'
+                  ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+                  : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
               }`}
             >
               {m.label}

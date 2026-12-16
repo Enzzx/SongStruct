@@ -12,7 +12,7 @@ export function MobileHeader({
   onOpenSidebar
 }: MobileHeaderProps) {
   return (
-    <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b backdrop-blur-md bg-[#FAF8F5]/90 border-stone-200 dark:bg-[#141210]/90 dark:border-[#2D2823]">
+    <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b backdrop-blur-md bg-[#FAF8F5]/90 border-stone-200/80 dark:bg-[#13110F]/90 dark:border-white/[0.08]">
       <button
         type="button"
         onClick={onOpenSidebar}

@@ -192,41 +192,41 @@ export function ChordXRayStudio() {
   return (
     <div className="space-y-6">
       {/* Alternador de Modo */}
-      <div className="inline-flex rounded-xl p-1 border bg-[#F4F0E8] border-[#E5DDD0] dark:bg-[#191613] dark:border-[#2D2823]">
+      <div className="inline-flex rounded-lg p-0.5 bg-stone-900/[0.05] dark:bg-white/[0.05]">
         <button
           type="button"
           onClick={() => setActiveTab('explorer')}
-          className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-colors ${
+          className={`inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-md transition-colors ${
             activeTab === 'explorer'
-              ? 'bg-amber-700 dark:bg-amber-600 text-white'
-              : 'opacity-75 hover:opacity-100'
+              ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+              : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
           }`}
         >
-          <Layers className="w-4 h-4" />
-          Explorador Universal (Qualquer Acorde)
+          <Layers className="w-3.5 h-3.5" />
+          Explorador Universal
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('sandbox')}
-          className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-colors ${
+          className={`inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-md transition-colors ${
             activeTab === 'sandbox'
-              ? 'bg-amber-700 dark:bg-amber-600 text-white'
-              : 'opacity-75 hover:opacity-100'
+              ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+              : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
           }`}
         >
-          <Sliders className="w-4 h-4" />
-          Montar Livre (Sandbox)
+          <Sliders className="w-3.5 h-3.5" />
+          Montar Livre
         </button>
       </div>
 
       {activeTab === 'explorer' ? (
         <div className="space-y-5">
           {/* Painel Seletor de Tônica e Qualidade */}
-          <div className="rounded-2xl border p-4 sm:p-5 space-y-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+          <div className="rounded-xl border p-4 sm:p-5 space-y-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
             {/* 12 Tônicas */}
             <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
-                1. Escolha a Nota Fundamental (Tônica)
+              <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                1. Fundamental (Tônica)
               </div>
               <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5">
                 {CHORD_ROOTS.map((r) => (
@@ -249,10 +249,10 @@ export function ChordXRayStudio() {
             {/* Qualidades agrupadas */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-mono uppercase tracking-wider font-bold text-emerald-800 dark:text-emerald-400">
-                  2. Escolha a Qualidade / Extensão
+                <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  2. Qualidade / Extensão
                 </span>
-                <span className="font-mono text-xs opacity-75">
+                <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
                   {getChordFormulaSummary(qualityId)}
                 </span>
               </div>
@@ -297,15 +297,15 @@ export function ChordXRayStudio() {
       ) : (
         <div className="space-y-5">
           {/* Painel Superior do Sandbox */}
-          <div className="rounded-2xl border p-4 sm:p-5 space-y-4 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+          <div className="rounded-xl border p-4 sm:p-5 space-y-4 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-mono uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">
                   Construtor Manual de Acordes
-                </div>
-                <p className="text-xs sm:text-sm opacity-80">
-                  Clique no topo de uma corda para alternar entre solta (`0`) e abafada (`×`),
-                  ou clique em qualquer casa para montar seu próprio acorde e ouvir em tempo real.
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-[60ch]">
+                  Clique no topo de uma corda para alternar entre solta (0) e abafada (×),
+                  ou clique em qualquer casa para montar e ouvir em tempo real.
                 </p>
               </div>
 

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
-  Headphones,
   RotateCcw,
   Volume2,
   XCircle
@@ -157,31 +156,32 @@ export function EarTrainingWidget({
     : '';
 
   return (
-    <section className="my-6 rounded-2xl border p-4 sm:p-6 space-y-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <section className="my-6 rounded-xl border p-5 sm:p-6 space-y-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       {/* Cabeçalho */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
-            <Headphones className="w-4 h-4" />
-            <span>Treino Auditivo do Capítulo</span>
-          </div>
+          <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            Treino Auditivo
+          </span>
           <h3 className="font-serif text-xl sm:text-2xl font-bold mt-0.5">
             {preset.title ?? 'Desafio de Percepção Auditiva'}
           </h3>
           {preset.subtitle && (
-            <p className="text-sm opacity-80 mt-1">{preset.subtitle}</p>
+            <p className="text-sm text-stone-600 dark:text-stone-400 mt-1 max-w-[60ch]">
+              {preset.subtitle}
+            </p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {savedProgress && savedProgress.completedRounds > 0 && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-700/15 text-emerald-800 dark:text-emerald-300 font-semibold">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-700/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Melhor: {savedProgress.bestScore}/{savedProgress.totalQuestions}
             </span>
           )}
-          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F4EFE6] text-stone-800 dark:bg-[#26221E] dark:text-stone-200">
-            Placar: {score}/{totalQuestions}
+          <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--bg-elevated)] border border-stone-200/80 dark:border-white/[0.08] text-stone-700 dark:text-stone-200">
+            {score}/{totalQuestions}
           </span>
         </div>
       </div>

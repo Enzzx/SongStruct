@@ -97,7 +97,7 @@ export default function App() {
           totalDeepDiveCount={totalDeepDiveCount}
         />
 
-        <main className="flex-1 min-w-0 px-5 sm:px-10 py-8 sm:py-12">
+        <main className="flex-1 min-w-0 px-5 sm:px-10 lg:px-14 py-8 sm:py-12">
           <div className="max-w-[820px] mx-auto">
             {activeChapter && (
               <ChapterRenderer
@@ -144,14 +144,17 @@ export default function App() {
             )}
 
             {route.kind === 'tool' && route.toolId === 'metronome' && (
-              <div className="space-y-6">
-                <header className="pb-5 border-b border-stone-300/50 dark:border-[#332D27]">
-                  <h1 className="font-serif text-3xl font-bold mb-2">
+              <div className="space-y-8">
+                <header className="pb-6 border-b border-stone-200/80 dark:border-white/[0.08]">
+                  <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-2">
+                    Ferramenta
+                  </p>
+                  <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight mb-2">
                     Metrônomo de Estúdio
                   </h1>
-                  <p className="text-sm sm:text-base opacity-75">
-                    Lookahead Scheduler de alta precisão via Web Audio API com suporte a
-                    compassos simples, compostos (`6/8`, `12/8`) e ímpares (`5/4`, `7/8`).
+                  <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-[62ch]">
+                    Lookahead Scheduler de precisão via Web Audio API com compassos simples,
+                    compostos (6/8, 12/8) e ímpares (5/4, 7/8).
                   </p>
                 </header>
                 <MetronomeWidget
@@ -162,15 +165,17 @@ export default function App() {
             )}
 
             {route.kind === 'tool' && route.toolId === 'chord-xray' && (
-              <div className="space-y-6">
-                <header className="pb-5 border-b border-stone-300/50 dark:border-[#332D27]">
-                  <h1 className="font-serif text-3xl font-bold mb-2">
+              <div className="space-y-8">
+                <header className="pb-6 border-b border-stone-200/80 dark:border-white/[0.08]">
+                  <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-2">
+                    Ferramenta
+                  </p>
+                  <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight mb-2">
                     Raio-X de Acordes &amp; Construtor Livre
                   </h1>
-                  <p className="text-sm sm:text-base opacity-75">
+                  <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-[62ch]">
                     Consulte qualquer acorde nas 12 tonalidades e 18 qualidades ou monte
-                    acordes livremente nas 6 cordas com identificação harmônica e áudio em
-                    tempo real.
+                    acordes livremente nas 6 cordas com identificação harmônica em tempo real.
                   </p>
                 </header>
                 <ChordXRayStudio />
@@ -178,15 +183,17 @@ export default function App() {
             )}
 
             {route.kind === 'tool' && route.toolId === 'circle-of-fifths' && (
-              <div className="space-y-6">
-                <header className="pb-5 border-b border-stone-300/50 dark:border-[#332D27]">
-                  <h1 className="font-serif text-3xl font-bold mb-2">
+              <div className="space-y-8">
+                <header className="pb-6 border-b border-stone-200/80 dark:border-white/[0.08]">
+                  <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-2">
+                    Ferramenta
+                  </p>
+                  <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight mb-2">
                     Ciclo das Quintas &amp; Armaduras de Clave
                   </h1>
-                  <p className="text-sm sm:text-base opacity-75">
+                  <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-[62ch]">
                     Explore as 12 tonalidades maiores e relativas menores, visualize cada
-                    armadura de clave na pauta e ouça a escala e o campo harmônico completo
-                    no violão.
+                    armadura de clave na pauta e ouça a escala e o campo harmônico no violão.
                   </p>
                 </header>
                 <CircleOfFifthsWidget />

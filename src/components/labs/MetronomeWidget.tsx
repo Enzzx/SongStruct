@@ -1,4 +1,4 @@
-import { Activity, Play, Square } from 'lucide-react';
+import { Play, Square } from 'lucide-react';
 import { TIME_SIGNATURE_PRESETS } from '../../audio/MetronomeEngine';
 import { useMetronome } from '../../hooks/useMetronome';
 import type { TimeSignatureConfig } from '../../types/curriculum';
@@ -31,12 +31,9 @@ export function MetronomeWidget({
     timeSig.presetKey ?? `${timeSig.numerator}/${timeSig.denominator}`;
 
   return (
-    <div className="my-4 rounded-2xl border p-4 sm:p-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <div className="my-4 rounded-xl border p-4 sm:p-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-          <h4 className="font-serif font-bold text-base">{title}</h4>
-        </div>
+        <h4 className="font-serif font-bold text-base sm:text-lg">{title}</h4>
 
         <div className="flex items-center gap-1.5 flex-wrap">
           {Object.entries(TIME_SIGNATURE_PRESETS).map(([key, cfg]) => (

@@ -28,20 +28,18 @@ export function IntervalComparator({
   };
 
   return (
-    <div className="my-6 rounded-2xl border p-4 sm:p-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <div className="my-6 rounded-xl border p-4 sm:p-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span className="text-xs uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
-          {title}
-        </span>
+        <h4 className="font-serif font-bold text-base sm:text-lg">{title}</h4>
 
-        <div className="inline-flex rounded-lg p-0.5 border border-stone-300/60 dark:border-[#3A342E]">
+        <div className="inline-flex rounded-lg p-0.5 bg-stone-900/[0.05] dark:bg-white/[0.05]">
           <button
             type="button"
             onClick={() => setPlaybackMode('melodic')}
-            className={`text-[11px] px-2.5 py-1 rounded-md font-semibold transition-colors ${
+            className={`text-xs px-2.5 py-1 rounded-md font-medium transition-colors ${
               playbackMode === 'melodic'
-                ? 'bg-stone-800 text-white dark:bg-amber-600'
-                : 'opacity-70 hover:opacity-100'
+                ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+                : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
             }`}
           >
             Melódico (1→2)
@@ -49,10 +47,10 @@ export function IntervalComparator({
           <button
             type="button"
             onClick={() => setPlaybackMode('harmonic')}
-            className={`text-[11px] px-2.5 py-1 rounded-md font-semibold transition-colors ${
+            className={`text-xs px-2.5 py-1 rounded-md font-medium transition-colors ${
               playbackMode === 'harmonic'
-                ? 'bg-stone-800 text-white dark:bg-amber-600'
-                : 'opacity-70 hover:opacity-100'
+                ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+                : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
             }`}
           >
             Harmônico (Juntas)

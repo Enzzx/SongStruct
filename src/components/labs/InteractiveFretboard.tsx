@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, RotateCcw, SlidersHorizontal, Volume2, XCircle } from 'lucide-react';
 import { guitarSynth } from '../../audio/GuitarSynth';
 import { getIntervalLabel, getNoteInfo, noteNameToPitchClass } from '../../audio/musicTheory';
 import { TUNING_LIST, TUNINGS } from '../../data/tunings';
@@ -90,6 +90,7 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
     ...getNoteInfo(firstString.midi, false)
   }));
   const [activeFlash, setActiveFlash] = useState<string | null>(null);
+  const [showOptions, setShowOptions] = useState(false);
 
   // Estado do Quiz
   const [quizIndex, setQuizIndex] = useState(0);
@@ -241,7 +242,7 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
   };
 
   return (
-    <div className="my-6 rounded-2xl border p-4 sm:p-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <div className="my-6 rounded-xl border p-4 sm:p-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       {quizMode ? (
         <div className="mb-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -307,69 +308,33 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
       ) : (
         <div className="space-y-3 mb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
-              {preset?.title ?? `Braço Interativo (6 Cordas × ${fretCount} Trastes)`}
-            </span>
-            <button
-              type="button"
-              onClick={handlePlaySelection}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white"
-            >
-              <Volume2 className="w-3.5 h-3.5" />
-              Tocar / Dedilhar Seleção
-            </button>
-          </div>
+            <div>
+              <h4 className="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">
+                {preset?.title ?? `Braço Interativo (6 Cordas × ${fretCount} Trastes)`}
+              </h4>
+              {tuningId !== 'standard' && (
+                <span className="text-xs font-mono text-stone-500 dark:text-stone-400">
+                  Afinação: {tuning.label}
+                </span>
+              )}
+            </div>
 
-          {/* Filtros de destaque */}
-          <div className="flex flex-wrap gap-1.5">
-            {hasCustomPreset && (
-              <button
-                type="button"
-                onClick={() => setActiveFilter('custom')}
-                className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
-                  activeFilter === 'custom'
-                    ? 'bg-emerald-800 dark:bg-emerald-700 text-white'
-                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-[#282420] dark:text-stone-300 dark:hover:bg-[#332E28]'
-                }`}
-              >
-                {preset?.customPresetLabel ?? 'Foco do Capítulo'}
-              </button>
-            )}
-            {Object.entries(FILTER_PRESETS).map(([key, cfg]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActiveFilter(key)}
-                className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
-                  activeFilter === key
-                    ? 'bg-emerald-800 dark:bg-emerald-700 text-white'
-                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-[#282420] dark:text-stone-300 dark:hover:bg-[#332E28]'
-                }`}
-              >
-                {cfg.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Controles de visualização, afinação e acidentes */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg p-0.5 border border-stone-300/60 dark:border-[#3A342E]">
+              <div className="inline-flex rounded-lg p-0.5 bg-stone-900/[0.05] dark:bg-white/[0.05]">
                 {(
                   [
                     { id: 'notes', label: 'Notas' },
-                    { id: 'intervals', label: 'Intervalos' },
-                    { id: 'hz', label: 'Hz' }
+                    { id: 'intervals', label: 'Intervalos' }
                   ] as const
                 ).map((m) => (
                   <button
                     key={m.id}
                     type="button"
                     onClick={() => setDisplayMode(m.id)}
-                    className={`text-xs px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                    className={`text-xs px-2.5 py-1 rounded-md font-medium transition-colors ${
                       displayMode === m.id
-                        ? 'bg-stone-800 text-white dark:bg-amber-600'
-                        : 'opacity-70 hover:opacity-100'
+                        ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+                        : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
                     }`}
                   >
                     {m.label}
@@ -377,30 +342,107 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
                 ))}
               </div>
 
-              <label className="inline-flex items-center gap-1.5 text-xs">
-                <span className="opacity-65">Afinação:</span>
-                <select
-                  value={tuningId}
-                  onChange={(e) => setTuningId(e.target.value)}
-                  className="font-mono text-xs px-2 py-1 rounded-lg border border-stone-200 bg-stone-50 dark:border-[#3A342E] dark:bg-[#26221E] focus:outline-none"
-                >
-                  {TUNING_LIST.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
+              <button
+                type="button"
+                onClick={() => setShowOptions((v) => !v)}
+                aria-expanded={showOptions}
+                className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border transition-colors ${
+                  showOptions
+                    ? 'border-amber-700/40 bg-amber-700/10 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200'
+                    : 'border-stone-200/90 text-stone-600 hover:border-stone-400 dark:border-white/[0.1] dark:text-stone-300 dark:hover:border-white/25'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                Opções
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setUseFlats((v) => !v)}
-              className="font-mono text-xs px-2.5 py-1 rounded-lg border font-semibold border-stone-200 bg-stone-50 dark:border-[#3A342E] dark:bg-[#26221E]"
-            >
-              Notação: {useFlats ? 'Bemóis (♭)' : 'Sustenidos (♯)'}
-            </button>
+              <button
+                type="button"
+                onClick={handlePlaySelection}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                Ouvir
+              </button>
+            </div>
           </div>
+
+          {showOptions && (
+            <div className="pt-3 border-t border-stone-200/70 dark:border-white/[0.07] space-y-3">
+              {/* Filtros de destaque */}
+              <div className="flex flex-wrap gap-1.5">
+                {hasCustomPreset && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter('custom')}
+                    className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                      activeFilter === 'custom'
+                        ? 'bg-amber-700 dark:bg-amber-600 text-white'
+                        : 'bg-stone-900/[0.05] text-stone-700 hover:bg-stone-900/[0.09] dark:bg-white/[0.06] dark:text-stone-300 dark:hover:bg-white/[0.1]'
+                    }`}
+                  >
+                    {preset?.customPresetLabel ?? 'Foco do Capítulo'}
+                  </button>
+                )}
+                {Object.entries(FILTER_PRESETS).map(([key, cfg]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveFilter(key)}
+                    className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                      activeFilter === key
+                        ? 'bg-amber-700 dark:bg-amber-600 text-white'
+                        : 'bg-stone-900/[0.05] text-stone-700 hover:bg-stone-900/[0.09] dark:bg-white/[0.06] dark:text-stone-300 dark:hover:bg-white/[0.1]'
+                    }`}
+                  >
+                    {cfg.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Controles avançados: Hz, afinação e acidentes */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDisplayMode((curr) => (curr === 'hz' ? 'notes' : 'hz'))
+                    }
+                    className={`font-mono px-2.5 py-1 rounded-lg border transition-colors ${
+                      displayMode === 'hz'
+                        ? 'border-amber-700 bg-amber-700 text-white'
+                        : 'border-stone-200/90 text-stone-600 dark:border-white/[0.1] dark:text-stone-300'
+                    }`}
+                  >
+                    Mostrar Hz
+                  </button>
+
+                  <label className="inline-flex items-center gap-1.5">
+                    <span className="text-stone-500 dark:text-stone-400">Afinação:</span>
+                    <select
+                      value={tuningId}
+                      onChange={(e) => setTuningId(e.target.value)}
+                      className="font-mono text-xs px-2 py-1 rounded-lg border border-stone-200/90 bg-[var(--bg-elevated)] dark:border-white/[0.1] focus:outline-none"
+                    >
+                      {TUNING_LIST.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setUseFlats((v) => !v)}
+                  className="font-mono text-xs px-2.5 py-1 rounded-lg border border-stone-200/90 bg-[var(--bg-elevated)] dark:border-white/[0.1]"
+                >
+                  Notação: {useFlats ? 'Bemóis (♭)' : 'Sustenidos (♯)'}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -506,36 +548,22 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
 
       {/* Barra de inspeção ao vivo */}
       {!quizMode && (
-        <div className="mt-4 pt-3 border-t border-stone-200 dark:border-[#332D27] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div className="flex flex-wrap items-center gap-4">
-            <div>
-              <span className="opacity-60 mr-1.5">Nota:</span>
-              <strong className="font-serif text-base">
-                {inspected.pt}{' '}
-                <span className="font-mono text-amber-700 dark:text-amber-400">
-                  ({inspected.fullCipher})
-                </span>
-              </strong>
-            </div>
-            <div>
-              <span className="opacity-60 mr-1.5">Posição:</span>
-              <strong className="font-mono">
-                {inspected.stringNum}ª corda • {inspected.fret === 0 ? 'Solta' : `Casa ${inspected.fret}`}
-              </strong>
-            </div>
-            <div>
-              <span className="opacity-60 mr-1.5">Frequência:</span>
-              <strong className="font-mono text-emerald-800 dark:text-emerald-400">
-                {inspected.freq.toFixed(1)} Hz
-              </strong>
-            </div>
-            <div>
-              <span className="opacity-60 mr-1.5">Grau:</span>
-              <strong className="font-mono">
-                {getIntervalLabel(inspected.pitchClass, activeRootPitchClass)}
-              </strong>
-            </div>
-          </div>
+        <div className="mt-4 pt-3 border-t border-stone-200/70 dark:border-white/[0.07] flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
+          <span>
+            <strong className="font-serif text-sm text-stone-900 dark:text-stone-100">
+              {inspected.pt}
+            </strong>{' '}
+            <span className="font-mono text-amber-700 dark:text-amber-400">
+              ({inspected.fullCipher})
+            </span>
+          </span>
+          <span className="font-mono">
+            {inspected.stringNum}ª corda · {inspected.fret === 0 ? 'Solta' : `Casa ${inspected.fret}`}
+          </span>
+          <span className="font-mono">{inspected.freq.toFixed(1)} Hz</span>
+          <span className="font-mono">
+            Grau {getIntervalLabel(inspected.pitchClass, activeRootPitchClass)}
+          </span>
         </div>
       )}
     </div>

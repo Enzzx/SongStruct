@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Compass, Disc3 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { DOSSIERS } from '../../data/dossiers';
 import { CHAPTER_BY_ID } from '../../data/volumes';
 
@@ -18,22 +18,20 @@ export function DossiersIndexPage({
 }: DossiersIndexPageProps) {
   return (
     <div className="space-y-8">
-      <header className="pb-6 border-b border-stone-300/60 dark:border-[#332D27]">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-400 font-bold mb-2">
-          <Compass className="w-4 h-4" />
-          <span>Laboratórios de Estilo</span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+      <header className="pb-6 border-b border-stone-200/80 dark:border-white/[0.08] space-y-2">
+        <p className="text-xs font-mono text-stone-500 dark:text-stone-400">
+          Laboratórios de Estilo
+        </p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
           Dossiês de Gênero
         </h1>
-        <p className="text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
-          Mini-monografias interativas mostrando como teoria, afinações e ritmo ganham vida
-          em estilos reais — com linhagem histórica, anatomia de faixas, braço virtual e
-          exercícios cruzados com os Volumes.
+        <p className="max-w-[66ch] text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-400">
+          Estudos práticos mostrando como harmonia, afinações e ritmo operam em estilos reais —
+          com linhagem histórica, anatomia de faixas e laboratório sonoro.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-5">
+      <div className="grid grid-cols-1 gap-4">
         {DOSSIERS.map((dossier) => {
           const totalItems = dossier.exercises.reduce(
             (sum, ex) => sum + ex.practiceChecklist.length,
@@ -47,59 +45,56 @@ export function DossiersIndexPage({
           const completedExercises = dossier.exercises.filter(
             (ex) => getExerciseCompletion(ex.id, ex.practiceChecklist.length).isComplete
           ).length;
+          const allDone =
+            dossier.exercises.length > 0 && completedExercises === dossier.exercises.length;
 
           return (
             <article
               key={dossier.id}
-              className="rounded-2xl border p-5 sm:p-6 space-y-4 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]"
+              className="rounded-xl border p-5 sm:p-6 space-y-4 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-amber-700/15 text-amber-800 dark:text-amber-300">
-                      {dossier.difficultyRange}
-                    </span>
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-700 dark:bg-[#26221E] dark:text-stone-300">
-                      {dossier.era}
-                    </span>
+                <div className="space-y-1 max-w-[62ch]">
+                  <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
+                    {dossier.difficultyRange} · {dossier.era}
                   </div>
-                  <h2 className="font-serif text-2xl font-bold">{dossier.name}</h2>
-                  <p className="text-sm opacity-85 leading-relaxed">{dossier.tagline}</p>
+                  <h2 className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-100">
+                    {dossier.name}
+                  </h2>
+                  <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                    {dossier.tagline}
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-xl bg-[#F4EFE6] text-stone-800 dark:bg-[#26221E] dark:text-stone-200">
-                  {completedExercises === dossier.exercises.length &&
-                  dossier.exercises.length > 0 ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  ) : (
-                    <Disc3 className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-                  )}
+                <div
+                  className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md ${
+                    allDone
+                      ? 'bg-emerald-700/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300'
+                      : 'text-stone-500 dark:text-stone-400'
+                  }`}
+                >
+                  {allDone && <CheckCircle2 className="w-3.5 h-3.5" />}
                   <span>
                     {completedExercises}/{dossier.exercises.length} desafios ({doneItems}/
-                    {totalItems} itens)
+                    {totalItems})
                   </span>
                 </div>
               </div>
 
-              {/* Resumo do DNA Teórico */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {dossier.theoreticalDNA.slice(0, 4).map((dna) => (
-                  <div
-                    key={dna.title}
-                    className="p-3 rounded-xl border bg-[#FAF8F5] border-stone-200 dark:bg-[#24201C] dark:border-[#332D27]"
-                  >
-                    <div className="font-semibold text-xs sm:text-sm mb-0.5">
-                      {dna.title}
-                    </div>
-                    <p className="text-xs opacity-75 line-clamp-2">{dna.summary}</p>
-                  </div>
+              {/* Pilares do DNA Teórico em linha limpa */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
+                {dossier.theoreticalDNA.slice(0, 4).map((dna, idx) => (
+                  <span key={dna.title} className="inline-flex items-center gap-2">
+                    {idx > 0 && <span className="opacity-40">·</span>}
+                    <span>{dna.title}</span>
+                  </span>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200 dark:border-[#332D27]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-200/70 dark:border-white/[0.07]">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-mono uppercase opacity-60 mr-1">
-                    Pontes:
+                  <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400 mr-1">
+                    Pré-requisitos:
                   </span>
                   {dossier.prerequisiteChapterIds.slice(0, 4).map((chId) => {
                     const ch = CHAPTER_BY_ID[chId];
@@ -108,7 +103,7 @@ export function DossiersIndexPage({
                         key={chId}
                         type="button"
                         onClick={() => onSelectChapter(chId)}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded border border-stone-200 hover:border-amber-700 dark:border-[#3A342E] dark:hover:border-amber-500"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-stone-200/80 text-stone-600 hover:border-amber-700/50 hover:text-stone-900 dark:border-white/[0.08] dark:text-stone-300 dark:hover:border-amber-500/50 transition-colors"
                       >
                         {ch ? ch.code : chId}
                       </button>
@@ -119,10 +114,10 @@ export function DossiersIndexPage({
                 <button
                   type="button"
                   onClick={() => onSelectDossier(dossier.id)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 transition-colors"
                 >
-                  Abrir Dossiê
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  Explorar dossiê
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </article>

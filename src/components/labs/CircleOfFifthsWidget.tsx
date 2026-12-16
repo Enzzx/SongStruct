@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CircleDot, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { guitarSynth } from '../../audio/GuitarSynth';
 import {
   CIRCLE_OF_FIFTHS_KEYS,
@@ -127,16 +127,13 @@ export function CircleOfFifthsWidget({ preset }: CircleOfFifthsWidgetProps) {
     selectedKey.accidentalType === 'sharp' ? TREBLE_SHARP_Y : TREBLE_FLAT_Y;
 
   return (
-    <section className="my-6 rounded-2xl border p-4 sm:p-6 space-y-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <section className="my-6 rounded-xl border p-4 sm:p-6 space-y-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <CircleDot className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-          <h3 className="font-serif font-bold text-lg sm:text-xl">
-            {preset?.title ?? 'Ciclo das Quintas & Armaduras de Clave'}
-          </h3>
-        </div>
-        <div className="text-xs font-mono opacity-75">
-          Sentido horário: +1♯ (quintas) • Anti-horário: +1♭ (quartas)
+        <h3 className="font-serif font-bold text-lg sm:text-xl">
+          {preset?.title ?? 'Ciclo das Quintas & Armaduras de Clave'}
+        </h3>
+        <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
+          Horário: +1♯ (quintas) · Anti-horário: +1♭ (quartas)
         </div>
       </div>
 

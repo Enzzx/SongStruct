@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Layers, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { guitarSynth } from '../../audio/GuitarSynth';
 import { getNoteInfo } from '../../audio/musicTheory';
 import { TUNINGS } from '../../data/tunings';
@@ -67,14 +67,11 @@ export function ChordXRay({
   const fretGap = 38;
 
   return (
-    <div className="my-6 rounded-2xl border p-4 sm:p-5 bg-white border-stone-200 shadow-sm dark:bg-[#1E1B18] dark:border-[#332D27]">
+    <div className="my-6 rounded-xl border p-4 sm:p-5 bg-[var(--bg-surface)] border-stone-200/80 dark:border-white/[0.08]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2">
-          <Layers className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-          <h4 className="font-serif font-bold text-base sm:text-lg">{title}</h4>
-        </div>
+        <h4 className="font-serif font-bold text-base sm:text-lg">{title}</h4>
 
-        <div className="inline-flex rounded-lg p-0.5 border border-stone-300/60 dark:border-[#3A342E]">
+        <div className="inline-flex rounded-lg p-0.5 bg-stone-900/[0.05] dark:bg-white/[0.05]">
           {(
             [
               { id: 'role', label: 'Funções' },
@@ -86,10 +83,10 @@ export function ChordXRay({
               key={mode.id}
               type="button"
               onClick={() => setLabelMode(mode.id)}
-              className={`text-xs px-2.5 py-1 rounded-md font-semibold transition-colors ${
+              className={`text-xs px-2.5 py-1 rounded-md font-medium transition-colors ${
                 labelMode === mode.id
-                  ? 'bg-stone-800 text-white dark:bg-amber-600'
-                  : 'opacity-70 hover:opacity-100'
+                  ? 'bg-white text-stone-900 shadow-xs dark:bg-white/10 dark:text-stone-100'
+                  : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
               }`}
             >
               {mode.label}
