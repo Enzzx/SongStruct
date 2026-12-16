@@ -48,3 +48,39 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* Estilização do player alphaTab (cursor, seleção A-B e destaque de notas) */
+.at-surface .at-cursor-bar {
+  background: rgba(180, 83, 9, 0.14);
+}
+
+.dark .at-surface .at-cursor-bar {
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.at-surface .at-cursor-beat {
+  background: #B45309;
+  width: 2px;
+}
+
+.dark .at-surface .at-cursor-beat {
+  background: #F59E0B;
+}
+
+.at-surface .at-selection div {
+  background: rgba(180, 83, 9, 0.18);
+}
+
+.dark .at-surface .at-selection div {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.at-surface .at-highlight * {
+  fill: #B45309;
+  stroke: #B45309;
+}
+
+.dark .at-surface .at-highlight * {
+  fill: #F59E0B;
+  stroke: #F59E0B;
+}

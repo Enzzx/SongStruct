@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DOSSIER_BY_ID } from '../data/dossiers';
+import { REAL_SONG_BY_ID, SONG_BY_ID } from '../data/songs';
 import { CHAPTER_BY_ID } from '../data/volumes';
 
 export type AppRoute =
   | { kind: 'chapter'; chapterId: string }
   | { kind: 'dossiers-index' }
   | { kind: 'dossier'; dossierId: string }
+  | { kind: 'songs-index' }
+  | { kind: 'song'; songId: string }
   | { kind: 'dictionary'; termId?: string }
   | { kind: 'tool'; toolId: 'metronome' | 'chord-xray' | 'circle-of-fifths' };
 
@@ -24,6 +27,18 @@ export function parseHashToRoute(hash: string): AppRoute {
       return { kind: 'dossier', dossierId: parts[1] };
     }
     return { kind: 'dossiers-index' };
+  }
+  if (head === 'musicas') {
+    return { kind: 'songs-index' };
+  }
+  if (head === 'musica') {
+    if (parts[1] === 'local') {
+      return { kind: 'song', songId: 'local' };
+    }
+    if (parts[1] && (parts[1] in SONG_BY_ID || parts[1] in REAL_SONG_BY_ID)) {
+      return { kind: 'song', songId: parts[1] };
+    }
+    return { kind: 'songs-index' };
   }
   if (head === 'dicionario') {
     return { kind: 'dictionary', termId: parts[1] };
@@ -60,6 +75,10 @@ export function routeToHash(route: AppRoute): string {
       return '#/dossies';
     case 'dossier':
       return `#/dossie/${route.dossierId}`;
+    case 'songs-index':
+      return '#/musicas';
+    case 'song':
+      return `#/musica/${route.songId}`;
     case 'dictionary':
       return route.termId ? `#/dicionario/${route.termId}` : '#/dicionario';
     case 'tool':

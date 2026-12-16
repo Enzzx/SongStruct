@@ -16,6 +16,7 @@ interface StoredProgress {
   sidebarTrackMode: SidebarTrackMode;
   completedChecklist: Record<string, boolean>;
   completedChapters: string[];
+  completedSongs: string[];
   completedEarTraining: Record<string, EarTrainingCompletion>;
 }
 
@@ -26,6 +27,7 @@ const DEFAULT_PROGRESS: StoredProgress = {
   sidebarTrackMode: 'complete',
   completedChecklist: {},
   completedChapters: [],
+  completedSongs: [],
   completedEarTraining: {}
 };
 
@@ -43,6 +45,7 @@ function readInitialProgress(): StoredProgress {
 
     const rawChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
     const migratedChapters = Array.from(new Set(rawChapters.map(migrateLegacyChapterId)));
+    const completedSongs = Array.isArray(parsed.completedSongs) ? parsed.completedSongs : [];
 
     const rawEar =
       parsed.completedEarTraining && typeof parsed.completedEarTraining === 'object'
@@ -62,6 +65,7 @@ function readInitialProgress(): StoredProgress {
           ? parsed.completedChecklist
           : {},
       completedChapters: migratedChapters,
+      completedSongs,
       completedEarTraining: migratedEar
     };
   } catch {
@@ -147,6 +151,23 @@ export function useLocalProgress() {
     [progress.completedChapters]
   );
 
+  const toggleSongCompleted = useCallback((songId: string) => {
+    setProgress((prev) => {
+      const exists = prev.completedSongs.includes(songId);
+      return {
+        ...prev,
+        completedSongs: exists
+          ? prev.completedSongs.filter((id) => id !== songId)
+          : [...prev.completedSongs, songId]
+      };
+    });
+  }, []);
+
+  const isSongCompleted = useCallback(
+    (songId: string) => progress.completedSongs.includes(songId),
+    [progress.completedSongs]
+  );
+
   const recordEarTrainingResult = useCallback(
     (presetId: string, score: number, totalQuestions: number) => {
       setProgress((prev) => {
@@ -212,6 +233,10 @@ export function useLocalProgress() {
     getExerciseCompletion,
     toggleChapterCompleted,
     isChapterCompleted,
+    toggleSongCompleted,
+    isSongCompleted,
+    completedSongs: progress.completedSongs,
+    completedSongsCount: progress.completedSongs.length,
     recordEarTrainingResult,
     getEarTrainingProgress,
     isEarTrainingCompleted,

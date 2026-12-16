@@ -76,11 +76,9 @@ export const FOLK_POP_DOSSIER: GenreDossier = {
   id: 'folk-pop',
   name: 'Folk & Pop Acústico',
   tagline:
-    'A arte de transformar tríades simples, dedos-pivô, baixos caminhantes e ligados sutis em canções memoráveis ao violão.',
+    'Como transformar tríades simples, dedos-pivô, baixos caminhantes e ligados sutis em canções inteiras com apenas um violão.',
   era: 'Anos 1960 – Presente',
   difficultyRange: 'Iniciante → Intermediário',
-  overview:
-    'O Folk e o Pop Acústico são o laboratório perfeito para consolidar tudo o que construímos nos **Volumes 1 a 5**: mostram na prática que você não precisa de dezenas de cifras raras para emocionar, desde que controle o pêndulo da mão direita, os ornamentos sutis dentro dos acordes abertos e a condução melódica do polegar.\n\nHistoricamente, o ressurgimento do violão folk nos anos 1960 transformou o instrumento de acompanhamento de estúdio em voz principal das canções de protesto e autorais — primeiro através das tríades diretas e {{term:hammer-on|hammer-ons}} rítmicos de Bob Dylan e Neil Young, depois pela explosão polifônica do {{term:fingerpicking}} britânico e das {{term:afinacao-aberta|afinações abertas}} de Joni Mitchell.\n\nNo campo harmônico, bandas como os Beatles provaram que é possível inserir {{term:inversao|inversões}} elegantes (`C → G/B → Am`), acordes suspensos e toques de {{term:emprestimo-modal}} (`iv` menor) mantendo o som completamente acessível e cantável.',
   prerequisiteChapterIds: [
     'vol-01-core',
     'vol-02-core',
@@ -88,262 +86,133 @@ export const FOLK_POP_DOSSIER: GenreDossier = {
     'vol-04-core',
     'vol-05-core'
   ],
-  theoreticalDNA: [
-    {
-      title: 'Tríades Diatônicas Ornamentadas (add9 / sus2 / sus4)',
-      summary:
-        'Em vez de tocar blocos estáticos, o violão folk levanta e martela dedos isolados dentro de C, G e D para criar pequenas melodias internas.',
-      linkedChapterId: 'vol-03-core'
-    },
-    {
-      title: 'Baixos Melódicos & Inversões',
-      summary:
-        'Conecta acordes da tonalidade (I → V/3ª → vi → IV) usando inversões como G/B e D/F♯ para que o polegar desenhe uma escala contínua.',
-      linkedChapterId: 'vol-03-inversoes-triades'
-    },
-    {
-      title: 'Capotraste & Afinação DADGAD',
-      summary:
-        'Eleva a tessitura do violão para acomodar a voz ou reorganiza as cordas soltas em Dsus4 para dedilhados hipnóticos.',
-      linkedChapterId: 'vol-05-core'
-    },
-    {
-      title: 'Empréstimo Modal Acessível (IV → iv → I)',
-      summary:
-        'Introduz o acorde menor no 4º grau (ex: Fm dentro de Dó Maior) como assinatura emocional imediata em refrões pop.',
-      linkedChapterId: 'vol-09-core'
-    }
+  definingTraits: [
+    'Privilegia {{term:triade|tríades}} abertas ornamentadas (add9, sus2, sus4) em vez de pestanas fechadas ou extensões de jazz.',
+    'Trata o braço direito em pêndulo contínuo ou {{term:fingerpicking}} alternado como o "baterista" invisível da canção.',
+    'Usa {{term:inversao|inversões}} simples (`G/B`, `D/F♯`) para que o polegar desenhe uma linha melódica contínua entre os acordes.',
+    'Emprega o capotraste e {{term:afinacao-aberta|afinações abertas}} (`DADGAD`, `Drop D`) para manter cordas soltas ressoando em qualquer tonalidade.'
   ],
-  pioneersAndInfluences: [
+  blocks: [
     {
-      artist: 'Bob Dylan & Neil Young',
-      period: '1962–1979',
-      roleInGenre: 'Narrativa lírica sobre tríades diatônicas, hammer-ons e dinâmica de palheta',
-      theoreticalImpact:
-        'Consolidaram o uso de {{term:campo-harmonico|I–IV–V–vi}} abertos com {{term:hammer-on|hammer-ons}} rítmicos na 4ª e 3ª cordas (especialmente em G, C e D) e controle de {{term:dinamica}} alternando baixos destacados com rasgueios cheios.',
-      keyTracks: [
-        {
-          title: 'Blowin’ in the Wind (Bob Dylan)',
-          year: 1963,
-          whatToListenFor:
-            'Economia absoluta em 3 acordes (I–IV–V) com levada constante em pêndulo e clareza vocal.'
-        },
-        {
-          title: 'Harvest Moon / Heart of Gold (Neil Young)',
-          year: 1972,
-          whatToListenFor:
-            'Ataque firme no baixo antes da batida aberta (bass-strum) e uso de D6/Em7 com cordas soltas.'
-        }
+      type: 'section-heading',
+      eraTag: 'Ato I · Início dos anos 1960',
+      title: 'Da Orquestra de Estúdio para a Palavra Nua e o Violão',
+      subtitle:
+        'Por que três acordes abertos bem pulsados bastaram para tirar a canção popular da sala de baile.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'No final dos anos 1950, a música pop norte-americana era produzida de cima para baixo: grandes estúdios, arranjos de cordas, cantores de *crooner* e compositores profissionais trabalhando em escritórios. O ressurgimento folk de Greenwich Village rompeu exatamente com essa opulência artificial. Jovens como Bob Dylan não queriam esconder a letra atrás de uma orquestra; precisavam de um instrumento portátil que sustentasse minutos inteiros de narrativa poética sem soar monótono.',
+        'Musicalmente, isso gerou um paradoxo fértil que consolida tudo o que vemos nos Volumes 1 a 5: como segurar a atenção do ouvinte usando apenas {{term:campo-harmonico|I, IV, V e vi}}? A resposta veio da mão direita e dos micro-movimentos internos da mão esquerda. Em vez de bater blocos estáticos, Bob Dylan e Neil Young usavam um pêndulo contínuo em `4/4`, alternando um ataque isolado no bordão (o baixo do acorde) com o rasgueio aberto nas primas — e inserindo {{term:hammer-on|hammer-ons}} rítmicos na 4ª e 3ª cordas dentro de `G`, `C` e `D` para criar a ilusão de contraponto.'
       ]
     },
     {
-      artist: 'Joni Mitchell',
-      period: '1968–1976',
-      roleInGenre: 'Revolucionária das afinações abertas e acordes suspensos/quartais',
-      theoreticalImpact:
-        'Usou mais de cinquenta {{term:afinacao-aberta|afinações alternativas}} (`Open D`, `Open G`, `C–G–D–F–A–D`) para fugir das tríades óbvias do violão, gerando {{term:acorde-suspenso|acordes suspensos}} e extensões de 9ª/11ª impossíveis na afinação padrão.',
-      keyTracks: [
-        {
-          title: 'Big Yellow Taxi',
-          year: 1970,
-          whatToListenFor:
-            'Afinação aberta em Mi Maior (E–B–E–G♯–B–E) com pestanas retas e síncope percussiva brilhante.'
-        },
-        {
-          title: 'A Case of You',
-          year: 1971,
-          whatToListenFor:
-            'Textura etérea de dulcimer e violão destacando quartas, nonas e baixos em movimento oblíquo.'
-        }
+      type: 'listening-cue',
+      artist: 'Neil Young',
+      track: 'Harvest Moon',
+      year: 1992,
+      keyAndMeter: 'Ré Maior (Drop D) · 4/4 fluido',
+      whatToNotice:
+        'Abaixe apenas a 6ª corda para Ré ({{term:afinacao-aberta|Drop D}}). Ao manter o bordão `D2` solto ressoando sob `Em7/D → A7sus4/D → D`, três acordes simples ganham peso quase sinfônico sem exigir uma única pestana difícil.',
+      linkedChapterId: 'vol-01-timbre-afinacoes',
+      audioConcept: {
+        label: 'Ouvir pedal Drop D (Em7/D → A7sus4/D → D)',
+        bpm: 80,
+        midiChords: [
+          { label: 'Em7/D', midiNotes: [38, 47, 50, 55, 59, 64] },
+          { label: 'A7sus4/D', midiNotes: [38, 45, 50, 55, 57, 64] },
+          { label: 'D', midiNotes: [38, 45, 50, 57, 62, 66] }
+        ]
+      }
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Para que o pêndulo da mão direita respire com naturalidade, o braço precisa oscilar como um metrônomo mecânico em colcheias (baixo–cima), acentuando o tempo 1 e deixando o ataque mais leve nos tempos intermediários. Experimente ajustar o metrônomo abaixo entre 84 e 96 BPM e mantenha o antebraço constante mesmo quando alguma colcheia não encostar nas cordas.'
       ]
     },
     {
-      artist: 'Nick Drake & Bert Jansch',
-      period: '1965–1972',
-      roleInGenre: 'Mestres do fingerpicking polifônico e da afinação DADGAD',
-      theoreticalImpact:
-        'Fundiram o {{term:fingerpicking}} britânico com {{term:afinacao-aberta|DADGAD}} e afinações modais, criando linhas independentes entre polegar alternado e dedos agudos que soam como duas vozes simultâneas.',
-      keyTracks: [
-        {
-          title: 'Blackwaterside (Bert Jansch)',
-          year: 1966,
-          whatToListenFor:
-            'Afinação Drop D / DADGAD com ornamentos rápidos (pull-offs) e drone constante nos bordões.'
-        },
-        {
-          title: 'Pink Moon (Nick Drake)',
-          year: 1972,
-          whatToListenFor:
-            'Afinação alternativa (CGCFCE) com batida intimista de polegar/dedos criando harmonia suspensa.'
-        }
-      ]
-    },
-    {
-      artist: 'The Beatles (Lennon & McCartney)',
-      period: '1964–1970',
-      roleInGenre: 'Arquitetos da melodia pop, baixos descendentes e empréstimo modal',
-      theoreticalImpact:
-        'Popularizaram a condução em linha contrária entre violão e melodia, o uso de {{term:inversao|baixos descendentes}} (`C → G/B → Am → Am/G`) e acordes de {{term:emprestimo-modal}} (`iv` menor e `♭VII`) dentro de canções acústicas.',
-      keyTracks: [
-        {
-          title: 'Blackbird',
-          year: 1968,
-          whatToListenFor:
-            'Duas vozes em movimento contrário/paralelo (baixo na 5ª/6ª corda + melodia na 2ª corda) com a 3ª corda G solta em pedal.'
-        },
-        {
-          title: 'In My Life / Here Comes the Sun',
-          year: 1965,
-          whatToListenFor:
-            'Empréstimo modal do iv menor e uso brilhante do capotraste na 7ª casa sobre shapes de D Maior.'
-        }
-      ]
-    }
-  ],
-  signatureFretboardLab: {
-    title: 'Laboratório de Braço • Afinação DADGAD para Folk Acústico',
-    description:
-      'Experimente o mapa de `DADGAD` (`D–A–D–G–A–D`). Toque as cordas soltas para ouvir o acorde `Dsus4` natural e explore as notas da escala de Ré Maior/Mixolídio deslizando com um ou dois dedos.',
-    preset: {
-      tuningId: 'dadgad',
-      frets: 12,
-      rootNote: 'D',
-      customPresetLabel: 'Notas de Ré Maior em DADGAD',
-      highlightNotes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'],
-      showIntervals: false,
-      title: 'Braço Folk • Afinação DADGAD (Cordas Soltas + Escala de Ré)'
-    }
-  },
-  featuredTimeSignature: {
-    title: 'Laboratório Folk: Pêndulo Contínuo em 4/4',
-    description:
-      'Treine o movimento constante do braço direito em colcheias (baixo–cima), acentuando levemente o tempo 1 e respirando nos contratempos.',
-    defaultBpm: 88,
-    timeSignature: {
-      presetKey: '4/4',
-      numerator: 4,
-      denominator: 4,
-      accents: [2, 0, 1, 0],
-      label: '4/4 (Quaternário)',
-      groupHint: '1 - 2 - 3 - 4'
-    }
-  },
-  progressions: [
-    {
-      id: 'folk-descending-bass',
-      name: 'Baixo Descendente Clássico do Folk/Pop',
-      subtitle: 'C → G/B → Am → G → F → G',
-      romanNumerals: 'I → V6 → vi → I/5 → IV → V',
-      grooveNote:
-        'Ataque o bordão da tônica/inversão no tempo 1 com o polegar e preencha os tempos 2–4 com {{term:fingerpicking}} leve ou batida em pêndulo.',
-      bpm: 84,
+      type: 'metronome',
+      title: 'Laboratório Folk · Pêndulo Contínuo em 4/4',
+      defaultBpm: 88,
       timeSignature: {
         presetKey: '4/4',
         numerator: 4,
         denominator: 4,
         accents: [2, 0, 1, 0],
-        label: '4/4'
-      },
-      analysis:
-        'O baixo caminha passo a passo pela escala de Dó Maior (C → B → A → G → F) transformando uma sequência simples de acordes em uma linha melódica fluida.',
-      chords: [
-        {
-          label: 'C',
-          functionLabel: 'I (Baixo C)',
-          description: 'Fundamental na 5ª corda, casa 3.',
-          midiNotes: [48, 52, 55, 60, 64],
-          beats: 4
-        },
-        {
-          label: 'G/B',
-          functionLabel: 'V6 (Baixo B)',
-          description: '1ª inversão descendo 1 semitom no baixo.',
-          midiNotes: [47, 50, 55, 62, 67],
-          beats: 4,
-          chordDiagram: FOLK_CHORDS[1]
-        },
-        {
-          label: 'Am',
-          functionLabel: 'vi (Baixo A)',
-          description: '5ª corda solta prolongando a descida.',
-          midiNotes: [45, 52, 57, 60, 64],
-          beats: 4
-        },
-        {
-          label: 'F (ou Fm)',
-          functionLabel: 'IV (Chegada grave)',
-          description: 'Apoio subdominante pronto para resolver via G.',
-          midiNotes: [41, 48, 53, 57, 60, 65],
-          beats: 4
-        }
+        label: '4/4 (Quaternário)',
+        groupHint: '1 - 2 - 3 - 4'
+      }
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato II · 1965–1972',
+      title: 'A Revolução do Fingerpicking Britânico e das Afinações Abertas',
+      subtitle:
+        'Quando Bert Jansch, Nick Drake e Joni Mitchell abandonaram a afinação padrão para fazer o violão soar como harpa ou alaúde.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Do outro lado do Atlântico, o violonista escocês Bert Jansch e, logo depois, Nick Drake perceberam que o violão padrão (`E–A–D–G–B–E`) empurrava quase toda música folk para os mesmos três ou quatro desenhos de mão esquerda. Ao adotar {{term:afinacao-aberta|afinações alternativas}} como `DADGAD` (`D–A–D–G–A–D`), o instrumento passava a entregar um acorde suspenso (`Dsus4`) apenas ao tocar as cordas soltas. O polegar podia manter um {{term:drone}} grave pulsante em Ré enquanto indicador e médio desenhavam melodias modais fluidas nas primas.',
+        'Joni Mitchell levou essa liberdade ao extremo ao explorar mais de cinquenta afinações ao longo da carreira. Sem saber os nomes acadêmicos de cada extensão, ela afinava o violão até ouvir o clima emocional que buscava — criando {{term:acorde-suspenso|acordes suspensos}}, quartas abertas e nonas adicionadas com pestanas simples de um único dedo. No braço interativo abaixo, explore `DADGAD` e perceba como as notas da escala de Ré Maior/Mixolídio se organizam de forma quase simétrica ao longo do braço.'
       ]
     },
     {
-      id: 'folk-pivots-add9',
-      name: 'Cadeia com Dedos-Pivô (add9 & sus4)',
-      subtitle: 'G → Cadd9 → Em7 → Dsus4',
-      romanNumerals: 'I → IVadd9 → vi7 → Vsus4',
-      grooveNote:
-        'Mantenha os dedos 3 e 4 ancorados nas casas 3 das cordas 1 e 2; use {{term:sincope}} suave antecipando o Dsus4 no contratempo do 4.',
-      bpm: 92,
-      timeSignature: {
-        presetKey: '4/4',
-        numerator: 4,
-        denominator: 4,
-        accents: [2, 0, 1, 0],
-        label: '4/4'
-      },
-      analysis:
-        'As notas D e G nas cordas agudas atuam como cola harmônica entre todos os quatro acordes, garantindo trocas velozes e sonoridade ampla.',
-      chords: [
-        {
-          label: 'G',
-          functionLabel: 'I (Tônica)',
-          description: 'Dedos 3 e 4 fixos na 3ª casa (D e G).',
-          midiNotes: [43, 47, 50, 55, 62, 67],
-          beats: 4
-        },
-        {
-          label: 'Cadd9',
-          functionLabel: 'IVadd9',
-          description: 'Basta descer os dedos 1 e 2 uma corda.',
-          midiNotes: [48, 52, 55, 62, 67],
-          beats: 4,
-          chordDiagram: FOLK_CHORDS[0]
-        },
-        {
-          label: 'Em7',
-          functionLabel: 'vi7',
-          description: 'Abertura suave mantendo D (♭7) no topo.',
-          midiNotes: [40, 47, 50, 55, 62, 67],
-          beats: 4
-        },
-        {
-          label: 'Dsus4',
-          functionLabel: 'Vsus4',
-          description: 'Quarta suspensa G puxando de volta para F♯/G.',
-          midiNotes: [50, 57, 62, 67],
-          beats: 4,
-          chordDiagram: FOLK_CHORDS[2]
-        }
-      ]
-    }
-  ],
-  chordsToInspect: FOLK_CHORDS,
-  trackBreakdowns: [
+      type: 'fretboard',
+      preset: {
+        tuningId: 'dadgad',
+        frets: 12,
+        rootNote: 'D',
+        customPresetLabel: 'Notas de Ré Maior em DADGAD',
+        highlightNotes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'],
+        showIntervals: false,
+        title: 'Laboratório Folk · Afinação DADGAD (Cordas Soltas = Dsus4)'
+      }
+    },
     {
+      type: 'listening-cue',
+      artist: 'Nick Drake',
+      track: 'Pink Moon',
+      year: 1972,
+      keyAndMeter: 'Afinação aberta CGCFCE · 4/4 íntimo',
+      whatToNotice:
+        'Observe como a afinação rebaixada favorece ressonância profunda nos bordões e intervalos abertos de 4ª e 5ª sem nenhum esforço de pestana, enquanto o ataque com polpa ({{term:sul-tasto}}) produz intimidade quase camerística.',
+      linkedChapterId: 'vol-01-timbre-afinacoes',
+      audioConcept: {
+        label: 'Ouvir atmosfera suspensa com cordas abertas',
+        bpm: 74,
+        midiChords: [
+          { label: 'Cadd9', midiNotes: [48, 52, 55, 62, 67] },
+          { label: 'Fmaj7', midiNotes: [41, 48, 53, 57, 64] }
+        ]
+      }
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato III · 1965–Presente',
+      title: 'O Pop Sofisticado: Baixos Caminhantes, Dedos-Pivô e Empréstimo Modal',
+      subtitle:
+        'Como os Beatles e o pop acústico moderno transformaram condução de vozes e cor emocional em refrões memoráveis.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Se o folk de protesto trouxe economia e o folk britânico trouxe o brilho das cordas soltas, foram os Beatles — e depois gerações de compositores pop acústicos — que consolidaram duas ferramentas harmônicas centrais ao violão moderno. A primeira é o uso constante de {{term:dedo-pivo|dedos-pivô}} e acordes `add9`/`sus4`: ao fixar os dedos 3 e 4 na 3ª casa das cordas 1 e 2 (`D` e `G`), você transita entre `G`, `Cadd9`, `Em7` e `Dsus4` em frações de segundo, mantendo duas notas agudas como "cola" sonora no topo do arranjo.',
+        'A segunda ferramenta é o {{term:inversao|baixo melódico descendente}}: em vez de pular de `C` para `Am`, você passa por `G/B` no meio. Essa única nota de passagem (`Si` na 5ª corda, casa 2) faz o polegar descer em escala (`C → B → A → G → F`), dando à harmonia um senso de narrativa inevitável — algo que também aparece na linha contrária em duas vozes de *Blackbird*.'
+      ]
+    },
+    {
+      type: 'listening-cue',
       artist: 'The Beatles',
       track: 'Blackbird',
       year: 1968,
-      keyAndMeter: 'Sol Maior • 4/4 (com compassos de 2/4 e 3/4)',
-      whyItMatters:
-        'Um arranjo solo completo usando apenas duas notas móveis simultâneas e a 3ª corda solta (`G`) como pedal constante.',
-      musicalAnatomy: [
-        'A abertura sobe com formas de décima (G → Am7 → G/B) onde o baixo na 6ª/5ª corda e a melodia na 2ª corda caminham juntos enquanto a 3ª corda solta preenche o meio.',
-        'Na sequência cromática ascendente no braço (casas 3 a 12), o desenho alterna entre terças maiores e menores em movimento paralelo e contrário.',
-        'A mão direita combina toques simultâneos de polegar + indicador com alternância rápida na 3ª corda.'
-      ],
-      interactiveConcept: {
+      keyAndMeter: 'Sol Maior · 4/4 com compassos mistos',
+      whatToNotice:
+        'Todo o arranjo usa apenas duas notas móveis simultâneas (baixo na 5ª/6ª corda + melodia na 2ª corda) enquanto a 3ª corda solta (`G`) atua como {{term:drone}} constante preenchendo o meio.',
+      linkedChapterId: 'vol-03-inversoes-triades',
+      audioConcept: {
         label: 'Ouvir abertura em décimas (G → Am7 → G/B → G)',
         bpm: 88,
         midiChords: [
@@ -355,72 +224,133 @@ export const FOLK_POP_DOSSIER: GenreDossier = {
       }
     },
     {
-      artist: 'Neil Young',
-      track: 'Harvest Moon',
-      year: 1992,
-      keyAndMeter: 'Ré Maior (Drop D) • 4/4 fluido',
-      whyItMatters:
-        'Prova como abaixar apenas a 6ª corda para Ré (`Drop D`) permite que uma progressão simples respire com peso orquestral.',
-      musicalAnatomy: [
-        'A introdução usa harmônicos naturais e um riff em terças sobre o bordão Ré solto (D2).',
-        'A base alterna Em7/D → A7sus4/D → D mantendo o grave em Ré como âncora quase o tempo todo.',
-        'A levada leve de palheta destaca os graves no tempo 1 e deixa as primas soarem como pinceladas nos tempos 2–4.'
-      ],
-      interactiveConcept: {
-        label: 'Ouvir pedal Drop D (Em7/D → A7sus4/D → D)',
-        bpm: 80,
-        midiChords: [
-          { label: 'Em7/D', midiNotes: [38, 47, 50, 55, 59, 64] },
-          { label: 'A7sus4/D', midiNotes: [38, 45, 50, 55, 57, 64] },
-          { label: 'D', midiNotes: [38, 45, 50, 57, 62, 66] }
-        ]
-      }
+      type: 'prose',
+      paragraphs: [
+        'Ouça e toque as duas engrenagens clássicas do Folk/Pop logo abaixo. Na primeira progressão, sinta o baixo descendente passo a passo (`C → G/B → Am → F`) conduzido pelo polegar; na segunda, mantenha os dedos 3 e 4 ancorados na 3ª casa para ouvir como `G → Cadd9 → Em7 → Dsus4` soa amplo e contemporâneo sem perder a leveza acústica.'
+      ]
     },
     {
-      artist: 'Nick Drake',
-      track: 'Pink Moon',
-      year: 1972,
-      keyAndMeter: 'Fá / Dó (afinação aberta) • 4/4 íntimo',
-      whyItMatters:
-        'Mostra o impacto de usar uma afinação aberta e silêncios limpos para criar um clima hipnótico com apenas violão e voz.',
-      musicalAnatomy: [
-        'A afinação rebaixada favorece ressonância profunda nos bordões e intervalos abertos de 4ª e 5ª sem pestanas.',
-        'O movimento de mão direita alterna ataques suaves com a polpa dos dedos, enfatizando a dinâmica íntima (sul tasto).',
-        'Pequenas suspensões e retornos à tônica criam sensação cíclica hipnótica.'
-      ],
-      interactiveConcept: {
-        label: 'Ouvir atmosfera suspensa com cordas abertas',
-        bpm: 74,
-        midiChords: [
-          { label: 'Cadd9', midiNotes: [48, 52, 55, 62, 67] },
-          { label: 'Fmaj7', midiNotes: [41, 48, 53, 57, 64] }
-        ]
-      }
-    }
-  ],
-  idiomaticTechniques: [
-    {
-      name: 'Ornamentação Interna com Hammer-On',
-      description:
-        'Martelar a 4ª ou 3ª corda dentro de formas abertas (C, G, Am, D) criando linhas melódicas sem interromper o ritmo.',
-      linkedChapterId: 'vol-06-core'
+      type: 'progression',
+      title: 'Progressões Essenciais do Folk & Pop Acústico',
+      progressions: [
+        {
+          id: 'folk-descending-bass',
+          name: 'Baixo Descendente Clássico do Folk/Pop',
+          subtitle: 'C → G/B → Am → F',
+          romanNumerals: 'I → V6 → vi → IV',
+          grooveNote:
+            'Ataque o bordão da tônica/inversão no tempo 1 com o polegar e preencha os tempos 2–4 com {{term:fingerpicking}} leve ou batida em pêndulo.',
+          bpm: 84,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4'
+          },
+          analysis:
+            'O baixo caminha passo a passo pela escala de Dó Maior (`C → B → A → F`), transformando uma sequência simples de tríades em linha melódica fluida.',
+          chords: [
+            {
+              label: 'C',
+              functionLabel: 'I (Baixo C)',
+              description: 'Fundamental na 5ª corda, casa 3.',
+              midiNotes: [48, 52, 55, 60, 64],
+              beats: 4
+            },
+            {
+              label: 'G/B',
+              functionLabel: 'V6 (Baixo B)',
+              description: '1ª inversão descendo 1 semitom no baixo.',
+              midiNotes: [47, 50, 55, 62, 67],
+              beats: 4,
+              chordDiagram: FOLK_CHORDS[1]
+            },
+            {
+              label: 'Am',
+              functionLabel: 'vi (Baixo A)',
+              description: '5ª corda solta prolongando a descida.',
+              midiNotes: [45, 52, 57, 60, 64],
+              beats: 4
+            },
+            {
+              label: 'F (ou Fm)',
+              functionLabel: 'IV (Chegada grave)',
+              description: 'Apoio subdominante pronto para resolver via G ou Fm.',
+              midiNotes: [41, 48, 53, 57, 60, 65],
+              beats: 4
+            }
+          ]
+        },
+        {
+          id: 'folk-pivots-add9',
+          name: 'Cadeia com Dedos-Pivô (add9 & sus4)',
+          subtitle: 'G → Cadd9 → Em7 → Dsus4',
+          romanNumerals: 'I → IVadd9 → vi7 → Vsus4',
+          grooveNote:
+            'Mantenha os dedos 3 e 4 ancorados nas casas 3 das cordas 1 e 2; use {{term:sincope}} suave antecipando o Dsus4 no contratempo do 4.',
+          bpm: 92,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4'
+          },
+          analysis:
+            'As notas `D` e `G` nas cordas agudas atuam como cola harmônica entre todos os quatro acordes, garantindo trocas velozes e sonoridade aberta.',
+          chords: [
+            {
+              label: 'G',
+              functionLabel: 'I (Tônica)',
+              description: 'Dedos 3 e 4 fixos na 3ª casa (D e G).',
+              midiNotes: [43, 47, 50, 55, 62, 67],
+              beats: 4
+            },
+            {
+              label: 'Cadd9',
+              functionLabel: 'IVadd9',
+              description: 'Basta descer os dedos 1 e 2 uma corda.',
+              midiNotes: [48, 52, 55, 62, 67],
+              beats: 4,
+              chordDiagram: FOLK_CHORDS[0]
+            },
+            {
+              label: 'Em7',
+              functionLabel: 'vi7',
+              description: 'Abertura suave mantendo D (♭7) no topo.',
+              midiNotes: [40, 47, 50, 55, 62, 67],
+              beats: 4
+            },
+            {
+              label: 'Dsus4',
+              functionLabel: 'Vsus4',
+              description: 'Quarta suspensa G puxando de volta para F♯/G.',
+              midiNotes: [50, 57, 62, 67],
+              beats: 4,
+              chordDiagram: FOLK_CHORDS[2]
+            }
+          ]
+        }
+      ]
     },
     {
-      name: 'Dedos-Pivô para Trocas Rápidas',
-      description:
-        'Fixar dedos 3 e 4 nas casas 3 das cordas 1 e 2 ao transitar entre G, Cadd9, Em7 e Dsus4.',
-      linkedChapterId: 'vol-03-core'
+      type: 'prose',
+      paragraphs: [
+        'Por fim, o segredo emocional mais famoso do pop acústico (de *In My Life* dos Beatles ao pop contemporâneo) é o {{term:emprestimo-modal}} no quarto grau: tocar `F → Fm → C` (`IV → iv → I`). A terça maior de Fá (`Lá` natural) cai apenas um semitom para `Lá♭`, injetando nostalgia instantânea sem tirar a música do alcance de qualquer iniciante. Inspecione os diagramas desses voicings no Raio-X abaixo.'
+      ]
     },
     {
-      name: 'Fingerpicking Alternado (Travis Picking)',
-      description:
-        'Polegar alternando bordões em semínimas enquanto indicador e médio sincopam as notas agudas.',
-      linkedChapterId: 'vol-02-core'
+      type: 'chord-xray',
+      title: 'Raio-X dos Voicings Essenciais do Folk & Pop',
+      chords: FOLK_CHORDS
     },
     {
-      name: 'Uso Estratégico do Capotraste',
-      description:
-        'Preservar o timbre aberto de C ou G ao adaptar músicas para qualquer tom vocal.',
+      type: 'contrast-callout',
+      title: 'Por que o Folk/Pop soa tão diferente do Jazz/Bossa ou do Rock Pesado?',
+      vsGenre: 'Bossa Nova & Rock Clássico',
+      explanation:
+        'Enquanto a Bossa Nova suprime cordas soltas para controlar {{term:tetrade|tétrades}} com tensões (`9`, `13`, `♯11`) em blocos compactos e o Rock Clássico apoia riffs em {{term:power-chord|power chords}} e {{term:modo-mixolidio|Mixolídio}}, o Folk/Pop vive da ressonância das cordas soltas combinada a {{term:triade|tríades}} diatônicas, inversões melódicas no baixo e ornamentação sutil (`add9`, `sus4`, `iv` emprestado) para deixar a voz humana brilhar no centro.',
       linkedChapterId: 'vol-05-core'
     }
   ],

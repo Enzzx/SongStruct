@@ -20,14 +20,15 @@ export function DossiersIndexPage({
     <div className="space-y-8">
       <header className="pb-6 border-b border-stone-200/80 dark:border-white/[0.08] space-y-2">
         <p className="text-xs font-mono text-stone-500 dark:text-stone-400">
-          Laboratórios de Estilo
+          Ensaios de Estilo
         </p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
           Dossiês de Gênero
         </h1>
         <p className="max-w-[66ch] text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-400">
-          Estudos práticos mostrando como harmonia, afinações e ritmo operam em estilos reais —
-          com linhagem histórica, anatomia de faixas e laboratório sonoro.
+          Ensaios narrativos interativos que acompanham a evolução histórica e teórica de cada
+          estilo — com audições guiadas, braço virtual, progressões e contrastes diretos
+          intercalados no texto.
         </p>
       </header>
 
@@ -47,6 +48,7 @@ export function DossiersIndexPage({
           ).length;
           const allDone =
             dossier.exercises.length > 0 && completedExercises === dossier.exercises.length;
+          const actsCount = dossier.blocks.filter((b) => b.type === 'section-heading').length;
 
           return (
             <article
@@ -56,7 +58,7 @@ export function DossiersIndexPage({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1 max-w-[62ch]">
                   <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
-                    {dossier.difficultyRange} · {dossier.era}
+                    {dossier.difficultyRange} · {dossier.era} · {actsCount} atos
                   </div>
                   <h2 className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-100">
                     {dossier.name}
@@ -81,20 +83,19 @@ export function DossiersIndexPage({
                 </div>
               </div>
 
-              {/* Pilares do DNA Teórico em linha limpa */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
-                {dossier.theoreticalDNA.slice(0, 4).map((dna, idx) => (
-                  <span key={dna.title} className="inline-flex items-center gap-2">
-                    {idx > 0 && <span className="opacity-40">·</span>}
-                    <span>{dna.title}</span>
-                  </span>
+              {/* Traços distintivos resumidos */}
+              <ul className="space-y-1 text-xs sm:text-[13px] text-stone-600 dark:text-stone-400">
+                {dossier.definingTraits.slice(0, 2).map((trait, idx) => (
+                  <li key={idx} className="line-clamp-1">
+                    · {trait.replace(/\{\{term:[^|}]+\|([^}]+)\}\}/g, '$1').replace(/\{\{term:([^}]+)\}\}/g, '$1')}
+                  </li>
                 ))}
-              </div>
+              </ul>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-200/70 dark:border-white/[0.07]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400 mr-1">
-                    Pré-requisitos:
+                    Base:
                   </span>
                   {dossier.prerequisiteChapterIds.slice(0, 4).map((chId) => {
                     const ch = CHAPTER_BY_ID[chId];
@@ -116,7 +117,7 @@ export function DossiersIndexPage({
                   onClick={() => onSelectDossier(dossier.id)}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 transition-colors"
                 >
-                  Explorar dossiê
+                  Ler ensaio
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

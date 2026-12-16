@@ -13,7 +13,10 @@ import {
 
 function extractTermIds(text: string): string[] {
   return parseRichText(text)
-    .filter((token): token is { type: 'term'; termId: string; label?: string } => token.type === 'term')
+    .filter(
+      (token): token is { type: 'term'; termId: string; label?: string } =>
+        token.type === 'term'
+    )
     .map((token) => token.termId);
 }
 
@@ -31,22 +34,42 @@ describe('Curriculum & Dossiers Cross-Reference Integrity', () => {
     });
   });
 
-  it('contains all 5 Genre Dossiers with pioneers, track breakdowns, fretboard lab, and exercises', () => {
+  it('contains all 5 sequential narrative Genre Dossiers with acts, contrasts, cues, and inline labs', () => {
     expect(DOSSIERS).toHaveLength(5);
 
     for (const dossier of DOSSIERS) {
-      expect(dossier.pioneersAndInfluences.length).toBeGreaterThanOrEqual(3);
-      expect(dossier.trackBreakdowns.length).toBeGreaterThanOrEqual(3);
-      expect(dossier.progressions.length).toBeGreaterThanOrEqual(2);
+      expect(dossier.definingTraits.length).toBeGreaterThanOrEqual(3);
       expect(dossier.exercises.length).toBeGreaterThanOrEqual(2);
 
-      if (dossier.signatureFretboardLab.preset.tuningId) {
-        expect(TUNINGS[dossier.signatureFretboardLab.preset.tuningId]).toBeDefined();
-      }
-      if (dossier.chordsToInspect) {
-        for (const chord of dossier.chordsToInspect) {
-          if (chord.tuningId) {
-            expect(TUNINGS[chord.tuningId]).toBeDefined();
+      const sectionHeadings = dossier.blocks.filter((b) => b.type === 'section-heading');
+      const contrastCallouts = dossier.blocks.filter((b) => b.type === 'contrast-callout');
+      const listeningCues = dossier.blocks.filter((b) => b.type === 'listening-cue');
+      const fretboards = dossier.blocks.filter((b) => b.type === 'fretboard');
+      const progressionsBlocks = dossier.blocks.filter((b) => b.type === 'progression');
+      const metronomes = dossier.blocks.filter((b) => b.type === 'metronome');
+
+      expect(sectionHeadings.length, `section-heading em ${dossier.id}`).toBeGreaterThanOrEqual(3);
+      expect(contrastCallouts.length, `contrast-callout em ${dossier.id}`).toBeGreaterThanOrEqual(1);
+      expect(listeningCues.length, `listening-cue em ${dossier.id}`).toBeGreaterThanOrEqual(2);
+      expect(fretboards.length, `fretboard em ${dossier.id}`).toBeGreaterThanOrEqual(1);
+      expect(progressionsBlocks.length, `progression em ${dossier.id}`).toBeGreaterThanOrEqual(1);
+      expect(metronomes.length, `metronome em ${dossier.id}`).toBeGreaterThanOrEqual(1);
+
+      const totalProgressions = progressionsBlocks.reduce(
+        (sum, b) => sum + (b.type === 'progression' ? b.progressions.length : 0),
+        0
+      );
+      expect(totalProgressions, `total progressions em ${dossier.id}`).toBeGreaterThanOrEqual(2);
+
+      for (const block of dossier.blocks) {
+        if (block.type === 'fretboard' && block.preset.tuningId) {
+          expect(TUNINGS[block.preset.tuningId]).toBeDefined();
+        }
+        if (block.type === 'chord-xray') {
+          for (const chord of block.chords) {
+            if (chord.tuningId) {
+              expect(TUNINGS[chord.tuningId]).toBeDefined();
+            }
           }
         }
       }
@@ -102,29 +125,44 @@ describe('Curriculum & Dossiers Cross-Reference Integrity', () => {
     }
 
     for (const dossier of DOSSIERS) {
-      checkText(`dossier:${dossier.id}:overview`, dossier.overview);
-      checkText(
-        `dossier:${dossier.id}:fretboard`,
-        dossier.signatureFretboardLab.description
+      dossier.definingTraits.forEach((trait, idx) =>
+        checkText(`dossier:${dossier.id}:trait:${idx}`, trait)
       );
-      if (dossier.featuredTimeSignature) {
-        checkText(
-          `dossier:${dossier.id}:timeSignature`,
-          dossier.featuredTimeSignature.description
-        );
-      }
-      for (const pioneer of dossier.pioneersAndInfluences) {
-        checkText(
-          `dossier:${dossier.id}:pioneer:${pioneer.artist}`,
-          pioneer.theoreticalImpact
-        );
-      }
-      for (const prog of dossier.progressions) {
-        checkText(`dossier:${dossier.id}:prog:${prog.id}:analysis`, prog.analysis);
-        if (prog.grooveNote) {
-          checkText(`dossier:${dossier.id}:prog:${prog.id}:groove`, prog.grooveNote);
+
+      for (const block of dossier.blocks) {
+        if (block.type === 'prose' || block.type === 'deep-dive') {
+          block.paragraphs.forEach((p, idx) =>
+            checkText(`dossier:${dossier.id}:${block.type}:${idx}`, p)
+          );
+        } else if (block.type === 'callout') {
+          block.items.forEach((item, idx) =>
+            checkText(`dossier:${dossier.id}:callout:${idx}`, item)
+          );
+        } else if (block.type === 'listening-cue') {
+          checkText(
+            `dossier:${dossier.id}:cue:${block.track}`,
+            block.whatToNotice
+          );
+        } else if (block.type === 'contrast-callout') {
+          checkText(
+            `dossier:${dossier.id}:contrast:${block.vsGenre}`,
+            block.explanation
+          );
+        } else if (block.type === 'progression') {
+          for (const prog of block.progressions) {
+            checkText(`dossier:${dossier.id}:prog:${prog.id}:analysis`, prog.analysis);
+            if (prog.grooveNote) {
+              checkText(`dossier:${dossier.id}:prog:${prog.id}:groove`, prog.grooveNote);
+            }
+          }
+        } else if (block.type === 'exercise' && block.exercise) {
+          checkText(
+            `dossier:${dossier.id}:inline-ex:${block.exercise.id}`,
+            block.exercise.description
+          );
         }
       }
+
       for (const ex of dossier.exercises) {
         checkText(`dossier:${dossier.id}:ex:${ex.id}`, ex.description);
       }
@@ -145,13 +183,15 @@ describe('Curriculum & Dossiers Cross-Reference Integrity', () => {
         expect(CHAPTER_BY_ID[prereq]).toBeDefined();
       }
 
-      for (const dna of dossier.theoreticalDNA) {
-        expect(CHAPTER_BY_ID[dna.linkedChapterId]).toBeDefined();
-      }
-
-      for (const tech of dossier.idiomaticTechniques) {
-        if (tech.linkedChapterId) {
-          expect(CHAPTER_BY_ID[tech.linkedChapterId]).toBeDefined();
+      for (const block of dossier.blocks) {
+        if (
+          (block.type === 'listening-cue' || block.type === 'contrast-callout') &&
+          block.linkedChapterId
+        ) {
+          expect(
+            CHAPTER_BY_ID[block.linkedChapterId],
+            `linkedChapterId inválido em ${dossier.id}: ${block.linkedChapterId}`
+          ).toBeDefined();
         }
       }
 

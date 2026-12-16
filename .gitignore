@@ -1,0 +1,7 @@
+# Tablaturas comerciais locais (nunca enviar para o GitHub público)
+local-tabs/*
+!local-tabs/README.md
+
+# Artefatos locais temporários
+.DS_Store
+node_modules/.tmp

@@ -58,248 +58,50 @@ export const BLUES_ACOUSTICO_DOSSIER: GenreDossier = {
   id: 'blues-acustico',
   name: 'Blues Acústico',
   tagline:
-    'A raiz da música moderna no violão: estrutura de 12 compassos, shuffle 12/8, polegar independente, turnarounds e blue note.',
+    'Como o violão do Delta subverteu a harmonia clássica, transformou a tensão dominante em casa de repouso e inventou a linguagem do século XX.',
   era: 'Anos 1920 – Presente',
   difficultyRange: 'Iniciante → Intermediário',
-  overview:
-    'Praticamente toda a música popular do século XX — do rock clássico ao jazz e à soul music — bebeu diretamente da linguagem do violão blues nascido no Delta do Mississippi e eletrificado depois em Chicago. Estudar Blues Acústico cria uma ponte viva entre os **Volumes 3 a 6** e revela como a teoria tradicional é dobrada pela expressividade.\n\nAo contrário da harmonia escolar rígida, o blues coloca sétima menor (`♭7`) sobre todos os três acordes principais (`I7`, `IV7` e `V7`), criando uma tensão azulada contínua que dialoga com a {{term:pentatonica|pentatônica menor}} e a {{term:blue-note}} (`♭5`) nos solos. Ao mesmo tempo, exige precisão rítmica em {{term:shuffle}} (`12/8`), onde o polegar funciona como baixista e bumbo enquanto os dedos respondem nas primas.\n\nAprender os {{term:turnaround|turnarounds}} cromáticos e as afinações abertas do estilo (`Open D` e `Open G` com {{term:slide-guitar|slide}}) dá ao seu violão autonomia absoluta para tocar sozinho como uma pequena banda.',
   prerequisiteChapterIds: ['vol-03-core', 'vol-05-core', 'vol-06-core'],
-  theoreticalDNA: [
+  definingTraits: [
+    'Subverte a harmonia diatônica ao colocar sétima menor (`♭7`) em todos os três acordes principais (`I7`, `IV7` e `V7`), tratando o {{term:tritono}} como repouso.',
+    'Funde {{term:pentatonica|pentatônica menor}} e {{term:blue-note}} (`♭5`) diretamente sobre acordes maiores (`3M`), gerando atrito vocal expressivo.',
+    'Sustenta subdivisão em {{term:shuffle}} (`12/8`, longo–curto), onde o polegar funciona como baixista/bumbo independente dos agudos.',
+    'Fecha cada ciclo de 12 compassos com um {{term:turnaround}} cromático que relança a tensão sem interromper o groove.'
+  ],
+  blocks: [
     {
-      title: 'Estrutura de 12 Compassos & Dominantes Não-Resolutivos',
-      summary:
-        'Em vez de usar apenas V7 com sétima menor, o blues coloca ♭7 em todos os graus principais (E7, A7, B7), gerando tensão azulada constante.',
+      type: 'section-heading',
+      eraTag: 'Ato I · Anos 1920–1937',
+      title: 'O Delta do Mississippi e a Subversão do Acorde Dominante',
+      subtitle:
+        'Como Robert Johnson fez um único violão soar como baixista, baterista e cantor ao mesmo tempo.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Praticamente toda a música popular moderna — do rock clássico ao R&B, do soul ao jazz — nasceu da colisão cultural que deu origem ao Blues Acústico no sul dos Estados Unidos. No Delta do Mississippi dos anos 1920 e 1930, músicos itinerantes não tinham bandas de apoio atrás de si: precisavam de um único violão para segurar o pulso dançante das juke joints e, ao mesmo tempo, responder às frases dramáticas da voz.',
+        'Foi nesse contexto que Robert Johnson cristalizou a arquitetura que hoje estudamos como a ponte entre os Volumes 3 e 6. Na mão direita, seu polegar mantinha um {{term:walking-bass|baixo boogie}} contínuo — alternando a 5ª justa e a 6ª maior sobre o bordão solto — enquanto os dedos agudos disparavam frases cortantes de resposta e fechavam o ciclo com um {{term:turnaround}} cromático descendente que empurrava o ouvinte de volta ao início dos 12 compassos.'
+      ]
+    },
+    {
+      type: 'contrast-callout',
+      title: 'Por que o Blues trata acordes com 7ª menor como repouso (e não apenas como V7)?',
+      vsGenre: 'Harmonia Diatônica Clássica',
+      explanation:
+        'Na harmonia europeia tradicional (que vimos no Volume 5), apenas o V grau recebe sétima menor (`G7` dentro de Dó Maior) porque seu {{term:tritono}} pede resolução imediata na tríade estável de Tônica (`C`). O Blues quebrou essa regra ao colocar `♭7` nos três acordes estruturais (`E7`, `A7` e `B7`): em vez de buscar descanso neutro, o gênero assume uma tensão elétrica e agridoce como estado natural do som — especialmente quando `A7` traz a nota `G` (`♭3` de Mi!) dentro do acorde.',
       linkedChapterId: 'vol-07-core'
     },
     {
-      title: 'Pentatônica Menor + Blue Note (♭5)',
-      summary:
-        'Cruza a escala pentatônica menor (com ♭3 e ♭5) sobre acordes maiores dominantes (3M), criando o atrito expressivo típico do estilo.',
-      linkedChapterId: 'vol-06-core'
-    },
-    {
-      title: 'Subdivisão Shuffle (12/8) e Swing',
-      summary:
-        'Substitui a divisão reta por tercinas longo–curto, dando balanço de "trem em movimento" ao acompanhamento e aos solos.',
-      linkedChapterId: 'vol-10-ritmo-avancado'
-    },
-    {
-      title: 'Turnaround Cromático',
-      summary:
-        'Pequena fórmula nos compassos 11 e 12 que desce ou sobe cromaticamente para relançar o próximo coro com energia.',
-      linkedChapterId: 'vol-05-core'
-    }
-  ],
-  pioneersAndInfluences: [
-    {
-      artist: 'Robert Johnson',
-      period: '1936–1937',
-      roleInGenre: 'Mestre do polegar independente e dos turnarounds cromáticos',
-      theoreticalImpact:
-        'Transformou o violão solista em uma banda inteira: o polegar mantinha um {{term:walking-bass|baixo contínuo}} (ou padrão de boogie em 5ª/6ª) enquanto os dedos agudos respondiam com frases de {{term:slide-guitar|slide}} e {{term:turnaround|turnarounds}} cromáticos icônicos.',
-      keyTracks: [
-        {
-          title: 'Sweet Home Chicago',
-          year: 1936,
-          whatToListenFor:
-            'Padrão de baixo alternando 5ª e 6ª maior no bordão e turnaround descendente nos dois últimos compassos.'
-        },
-        {
-          title: 'Cross Road Blues',
-          year: 1936,
-          whatToListenFor:
-            'Afinação aberta (Open G) usada com bottleneck e resposta vocal em microtons.'
-        }
-      ]
-    },
-    {
-      artist: 'Skip James & Son House',
-      period: '1930–1965',
-      roleInGenre: 'Arquitetos da expressão modal menor e do slide acústico visceral',
-      theoreticalImpact:
-        'Skip James explorou a {{term:afinacao-aberta|afinação aberta em Ré menor}} (`D–A–D–F–A–D`), trazendo dramaticidade sombria rara; Son House usou ataque percussivo violento em `Open G` e glissandos microtonais de {{term:slide-guitar}}.',
-      keyTracks: [
-        {
-          title: 'Hard Time Killing Floor Blues (Skip James)',
-          year: 1931,
-          whatToListenFor:
-            'Afinação menor aberta permitindo frases em lá/ré menor com cordas soltas melancólicas.'
-        },
-        {
-          title: 'Death Letter Blues (Son House)',
-          year: 1965,
-          whatToListenFor:
-            'Dinâmica extrema de mão direita e slide direto sobre a 12ª casa de Open G.'
-        }
-      ]
-    },
-    {
-      artist: 'Eric Clapton (Unplugged) & Stevie Ray Vaughan',
-      period: '1983–1992',
-      roleInGenre: 'Ponte moderna entre o Delta acústico, o shuffle 12/8 e a blue note elétrica',
-      theoreticalImpact:
-        'Trouxeram a linguagem do blues acústico de Robert Johnson para o violão moderno com {{term:shuffle}} `12/8` firme, ligados ágeis na {{term:pentatonica|pentatônica + blue note}} e {{term:turnaround|turnarounds}} em tercinas.',
-      keyTracks: [
-        {
-          title: 'Before You Accuse Me (Unplugged — Eric Clapton)',
-          year: 1992,
-          whatToListenFor:
-            'Shuffle acústico limpo em Mi com preenchimentos curtos de pentatônica entre cada verso cantado.'
-        },
-        {
-          title: 'Pride and Joy / Rude Mood (Stevie Ray Vaughan)',
-          year: 1983,
-          whatToListenFor:
-            'Ataque percussivo de shuffle (down-up com abafamento da mão esquerda) e frases velozes com blue note.'
-        }
-      ]
-    }
-  ],
-  signatureFretboardLab: {
-    title: 'Laboratório de Braço • Pentatônica de Mi Menor + Blue Note (B♭)',
-    description:
-      'Veja no braço a {{term:pentatonica|Pentatônica Menor de Mi}} (`E–G–A–B–D`) somada à {{term:blue-note}} (`B♭`, casa 1 da 5ª corda e casa 3 da 3ª corda). Use a 6ª corda solta como base e experimente frases curtas com essas 6 notas.',
-    preset: {
-      tuningId: 'standard',
-      frets: 12,
-      rootNote: 'E',
-      customPresetLabel: 'Blues Scale em Mi (c/ Blue Note B♭)',
-      highlightNotes: ['E', 'G', 'A', 'Bb', 'B', 'D'],
-      showIntervals: true,
-      title: 'Braço Blues • Escala Blues de Mi (1 – ♭3 – 4 – ♭5 – 5 – ♭7)'
-    }
-  },
-  featuredTimeSignature: {
-    title: 'Laboratório Blues: Subdivisão Shuffle 12/8',
-    description:
-      'Sinta os quatro pulsos grandes divididos em tercinas (`3 + 3 + 3 + 3`). Conte **1-2-3, 2-2-3, 3-2-3, 4-2-3** acentuando o ataque principal no `1` e o rebote leve no `3`.',
-    defaultBpm: 108,
-    timeSignature: {
-      presetKey: '12/8',
-      numerator: 12,
-      denominator: 8,
-      accents: [2, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
-      label: '12/8 (Shuffle)',
-      groupHint: '3 + 3 + 3 + 3'
-    }
-  },
-  progressions: [
-    {
-      id: 'blues-12-bar-e',
-      name: 'Blues de 12 Compassos em Mi (Síntese + Turnaround)',
-      subtitle: 'E7 → A7 → E7 → B7 → A7 → E7/B7',
-      romanNumerals: 'I7 → IV7 → I7 → V7 → IV7 → I7–V7',
-      grooveNote:
-        'Pulso {{term:shuffle}} constante: polegar marcando o groove (5ª–6ª nos bordões) e acordes secos nos contratempos; nos compassos finais aplique o {{term:turnaround}}.',
-      bpm: 92,
-      timeSignature: {
-        presetKey: '4/4',
-        numerator: 4,
-        denominator: 4,
-        accents: [2, 0, 1, 0],
-        label: '4/4 (Swing)'
-      },
-      analysis:
-        'Todos os três acordes (I, IV e V) levam 7ª menor, anulando a divisão estrita de campo harmônico maior e criando o atrito característico quando combinados à pentatônica menor.',
-      chords: [
-        {
-          label: 'E7',
-          functionLabel: 'I7 (Tônica Blues)',
-          description: 'Base com 4ª corda solta (D = ♭7).',
-          midiNotes: [40, 47, 50, 56, 59, 64],
-          beats: 4,
-          chordDiagram: BLUES_CHORDS[0]
-        },
-        {
-          label: 'A7',
-          functionLabel: 'IV7 (Subdominante)',
-          description: 'Traz a nota G (♭3 de Mi!) dentro do acorde.',
-          midiNotes: [45, 52, 55, 61, 64],
-          beats: 4,
-          chordDiagram: BLUES_CHORDS[1]
-        },
-        {
-          label: 'B7',
-          functionLabel: 'V7 (Dominante)',
-          description: 'Clímax do compasso 9 pedindo retorno.',
-          midiNotes: [47, 51, 57, 59, 66],
-          beats: 4,
-          chordDiagram: BLUES_CHORDS[2]
-        },
-        {
-          label: 'E7 → B7',
-          functionLabel: 'Turnaround (I7 → V7)',
-          description: 'Relança o ciclo para o próximo coro.',
-          midiNotes: [40, 47, 50, 56, 59, 64],
-          beats: 4
-        }
-      ]
-    },
-    {
-      id: 'blues-minor-e',
-      name: 'Blues Menor Expressivo',
-      subtitle: 'Em7 → Am7 → B7 → Em7',
-      romanNumerals: 'i7 → iv7 → V7 → i7',
-      grooveNote:
-        'Arpeje lento em `12/8` deixando espaço para frases de {{term:blue-note}} no final de cada frase.',
-      bpm: 74,
-      timeSignature: {
-        presetKey: '4/4',
-        numerator: 4,
-        denominator: 4,
-        accents: [2, 0, 1, 0],
-        label: '4/4'
-      },
-      analysis:
-        'Emprega i7 e iv7 menores combinados a um V7 dominante forte (ou ♭VI7 → V7), amplificando a carga dramática para solos lentos.',
-      chords: [
-        {
-          label: 'Em7',
-          functionLabel: 'i7 (Tônica menor)',
-          description: 'Repouso escuro com 4ª corda solta.',
-          midiNotes: [40, 47, 50, 55, 59, 64],
-          beats: 4
-        },
-        {
-          label: 'Am7',
-          functionLabel: 'iv7 (Subdominante)',
-          description: 'Abertura melancólica com G solto.',
-          midiNotes: [45, 52, 55, 60, 64],
-          beats: 4
-        },
-        {
-          label: 'Cmaj7',
-          functionLabel: '♭VI (Tensão pré-V)',
-          description: 'Prepara o salto semitom abaixo para B7.',
-          midiNotes: [48, 52, 55, 59, 64],
-          beats: 2
-        },
-        {
-          label: 'B7',
-          functionLabel: 'V7 (Resolução)',
-          description: 'Fecha a cadência devolvendo a Em7.',
-          midiNotes: [47, 51, 57, 59, 66],
-          beats: 2
-        }
-      ]
-    }
-  ],
-  chordsToInspect: BLUES_CHORDS,
-  trackBreakdowns: [
-    {
+      type: 'listening-cue',
       artist: 'Robert Johnson',
       track: 'Sweet Home Chicago',
       year: 1936,
-      keyAndMeter: 'Mi Maior (blues 12 compassos) • Shuffle 4/4',
-      whyItMatters:
-        'O molde definitivo do acompanhamento boogie/shuffle no violão e da forma de 12 compassos que moldou todo o rock dos anos 1950–70.',
-      musicalAnatomy: [
-        'O polegar alterna a 5ª justa e a 6ª maior sobre a tônica (ex: E–B e E–C♯) criando o balanço contínuo de shuffle.',
-        'Os compassos 9 e 10 descem de V7 (B7) para IV7 (A7), suavizando a tensão antes da chegada na tônica.',
-        'Os compassos 11 e 12 executam um turnaround cromático descendente (G♯ → G → F♯ → F → E/B7) mantendo a 1ª corda solta em pedal.'
-      ],
-      interactiveConcept: {
-        label: 'Ouvir turnaround cromático clássico (E → E7 → A7 → B7)',
+      keyAndMeter: 'Mi Maior (12 compassos) · Shuffle 4/4',
+      whatToNotice:
+        'Ouça o polegar alternando 5ª e 6ª maior (`E–B` e `E–C♯`) nos bordões enquanto os compassos 11 e 12 descem cromaticamente (`G♯ → G → F♯ → F → B7`) com a 1ª corda solta em pedal.',
+      linkedChapterId: 'vol-05-core',
+      audioConcept: {
+        label: 'Ouvir base boogie e turnaround em Mi',
         bpm: 90,
         midiChords: [
           { label: 'E (5ª)', midiNotes: [40, 47, 64] },
@@ -309,18 +111,145 @@ export const BLUES_ACOUSTICO_DOSSIER: GenreDossier = {
       }
     },
     {
+      type: 'prose',
+      paragraphs: [
+        'Essa construção de 12 compassos (`I7` por 4 compassos, `IV7` por 2, volta ao `I7` por 2, clímax em `V7 → IV7 → I7 → V7`) funciona como um relógio narrativo perfeito: quatro compassos apresentam a ideia, os quatro seguintes reagem a ela e os quatro finais dão o desfecho e preparam a próxima estrofe. Teste a sonoridade crua desses acordes abertos e suas variações menores no player abaixo.'
+      ]
+    },
+    {
+      type: 'progression',
+      title: 'Estruturas Harmônicas do Blues Acústico',
+      progressions: [
+        {
+          id: 'blues-12-bar-e',
+          name: 'Blues de 12 Compassos em Mi (I7 – IV7 – V7)',
+          subtitle: 'E7 → A7 → B7 → E7/B7',
+          romanNumerals: 'I7 → IV7 → V7 → Turnaround',
+          grooveNote:
+            'Pulso {{term:shuffle}} constante: polegar marcando o groove (5ª–6ª nos bordões) e acordes secos nos contratempos; nos compassos finais aplique o {{term:turnaround}}.',
+          bpm: 92,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4 (Swing)'
+          },
+          analysis:
+            'Todos os três acordes (`I`, `IV` e `V`) levam 7ª menor, anulando a divisão estrita do campo harmônico maior e criando o solo perfeito para a pentatônica menor.',
+          chords: [
+            {
+              label: 'E7',
+              functionLabel: 'I7 (Tônica Blues)',
+              description: 'Base com 4ª corda solta (D = ♭7).',
+              midiNotes: [40, 47, 50, 56, 59, 64],
+              beats: 4,
+              chordDiagram: BLUES_CHORDS[0]
+            },
+            {
+              label: 'A7',
+              functionLabel: 'IV7 (Subdominante)',
+              description: 'Traz a nota G (♭3 de Mi!) dentro do acorde.',
+              midiNotes: [45, 52, 55, 61, 64],
+              beats: 4,
+              chordDiagram: BLUES_CHORDS[1]
+            },
+            {
+              label: 'B7',
+              functionLabel: 'V7 (Dominante)',
+              description: 'Clímax do compasso 9 pedindo retorno.',
+              midiNotes: [47, 51, 57, 59, 66],
+              beats: 4,
+              chordDiagram: BLUES_CHORDS[2]
+            },
+            {
+              label: 'E7 → B7',
+              functionLabel: 'Turnaround (I7 → V7)',
+              description: 'Relança o ciclo para o próximo coro.',
+              midiNotes: [40, 47, 50, 56, 59, 64],
+              beats: 4
+            }
+          ]
+        },
+        {
+          id: 'blues-minor-e',
+          name: 'Blues Menor Expressivo',
+          subtitle: 'Em7 → Am7 → Cmaj7 → B7',
+          romanNumerals: 'i7 → iv7 → ♭VI → V7',
+          grooveNote:
+            'Arpeje lento em `12/8` deixando espaço para frases de {{term:blue-note}} no final de cada frase.',
+          bpm: 74,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4'
+          },
+          analysis:
+            'Emprega `i7` e `iv7` menores combinados a `♭VI → V7`, amplificando a carga dramática para baladas e solos lentos.',
+          chords: [
+            {
+              label: 'Em7',
+              functionLabel: 'i7 (Tônica menor)',
+              description: 'Repouso escuro com 4ª corda solta.',
+              midiNotes: [40, 47, 50, 55, 59, 64],
+              beats: 4
+            },
+            {
+              label: 'Am7',
+              functionLabel: 'iv7 (Subdominante)',
+              description: 'Abertura melancólica com G solto.',
+              midiNotes: [45, 52, 55, 60, 64],
+              beats: 4
+            },
+            {
+              label: 'Cmaj7',
+              functionLabel: '♭VI (Tensão pré-V)',
+              description: 'Prepara a descida por semitom para B7.',
+              midiNotes: [48, 52, 55, 59, 64],
+              beats: 2
+            },
+            {
+              label: 'B7',
+              functionLabel: 'V7 (Resolução)',
+              description: 'Fecha a cadência devolvendo a Em7.',
+              midiNotes: [47, 51, 57, 59, 66],
+              beats: 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      type: 'chord-xray',
+      title: 'Raio-X dos Três Acordes Abertos do Blues em Mi',
+      chords: BLUES_CHORDS
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato II · Microtons, Slide e Blue Note',
+      title: 'A Entonação Vocal no Braço: Skip James, Son House e a Blue Note',
+      subtitle:
+        'Por que os trastes temperados pareciam estreitos demais para expressar o canto do blues.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Nem todo blues nascia do boogie alegre em afinação padrão. Contemporâneos de Robert Johnson como Skip James e Son House buscaram uma dramaticidade quase espiritual ao rebaixar as cordas para {{term:afinacao-aberta|afinações abertas}} (`Open G` e `Open Dm` em `D–A–D–F–A–D`) e usar um gargalo de vidro no dedo anelar — o {{term:slide-guitar|slide}}. Com o slide, o violonista escapava das divisões rígidas dos trastes e imitava as inflexões da voz humana, deslizando entre terças menores e maiores.',
+        'Mesmo quando tocado com dedos e trastes comuns na afinação padrão, esse impulso microtonal encontrou seu caminho na {{term:pentatonica|Pentatônica Menor}} acrescida da {{term:blue-note}} (`♭5` — em Mi, a nota `Si♭`). O choque de tocar a terça menor (`G`) e a quinta diminuta (`B♭`) contra um acorde de `E7` que contém terça maior (`G♯`) gera a assinatura emocional mais reconhecível do estilo. Explore essa escala no braço abaixo.'
+      ]
+    },
+    {
+      type: 'listening-cue',
       artist: 'Skip James',
       track: 'Hard Time Killing Floor Blues',
       year: 1931,
-      keyAndMeter: 'Ré Menor (Open Dm) • 4/4 livre',
-      whyItMatters:
-        'Mostra que o blues acústico pode explorar sonoridade menor aberta e melancólica muito além do shuffle padrão.',
-      musicalAnatomy: [
-        'Com a 3ª corda baixada para Fá (`D–A–D–F–A–D`), tocar cordas soltas já entrega uma tríade menor cheia e sombria.',
-        'O polegar marca o pulso quase hipnótico na 6ª/4ª cordas enquanto os dedos agudos respondem com pequenos bends de 1/4 de tom.',
-        'A forma abandona a rigidez exata dos 12 compassos para seguir a respiração da frase cantada.'
-      ],
-      interactiveConcept: {
+      keyAndMeter: 'Ré Menor (Open Dm) · 4/4 livre',
+      whatToNotice:
+        'Com a 3ª corda baixada para Fá (`D–A–D–F–A–D`), tocar as cordas soltas já entrega uma tríade menor cheia e sombria, sustentada por um polegar hipnótico enquanto os agudos dobram microtons.',
+      linkedChapterId: 'vol-01-timbre-afinacoes',
+      audioConcept: {
         label: 'Ouvir acorde aberto em Ré menor (Open Dm)',
         bpm: 72,
         midiChords: [
@@ -330,18 +259,40 @@ export const BLUES_ACOUSTICO_DOSSIER: GenreDossier = {
       }
     },
     {
+      type: 'fretboard',
+      preset: {
+        tuningId: 'standard',
+        frets: 12,
+        rootNote: 'E',
+        customPresetLabel: 'Blues Scale em Mi (c/ Blue Note B♭)',
+        highlightNotes: ['E', 'G', 'A', 'Bb', 'B', 'D'],
+        showIntervals: true,
+        title: 'Braço Blues · Pentatônica Menor de Mi + Blue Note (1 – ♭3 – 4 – ♭5 – 5 – ♭7)'
+      }
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato III · Ritmo Shuffle e o Renascimento Acústico',
+      title: 'O Balanço em 12/8 e a Ponte Moderna de Clapton e SRV',
+      subtitle:
+        'Por que contar em tercinas transforma notas simples em "trem em movimento".'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Se você tocar exatamente as mesmas notas de um blues em colcheias retas de `4/4`, toda a magia desaparece: o som fica mecânico e quadrado. O segredo rítmico do gênero está no {{term:shuffle}} (`12/8`): cada um dos quatro pulsos é dividido em três partes (`1-2-3`), mas você toca principalmente a primeira e a terceira (`LONGO–curto`). Essa assimetria elástica dá o balanço propulsivo que atravessou dos anos 1930 diretamente para o rock de Chuck Berry e, décadas depois, voltou ao violão com força no *Unplugged* de Eric Clapton e na pegada percussiva de Stevie Ray Vaughan.'
+      ]
+    },
+    {
+      type: 'listening-cue',
       artist: 'Eric Clapton',
       track: 'Before You Accuse Me (Unplugged)',
       year: 1992,
-      keyAndMeter: 'Mi Maior • Shuffle 12/8',
-      whyItMatters:
-        'Exemplo limpo e didático da estrutura completa de 12 compassos com pergunta e resposta entre voz e frases acústicas.',
-      musicalAnatomy: [
-        'Usa o padrão clássico com "quick change": já no compasso 2 vai brevemente ao IV7 (A7) antes de voltar ao I7 (E7).',
-        'Cada linha vocal de 2 compassos é respondida nos 2 compassos seguintes por um lick curto na pentatônica de Mi + blue note.',
-        'O turnaround final na 1ª e 4ª cordas prepara com clareza o início de cada novo solo.'
-      ],
-      interactiveConcept: {
+      keyAndMeter: 'Mi Maior · Shuffle 12/8',
+      whatToNotice:
+        'Exemplo cristalino de "quick change" (já no compasso 2 vai brevemente a `A7` antes de voltar a `E7`) com pergunta e resposta entre a linha cantada e frases curtas de pentatônica + {{term:blue-note}}.',
+      linkedChapterId: 'vol-06-core',
+      audioConcept: {
         label: 'Ouvir Quick Change (E7 → A7 → E7)',
         bpm: 96,
         midiChords: [
@@ -350,32 +301,25 @@ export const BLUES_ACOUSTICO_DOSSIER: GenreDossier = {
           { label: 'E7', midiNotes: [40, 47, 50, 56, 59, 64] }
         ]
       }
-    }
-  ],
-  idiomaticTechniques: [
-    {
-      name: 'Boogie Shuffle nos Bordões (5ª ↔ 6ª)',
-      description:
-        'Alternar a 5ª justa e a 6ª maior sobre a fundamental grave (ex: casa 2 ↔ casa 4 na 5ª corda sobre E2 solto) em subdivisão ternária.',
-      linkedChapterId: 'vol-02-core'
     },
     {
-      name: 'Turnaround Cromático com Pedal Agudo',
-      description:
-        'Descer cromaticamente uma voz intermediária (D → C♯ → C → B) mantendo E4 solto vibrante até B7.',
-      linkedChapterId: 'vol-07-core'
+      type: 'prose',
+      paragraphs: [
+        'Antes de ir para os exercícios no violão, ligue o metrônomo abaixo configurado em `12/8` (`3 + 3 + 3 + 3`). Conte mentalmente **1-2-3, 2-2-3, 3-2-3, 4-2-3** e toque apenas nos números **1** e **3** de cada grupo até o balanço de shuffle entrar automaticamente no pulso da sua mão direita.'
+      ]
     },
     {
-      name: 'Fraseado Pentatônico + Blue Note (♭5)',
-      description:
-        'Inserir micro-bends na ♭3 e deslizamentos pela ♭5 sobre acordes dominantes maiores.',
-      linkedChapterId: 'vol-06-core'
-    },
-    {
-      name: 'Slide & Afinações Abertas (Open D / Open G)',
-      description:
-        'Explorar glissandos expressivos aproximando o violão da entonação da voz humana.',
-      linkedChapterId: 'vol-01-timbre-afinacoes'
+      type: 'metronome',
+      title: 'Laboratório Blues · Subdivisão Shuffle 12/8',
+      defaultBpm: 108,
+      timeSignature: {
+        presetKey: '12/8',
+        numerator: 12,
+        denominator: 8,
+        accents: [2, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+        label: '12/8 (Shuffle)',
+        groupHint: '3 + 3 + 3 + 3'
+      }
     }
   ],
   exercises: [

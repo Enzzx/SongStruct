@@ -9,7 +9,10 @@ import { MobileHeader } from './components/layout/MobileHeader';
 import { ReadingProgress } from './components/layout/ReadingProgress';
 import { Sidebar } from './components/layout/Sidebar';
 import { ChapterRenderer } from './components/reader/ChapterRenderer';
+import { SongPracticePage } from './components/songs/SongPracticePage';
+import { SongsIndexPage } from './components/songs/SongsIndexPage';
 import { DOSSIER_BY_ID, DOSSIERS } from './data/dossiers';
+import { REAL_SONG_BY_ID, SONG_BY_ID } from './data/songs';
 import { CHAPTER_BY_ID } from './data/volumes';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useLocalProgress } from './hooks/useLocalProgress';
@@ -25,6 +28,8 @@ export default function App() {
     getExerciseCompletion,
     toggleChapterCompleted,
     isChapterCompleted,
+    toggleSongCompleted,
+    isSongCompleted,
     recordEarTrainingResult,
     getEarTrainingProgress,
     completedChapters,
@@ -37,6 +42,10 @@ export default function App() {
 
   const { route, navigate } = useHashRoute();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [importedSongFile, setImportedSongFile] = useState<{
+    name: string;
+    bytes: Uint8Array;
+  } | null>(null);
 
   const handleSelectChapter = (chapterId: string) => {
     const resolvedId = chapterId in CHAPTER_BY_ID ? chapterId : 'vol-01-core';
@@ -53,6 +62,21 @@ export default function App() {
     setSidebarOpen(false);
   };
 
+  const handleSelectSong = (songId: string) => {
+    if (songId in SONG_BY_ID || songId in REAL_SONG_BY_ID || songId === 'local') {
+      navigate({ kind: 'song', songId });
+    } else {
+      navigate({ kind: 'songs-index' });
+    }
+    setSidebarOpen(false);
+  };
+
+  const handleImportLocalFile = (file: { name: string; bytes: Uint8Array }) => {
+    setImportedSongFile(file);
+    navigate({ kind: 'song', songId: 'local' });
+    setSidebarOpen(false);
+  };
+
   const handleOpenDictionary = (termId: string) => {
     navigate({ kind: 'dictionary', termId });
     setSidebarOpen(false);
@@ -66,6 +90,16 @@ export default function App() {
   const activeDossier =
     route.kind === 'dossier'
       ? DOSSIER_BY_ID[route.dossierId] ?? DOSSIERS[0]
+      : undefined;
+
+  const activeSong =
+    route.kind === 'song' && route.songId !== 'local'
+      ? SONG_BY_ID[route.songId]
+      : undefined;
+
+  const activeRealSong =
+    route.kind === 'song' && route.songId !== 'local'
+      ? REAL_SONG_BY_ID[route.songId]
       : undefined;
 
   return (
@@ -112,7 +146,47 @@ export default function App() {
                 onCompleteEarTraining={recordEarTrainingResult}
                 onSelectChapter={handleSelectChapter}
                 onSelectDossier={handleSelectDossier}
+                onSelectSong={handleSelectSong}
+                isSongCompletedFn={isSongCompleted}
                 onOpenDictionary={handleOpenDictionary}
+              />
+            )}
+
+            {route.kind === 'songs-index' && (
+              <SongsIndexPage
+                onSelectSong={handleSelectSong}
+                onSelectChapter={handleSelectChapter}
+                onImportLocalFile={handleImportLocalFile}
+                isSongCompleted={isSongCompleted}
+              />
+            )}
+
+            {route.kind === 'song' && (
+              <SongPracticePage
+                song={activeSong}
+                realSong={activeRealSong}
+                importedFile={route.songId === 'local' ? importedSongFile : null}
+                dark={dark}
+                isSongCompleted={
+                  activeRealSong
+                    ? isSongCompleted(activeRealSong.id)
+                    : activeSong
+                    ? isSongCompleted(activeSong.id)
+                    : false
+                }
+                onToggleSongCompleted={
+                  activeRealSong
+                    ? () => toggleSongCompleted(activeRealSong.id)
+                    : activeSong
+                    ? () => toggleSongCompleted(activeSong.id)
+                    : undefined
+                }
+                isChecklistDone={isChecklistDone}
+                onToggleChecklist={toggleChecklistItem}
+                onBackToIndex={() => navigate({ kind: 'songs-index' })}
+                onSelectChapter={handleSelectChapter}
+                onOpenDictionary={handleOpenDictionary}
+                onImportLocalFile={handleImportLocalFile}
               />
             )}
 

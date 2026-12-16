@@ -60,273 +60,47 @@ export const ROCK_CLASSICO_ALT_DOSSIER: GenreDossier = {
   id: 'rock-classico-alt',
   name: 'Rock Clássico & Alternativo',
   tagline:
-    'Riffs em Open G e Drop D, energia modal (Mixolídio ♭VII), cromatismo grunge e conduções de vozes não-óbvias no violão.',
+    'Como afinações alternativas, cadências Mixolídias (♭VII), power chords sem terça e métricas ímpares redefiniram o peso do violão e da guitarra.',
   era: 'Final dos anos 1960 – Anos 2000',
   difficultyRange: 'Intermediário',
-  overview:
-    'Longe de ser apenas um gênero de guitarra distorcida em alto volume, grande parte do Rock Clássico e do Rock Alternativo nasceu diretamente no violão de aço: das linhas acústicas de Jimmy Page em `DADGAD` e dos riffs de Keith Richards em `Open G` até os arranjos crus de Seattle e as rearmonizações melancólicas do Radiohead.\n\nEste dossiê conecta os **Volumes 4 a 9** mostrando por que o rock rompeu com a cadência perfeita tradicional (`V7 → I`): usando {{term:power-chord|power chords}} neutros (sem terça), {{term:modo-mixolidio|cadências Mixolídias (`♭VII → IV → I`)}} e blocos de {{term:emprestimo-modal}} (`♭III`, `♭VI`), você ganha liberdade para mover formas pesadas pelo braço sem choques desagradáveis.\n\nNa esfera rítmica e estrutural, o gênero mostra como {{term:afinacao-aberta|Drop D e Open G}} multiplicam o alcance grave e como {{term:compasso-impar|métricas ímpares}} (`5/4`, `6/4`, `7/8`) podem soar naturais e cativantes dentro de uma canção de rock.',
   prerequisiteChapterIds: [
     'vol-04-core',
     'vol-06-core',
     'vol-08-core',
     'vol-09-core'
   ],
-  theoreticalDNA: [
-    {
-      title: 'Cadência Mixolídia (I – ♭VII – IV)',
-      summary:
-        'Troca o dominante tradicional V7 pela força modal do acorde ♭VII (ex: D → C → G), evitando a solenidade clássica para criar energia contínua de rock.',
-      linkedChapterId: 'vol-08-core'
-    },
-    {
-      title: 'Power Chords & Cromatismo Grunge',
-      summary:
-        'Usa acordes sem terça (1–5) para mover raízes por fora do campo harmônico (ex: E → G → A → C ou descidas cromáticas em Drop D) sem choques de 3M/♭3.',
-      linkedChapterId: 'vol-03-consonancia'
-    },
-    {
-      title: 'Afinações Open G e Drop D',
-      summary:
-        'Open G elimina a 6ª corda grave e facilita ataques sincopados de Keith Richards; Drop D libera riffs pesados de um dedo e pedais em Ré.',
-      linkedChapterId: 'vol-01-timbre-afinacoes'
-    },
-    {
-      title: 'Métricas Ímpares & Condução Não-Óbvia',
-      summary:
-        'O rock alternativo e o grunge incorporam 5/4 e 7/4 naturalmente dentro de refrões e riffs, além de empréstimo modal sombrio.',
-      linkedChapterId: 'vol-10-ritmo-avancado'
-    }
+  definingTraits: [
+    'Substitui a cadência solene `V7 → I` pela força modal do acorde `♭VII` ({{term:modo-mixolidio|Mixolídio}}), gerando energia circular sem fechamento acadêmico.',
+    'Usa {{term:power-chord|power chords}} neutros (sem terça) para mover raízes da pentatônica menor livremente pelo braço.',
+    'Adota {{term:afinacao-aberta|Open G}} (Keith Richards) e `Drop D` (Led Zeppelin / grunge) para multiplicar peso grave e velocidade de riffs.',
+    'Incorpora {{term:emprestimo-modal}} sombrio (`♭III`, `♭VI`, `Em(maj7)`) e {{term:compasso-impar|compassos ímpares}} (`5/4`, `6/4`, `7/8`) dentro da canção rock.'
   ],
-  pioneersAndInfluences: [
+  blocks: [
     {
-      artist: 'Led Zeppelin (Jimmy Page)',
-      period: '1968–1979',
-      roleInGenre: 'Fusão de folk acústico em afinações alternativas com peso modal',
-      theoreticalImpact:
-        'Trouxe {{term:afinacao-aberta|DADGAD}} e ligados folk para o rock pesado, explorando {{term:modo-mixolidio|Mixolídio}}, {{term:frigio-dominante}} e {{term:drone|cordas soltas em pedal}} sobre riffs sincopados.',
-      keyTracks: [
-        {
-          title: 'Over the Hills and Far Away',
-          year: 1973,
-          whatToListenFor:
-            'Introdução acústica de 12 cordas baseada em hammer-ons/pull-offs em Sol e Ré antes da explosão da banda.'
-        },
-        {
-          title: 'Kashmir',
-          year: 1975,
-          whatToListenFor:
-            'Afinação DADGAD com polirritmia 3 sobre 4 (guitarra subindo cromaticamente em ciclos de 3 tempos contra bateria em 4/4).'
-        }
+      type: 'section-heading',
+      eraTag: 'Ato I · 1968–1978',
+      title: 'Da Herança do Blues ao Peso Modal: Jimmy Page e Keith Richards',
+      subtitle:
+        'Por que abandonar a cadência V7 → I e explorar Open G, DADGAD e o acorde ♭VII deu ao rock sua sonoridade aberta.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Apesar de associado a amplificadores saturados em estádios, grande parte da espinha dorsal do Rock Clássico foi escrita no violão de aço — em quartos de hotel ou casas de campo, antes de qualquer bateria entrar no estúdio. O problema estético enfrentado por guitarristas britânicos no fim dos anos 1960 era claro: o rock primitivo dos anos 1950 repetia a forma exata de 12 compassos do blues, enquanto o pop usava o ciclo `I–vi–IV–V` herdado das baladas. Como soar grandioso, rústico e elétrico ao mesmo tempo?',
+        'Keith Richards encontrou parte da resposta ao remover a 6ª corda e adotar a afinação {{term:afinacao-aberta|Open G}} (`G–D–G–B–D`): apenas tocando as cordas soltas, ele já tinha o acorde de Sol Maior completo, deixando os dedos 1 e 2 livres para martelar uma forma parcial de `Am7` (`C/G`) em ataques sincopados cortantes. Já Jimmy Page, no Led Zeppelin, trouxe {{term:afinacao-aberta|DADGAD}} e ligados do folk britânico para dentro do rock pesado, fundindo {{term:drone|bordões soltos}}, {{term:modo-mixolidio|cadências Mixolídias}} e até {{term:frigio-dominante}} sobre riffs de grande impacto.'
       ]
     },
     {
-      artist: 'The Rolling Stones (Keith Richards)',
-      period: '1969–1978',
-      roleInGenre: 'Mestre dos riffs sincopados em Open G derivados do blues',
-      theoreticalImpact:
-        'Adotou a afinação {{term:afinacao-aberta|Open G}} (frequentemente com 5 cordas sem a 6ª grave) para tocar o acorde maior reto e ornamentar a 4ª e a 6ª maior com dois dedos — criando a marca rítmica do rock setentista.',
-      keyTracks: [
-        {
-          title: 'Honky Tonk Women / Brown Sugar',
-          year: 1969,
-          whatToListenFor:
-            'Ataque sincopado alternando a tríade de Sol aberta com a suspensão C/G (dedos 1 e 2).'
-        },
-        {
-          title: 'Wild Horses',
-          year: 1971,
-          whatToListenFor:
-            'Diálogo rico entre violão de 12 cordas em afinação padrão e guitarra afinada em Nashville/Open G.'
-        }
-      ]
-    },
-    {
-      artist: 'Nirvana & Soundgarden',
-      period: '1991–1996',
-      roleInGenre: 'Cromatismo grunge, Drop D e compassos ímpares no mainstream',
-      theoreticalImpact:
-        'Combinaram {{term:power-chord|power chords}} móveis, {{term:emprestimo-modal}} cru (`I → ♭III → IV → ♭VI`) e afinação `Drop D`, enquanto o Soundgarden levou {{term:compasso-impar|métricas de 5/4 e 7/4}} para hits de rádio.',
-      keyTracks: [
-        {
-          title: 'About a Girl / All Apologies (Nirvana)',
-          year: 1989,
-          whatToListenFor:
-            'Alternância crua de Em ↔ G (I ↔ ♭III) no violão e riff melódico em Drop D.'
-        },
-        {
-          title: 'Fell on Black Days / Spoonman (Soundgarden)',
-          year: 1994,
-          whatToListenFor:
-            'Compassos 6/4 e 7/4 soando completamente naturais e pesados em Drop D.'
-        }
-      ]
-    },
-    {
-      artist: 'Radiohead (Thom Yorke & Jonny Greenwood)',
-      period: '1995–2007',
-      roleInGenre: 'Condução de vozes sofisticada, tensões sombrias e alternância acústica',
-      theoreticalImpact:
-        'Aplicaram {{term:conducao-de-vozes}}, {{term:inversao|inversões}} incomuns, acordes diminutos de passagem e empréstimos modais (`iv` menor e `♭II`) sobre violões rítmicos altamente detalhados.',
-      keyTracks: [
-        {
-          title: 'Paranoid Android',
-          year: 1997,
-          whatToListenFor:
-            'Violão abrindo em Cm → Cm/B♭ → G7/B → F/A com linha de baixo cromática e mudança posterior para 7/8.'
-        },
-        {
-          title: 'Fake Plastic Trees',
-          year: 1995,
-          whatToListenFor:
-            'Uso expressivo de F♯m11 e Asus2 com cordas agudas presas em pedal sobre progressão simples.'
-        }
-      ]
-    }
-  ],
-  signatureFretboardLab: {
-    title: 'Laboratório de Braço • Ré Mixolídio em Drop D',
-    description:
-      'Veja o mapa de {{term:modo-mixolidio|Ré Mixolídio}} (`D–E–F♯–G–A–B–C`) na afinação `Drop D` (`D–A–D–G–B–E`). Note a nota `C` (7ª menor) na 5ª corda casa 3 e 2ª corda casa 1 sobre o bordão Ré solto.',
-    preset: {
-      tuningId: 'drop-d',
-      frets: 12,
-      rootNote: 'D',
-      customPresetLabel: 'Ré Mixolídio (♭7 = C) em Drop D',
-      highlightNotes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C'],
-      showIntervals: true,
-      title: 'Braço Rock • Ré Mixolídio em Afinação Drop D'
-    }
-  },
-  featuredTimeSignature: {
-    title: 'Laboratório Alt-Rock: Compasso 5/4 (3 + 2)',
-    description:
-      'Treine o groove ímpar característico do rock alternativo moderno sentindo cinco semínimas divididas em **UM-dois-três, UM-dois**.',
-    defaultBpm: 104,
-    timeSignature: {
-      presetKey: '5/4',
-      numerator: 5,
-      denominator: 4,
-      accents: [2, 0, 0, 1, 0],
-      label: '5/4 (Ímpar)',
-      groupHint: '3 + 2'
-    }
-  },
-  progressions: [
-    {
-      id: 'rock-mixolydian-classic',
-      name: 'Cadência Mixolídia Clássica (I – ♭VII – IV)',
-      subtitle: 'D → Cadd9 → G → D',
-      romanNumerals: 'I → ♭VIIadd9 → IV → I',
-      grooveNote:
-        'Ataque firme de palheta com acentuação no contratempo antes de `Cadd9` e `G`, preservando a 2ª corda na casa 3 como pivô.',
-      bpm: 102,
-      timeSignature: {
-        presetKey: '4/4',
-        numerator: 4,
-        denominator: 4,
-        accents: [2, 0, 1, 0],
-        label: '4/4'
-      },
-      analysis:
-        'O acorde Cadd9 (♭VII de Ré) substitui o dominante A, gerando energia aberta de hino rock sem fechamento acadêmico.',
-      chords: [
-        {
-          label: 'D',
-          functionLabel: 'I (Tônica Mixolídia)',
-          description: 'Base firme em Ré Maior.',
-          midiNotes: [50, 57, 62, 66],
-          beats: 4
-        },
-        {
-          label: 'Cadd9',
-          functionLabel: '♭VII (Semitom abaixo da 8ª)',
-          description: 'Traz a nota C natural (♭7 de Ré).',
-          midiNotes: [48, 52, 55, 62, 64],
-          beats: 4,
-          chordDiagram: ROCK_CHORDS[1]
-        },
-        {
-          label: 'G',
-          functionLabel: 'IV (Subdominante)',
-          description: 'Abertura antes de voltar a D.',
-          midiNotes: [43, 47, 50, 55, 62, 67],
-          beats: 4
-        },
-        {
-          label: 'D5 (Drop D)',
-          functionLabel: 'I5 (Peso no retorno)',
-          description: 'Power chord cheio sem terça.',
-          midiNotes: [38, 45, 50, 57, 62],
-          beats: 4,
-          chordDiagram: ROCK_CHORDS[0]
-        }
-      ]
-    },
-    {
-      id: 'rock-grunge-chromatic',
-      name: 'Cromatismo Grunge / Alternativo (Empréstimo de ♭III e ♭VI)',
-      subtitle: 'E5 → G → A → C',
-      romanNumerals: 'I5 → ♭III → IV → ♭VI',
-      grooveNote:
-        'Abafamento percussivo (palm mute / abafamento de mão esquerda) nas semicolcheias entre acordes cheios com {{term:dinamica}} agressiva.',
-      bpm: 98,
-      timeSignature: {
-        presetKey: '4/4',
-        numerator: 4,
-        denominator: 4,
-        accents: [2, 0, 1, 0],
-        label: '4/4'
-      },
-      analysis:
-        'Conecta quatro raízes da pentatônica menor de Mi (`E–G–A–C`) transformadas em acordes maiores ou power chords — som sombrio e pesado típico dos anos 1990.',
-      chords: [
-        {
-          label: 'E5',
-          functionLabel: 'I5 (Centro neutro)',
-          description: 'Power chord sem terça.',
-          midiNotes: [40, 47, 52],
-          beats: 4
-        },
-        {
-          label: 'G',
-          functionLabel: '♭III (Empréstimo)',
-          description: 'Salto de 3ª menor para cima.',
-          midiNotes: [43, 47, 50, 55, 59, 67],
-          beats: 4
-        },
-        {
-          label: 'A',
-          functionLabel: 'IV (Subdominante)',
-          description: 'Subida diatônica firme.',
-          midiNotes: [45, 52, 57, 61, 64],
-          beats: 4
-        },
-        {
-          label: 'C',
-          functionLabel: '♭VI (Tensão Grunge)',
-          description: 'Cromatismo dramático antes de cair em E5.',
-          midiNotes: [48, 52, 55, 60, 64],
-          beats: 4
-        }
-      ]
-    }
-  ],
-  chordsToInspect: ROCK_CHORDS,
-  trackBreakdowns: [
-    {
+      type: 'listening-cue',
       artist: 'Led Zeppelin',
       track: 'Over the Hills and Far Away',
       year: 1973,
-      keyAndMeter: 'Sol Maior / Ré Mixolídio • 4/4',
-      whyItMatters:
-        'Demonstra a transição perfeita entre o violão acústico ornamental com ligados rápidos e o peso de riffs rítmicos em banda.',
-      musicalAnatomy: [
-        'O motivo inicial explora hammer-ons e pull-offs rápidos nas cordas 3 e 4 sobre formas abertas de G e D.',
-        'A cadência evita resolução óbvia usando acordes abertos de C/G e Dsus4 para suspender o pulso antes do refrão.',
-        'A mão direita precisa de precisão rítmica em semicolcheias para que os ligados soem no mesmo volume das notas palhetadas.'
-      ],
-      interactiveConcept: {
-        label: 'Ouvir cadência folk-rock (G → Dsus4 → C/G → D)',
+      keyAndMeter: 'Sol Maior / Ré Mixolídio · 4/4',
+      whatToNotice:
+        'Repare na transição perfeita entre o violão acústico de 12 cordas com {{term:hammer-on|hammer-ons}} rápidos em `G` e `D` e o peso rítmico da banda entrando sobre uma cadência que evita a resolução acadêmica tradicional.',
+      linkedChapterId: 'vol-08-core',
+      audioConcept: {
+        label: 'Ouvir cadência folk-rock (G → Dsus4 → Cadd9)',
         bpm: 96,
         midiChords: [
           { label: 'G', midiNotes: [43, 47, 50, 55, 62, 67] },
@@ -336,18 +110,55 @@ export const ROCK_CLASSICO_ALT_DOSSIER: GenreDossier = {
       }
     },
     {
+      type: 'contrast-callout',
+      title: 'Por que I → ♭VII → IV soa "rock" e não "balada pop"?',
+      vsGenre: 'Pop Diatônico Tradicional',
+      explanation:
+        'Na escala maior comum (Volume 5), o VII grau tem tríade diminuta e o V grau (`A7` em Ré) traz a sensível `Dó♯` que puxa o ouvido com elegância escolar de volta para Ré. O rock troca esse `A7` pelo acorde `♭VII` (`C` ou `Cadd9`, trazendo `Dó` natural do {{term:modo-mixolidio|modo Mixolídio}}). Sem o trítono clássico pedindo repouso, a progressão `D → C → G → D` gira em ciclo heroico e incansável.',
+      linkedChapterId: 'vol-08-core'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'No braço interativo abaixo, colocamos o violão em `Drop D` (abaixando apenas a 6ª corda de Mi para Ré) e destacamos todas as notas de **Ré Mixolídio**. Clique nas casas da 5ª corda (casa 3 = `C`, a 7ª menor) e escute contra a 6ª corda solta (`D`) para reconhecer imediatamente o DNA harmônico de centenas de clássicos do rock.'
+      ]
+    },
+    {
+      type: 'fretboard',
+      preset: {
+        tuningId: 'drop-d',
+        frets: 12,
+        rootNote: 'D',
+        customPresetLabel: 'Ré Mixolídio (♭7 = C) em Drop D',
+        highlightNotes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C'],
+        showIntervals: true,
+        title: 'Braço Rock · Ré Mixolídio em Afinação Drop D'
+      }
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato II · Anos 1990 (Seattle)',
+      title: 'A Revolução Grunge: Power Chords Cromáticos, Drop D e Métricas Ímpares',
+      subtitle:
+        'Como Nirvana e Soundgarden usaram a neutralidade da quinta justa para transformar a pentatônica menor em progressões sombrias.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'No início dos anos 1990, o rock alternativo de Seattle rejeitou o virtuosismo polido do rock oitentista e voltou ao som cru de garagem — muitas vezes composto diretamente em violões surrados com 6ª corda em `Drop D`. A ferramenta teórica central dessa onda é o {{term:power-chord}}: um acorde formado apenas pela Tônica e pela 5ª justa (`1–5`), omitindo completamente a terça (`3M` ou `♭3`).',
+        'Por que omitir a terça muda tudo? Porque um acorde sem terça não é nem maior nem menor — é neutro e estável ({{term:consonancia}} perfeita de razão `3:2`). Isso permite ao compositor pegar as notas soltas da {{term:pentatonica}} menor de Mi (`E – G – A – C`) e transformá-las diretamente em acordes pesados (`E5 → G → A → C`) via {{term:emprestimo-modal}}, ignorando por completo as regras do campo harmônico diatônico. Paralelamente, o Soundgarden mostrou que {{term:compasso-impar|compassos ímpares}} (`5/4`, `6/4`, `7/4`) em `Drop D` podiam soar pesados e naturais nas rádios.'
+      ]
+    },
+    {
+      type: 'listening-cue',
       artist: 'Soundgarden',
       track: 'Fell on Black Days',
       year: 1994,
-      keyAndMeter: 'Mi Menor / Drop D • Compasso 6/4',
-      whyItMatters:
-        'Um exemplo marcante de como um compasso ímpar/estendido (6/4) e acordes com cordas abafadas criam peso emocional sem parecer exercício matemático.',
-      musicalAnatomy: [
-        'Divide o ciclo de 6 tempos de forma orgânica com arpejo grave pesado na entrada e retorno suspenso.',
-        'Explora a tensão entre notas cromáticas descendentes no meio do acorde enquanto o baixo sustenta a tônica.',
-        'O contraste dinâmico entre a base contida do verso e a explosão do refrão segue o conceito clássico do rock alternativo.'
-      ],
-      interactiveConcept: {
+      keyAndMeter: 'Mi Menor / Drop D · Compasso 6/4',
+      whatToNotice:
+        'Note como a linha interna cromática (`Em → Em(maj7) → Em7`) cria claustrofobia e melancolia sem usar acordes complicados, dentro de um ciclo de 6 tempos que flui com peso natural.',
+      linkedChapterId: 'vol-09-core',
+      audioConcept: {
         label: 'Ouvir tensão cromática grunge (Em → Em(maj7) → Em7)',
         bpm: 80,
         midiChords: [
@@ -358,18 +169,139 @@ export const ROCK_CLASSICO_ALT_DOSSIER: GenreDossier = {
       }
     },
     {
+      type: 'prose',
+      paragraphs: [
+        'Compare na prática as duas faces harmônicas do gênero: primeiro, a cadência Mixolídia aberta do Rock Clássico (`D → Cadd9 → G → D5`); em seguida, a progressão cromática sombria do Grunge (`E5 → G → A → C`), tocando os acordes cheios com palhetadas firmes e observando o salto dramático de `C` (`♭VI`) de volta a `E5`.'
+      ]
+    },
+    {
+      type: 'progression',
+      title: 'As Duas Engrenagens do Rock: Mixolídio Clássico vs. Cromatismo Grunge',
+      progressions: [
+        {
+          id: 'rock-mixolydian-classic',
+          name: 'Cadência Mixolídia Clássica (I – ♭VII – IV)',
+          subtitle: 'D → Cadd9 → G → D5',
+          romanNumerals: 'I → ♭VIIadd9 → IV → I5',
+          grooveNote:
+            'Ataque firme de palheta com acentuação no contratempo antes de `Cadd9` e `G`, preservando a 2ª corda na casa 3 como pivô.',
+          bpm: 102,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4'
+          },
+          analysis:
+            'O acorde `Cadd9` (`♭VII` de Ré) substitui o dominante `A`, gerando energia aberta de hino rock sem fechamento acadêmico.',
+          chords: [
+            {
+              label: 'D',
+              functionLabel: 'I (Tônica Mixolídia)',
+              description: 'Base firme em Ré Maior.',
+              midiNotes: [50, 57, 62, 66],
+              beats: 4
+            },
+            {
+              label: 'Cadd9',
+              functionLabel: '♭VII (Semitom abaixo da 8ª)',
+              description: 'Traz a nota C natural (♭7 de Ré).',
+              midiNotes: [48, 52, 55, 62, 64],
+              beats: 4,
+              chordDiagram: ROCK_CHORDS[1]
+            },
+            {
+              label: 'G',
+              functionLabel: 'IV (Subdominante)',
+              description: 'Abertura antes de voltar a D.',
+              midiNotes: [43, 47, 50, 55, 62, 67],
+              beats: 4
+            },
+            {
+              label: 'D5 (Drop D)',
+              functionLabel: 'I5 (Peso no retorno)',
+              description: 'Power chord cheio sem terça.',
+              midiNotes: [38, 45, 50, 57, 62],
+              beats: 4,
+              chordDiagram: ROCK_CHORDS[0]
+            }
+          ]
+        },
+        {
+          id: 'rock-grunge-chromatic',
+          name: 'Cromatismo Grunge / Alternativo (Empréstimo de ♭III e ♭VI)',
+          subtitle: 'E5 → G → A → C',
+          romanNumerals: 'I5 → ♭III → IV → ♭VI',
+          grooveNote:
+            'Abafamento percussivo (palm mute / abafamento de mão esquerda) nas semicolcheias entre acordes cheios com {{term:dinamica}} agressiva.',
+          bpm: 98,
+          timeSignature: {
+            presetKey: '4/4',
+            numerator: 4,
+            denominator: 4,
+            accents: [2, 0, 1, 0],
+            label: '4/4'
+          },
+          analysis:
+            'Conecta quatro raízes da pentatônica menor de Mi (`E–G–A–C`) transformadas em acordes maiores ou power chords — som sombrio e pesado típico dos anos 1990.',
+          chords: [
+            {
+              label: 'E5',
+              functionLabel: 'I5 (Centro neutro)',
+              description: 'Power chord sem terça.',
+              midiNotes: [40, 47, 52],
+              beats: 4
+            },
+            {
+              label: 'G',
+              functionLabel: '♭III (Empréstimo)',
+              description: 'Salto de 3ª menor para cima.',
+              midiNotes: [43, 47, 50, 55, 59, 67],
+              beats: 4
+            },
+            {
+              label: 'A',
+              functionLabel: 'IV (Subdominante)',
+              description: 'Subida diatônica firme.',
+              midiNotes: [45, 52, 57, 61, 64],
+              beats: 4
+            },
+            {
+              label: 'C',
+              functionLabel: '♭VI (Tensão Grunge)',
+              description: 'Cromatismo dramático antes de cair em E5.',
+              midiNotes: [48, 52, 55, 60, 64],
+              beats: 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      type: 'section-heading',
+      eraTag: 'Ato III · Final dos anos 1990–2000',
+      title: 'A Sofisticação Alternativa: Radiohead e a Condução de Vozes no Violão',
+      subtitle:
+        'Quando o violão rítmico incorporou baixos barrocos, inversões tensas e métricas assimétricas.'
+    },
+    {
+      type: 'prose',
+      paragraphs: [
+        'Na virada dos anos 1990 para os 2000, bandas como o Radiohead mostraram que o rock alternativo não precisava ficar preso a *power chords* brutos para soar inquietante. Thom Yorke e Jonny Greenwood recuperaram a {{term:conducao-de-vozes}} quase barroca — com {{term:inversao|baixos cromáticos descendentes}}, acordes diminutos de passagem e extensões suspensas (`F♯m11`, `Asus2`) tocadas com pegada nervosa no violão de aço.',
+        'Além disso, a alternância brusca entre `4/4` e seções em `5/4` ou `7/8` passou a ser usada como recurso narrativo para criar ansiedade e alívio dentro da mesma faixa. Use o metrônomo abaixo em `5/4` (`3 + 2`) para sentir como cinco semínimas se organizam naturalmente em **UM-dois-três, UM-dois** antes de testar o Raio-X dos acordes e os exercícios práticos do gênero.'
+      ]
+    },
+    {
+      type: 'listening-cue',
       artist: 'Radiohead',
       track: 'Paranoid Android',
       year: 1997,
-      keyAndMeter: 'Dó Menor / Lá Menor • 4/4 e 7/8',
-      whyItMatters:
-        'Mostra o violão acústico conduzindo uma harmonia quase barroca com baixos descendentes antes de mergulhar em seções de 7/8.',
-      musicalAnatomy: [
-        'A linha inicial combina Cm → Cm/B♭ → G7/B → F/A (linha de baixo C → B♭ → B → A) com condução de vozes cirúrgica.',
-        'Cada acorde mantém notas internas próximas para que a passagem entre blocos distantes soe inevitável.',
-        'A segunda metade transiciona para um ostinato em 7/8 que amplifica a tensão dramática da faixa.'
-      ],
-      interactiveConcept: {
+      keyAndMeter: 'Dó Menor / Lá Menor · 4/4 e 7/8',
+      whatToNotice:
+        'Abertura conduzida pelo violão acústico (`Cm → Gm/B♭ → G7/B`) desenhando uma linha de baixo cirúrgica antes de mergulhar num ostinato cortante em `7/8`.',
+      linkedChapterId: 'vol-10-ritmo-avancado',
+      audioConcept: {
         label: 'Ouvir linha de baixo barroca (Cm → Gm/B♭ → G7/B)',
         bpm: 82,
         midiChords: [
@@ -378,32 +310,24 @@ export const ROCK_CLASSICO_ALT_DOSSIER: GenreDossier = {
           { label: 'G7/B', midiNotes: [47, 53, 55, 62] }
         ]
       }
-    }
-  ],
-  idiomaticTechniques: [
-    {
-      name: 'Riffs de Um Dedo em Drop D',
-      description:
-        'Pressionar as cordas 6, 5 e 4 na mesma casa para mover power chords velozes com máximo peso grave.',
-      linkedChapterId: 'vol-01-timbre-afinacoes'
     },
     {
-      name: 'Ornamento Keith Richards em Open G',
-      description:
-        'Aplicar forma de Am7 parcial (4ª corda casa 2 + 2ª corda casa 1) sobre Open G solto com síncope firme.',
-      linkedChapterId: 'vol-01-timbre-afinacoes'
+      type: 'metronome',
+      title: 'Laboratório Alt-Rock · Compasso 5/4 (3 + 2)',
+      defaultBpm: 104,
+      timeSignature: {
+        presetKey: '5/4',
+        numerator: 5,
+        denominator: 4,
+        accents: [2, 0, 0, 1, 0],
+        label: '5/4 (Ímpar)',
+        groupHint: '3 + 2'
+      }
     },
     {
-      name: 'Power Chords + Empréstimo Modal (♭III / ♭VI / ♭VII)',
-      description:
-        'Construir riffs pesados usando raízes da pentatônica menor transformadas em acordes maiores ou neutros.',
-      linkedChapterId: 'vol-09-core'
-    },
-    {
-      name: 'Métricas Ímpares em Contexto Rock (5/4 e 7/8)',
-      description:
-        'Sentir riffs assimétricos como somas naturais de grupos de 2 e 3 tempos.',
-      linkedChapterId: 'vol-10-ritmo-avancado'
+      type: 'chord-xray',
+      title: 'Raio-X dos Voicings Característicos (Drop D, Mixolídio e Open G)',
+      chords: ROCK_CHORDS
     }
   ],
   exercises: [

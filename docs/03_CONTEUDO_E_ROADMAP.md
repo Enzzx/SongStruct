@@ -53,8 +53,23 @@ Cada Dossiê funciona como uma mini-monografia técnica com história aplicada, 
 
 ---
 
-## 3. Estado do Roadmap
+## 3. Estúdio de Prática Musical (`alphaTab` — 1 Música Guiada por Volume)
+Cada um dos 10 Volumes possui uma música completa ou estudo musical em `src/data/songs/` (`alphaTex` validado em teste) acessível tanto pelo card **"Pratique este capítulo numa música real"** ao final dos capítulos quanto pela aba **"Praticar Músicas"**, além de um **importador local de arquivos Guitar Pro / MusicXML** (`.gp`, `.gp3`, `.gp4`, `.gp5`, `.gpx`, `.musicxml`):
+* Vol. 1: *Prelúdio das Cordas Soltas & Cromatismo*
+* Vol. 2: *Valsa do Pêndulo em Lá Menor*
+* Vol. 3: *Estudo em Mi Menor (Estilo Romance Anônimo)*
+* Vol. 4: *Caminhada CAGED em Sol Maior*
+* Vol. 5: *The House of the Rising Sun (Tradicional)*
+* Vol. 6: *Blues Acústico Tradicional em Mi (12 Compassos)*
+* Vol. 7: *Cadência de Bossa Nova (ii7–V7–Imaj7)*
+* Vol. 8: *Scarborough Fair (Mi Dórico)*
+* Vol. 9: *Horizonte Cromático (Dominantes & Empréstimo Modal)*
+* Vol. 10: *Bourrée em Mi Menor (Tema BWV 996 — Bach)*
+
+---
+
+## 4. Estado do Roadmap
 * **Fase 1 (Fundação & Motor de Áudio):** Concluída.
-* **Fase 2 (Componentes Interativos):** Concluída (`InteractiveFretboard`, `ChordXRay`, `MetronomeWidget`, `IntervalComparator`, `ProgressionPlayer`, `EarTrainingWidget`, `CircleOfFifthsWidget`, `DictionaryPage`).
-* **Fase 3 (Volumes + 5 Dossiês Completos):** Implementada com os 10 Volumes (19 capítulos) e os 5 Dossiês de Gênero em formato de mini-monografias interativas com checagem automatizada de integridade.
+* **Fase 2 (Componentes Interativos):** Concluída (`InteractiveFretboard`, `ChordXRay`, `ChordXRayStudio`, `MetronomeWidget`, `IntervalComparator`, `ProgressionPlayer`, `EarTrainingWidget`, `CircleOfFifthsWidget`, `DictionaryPage`).
+* **Fase 3 (Volumes + 5 Dossiês Completos + Estúdio Songsterr/alphaTab):** Implementada com os 10 Volumes (19 capítulos), 5 Dossiês de Gênero e 10 Músicas Guiadas com guia teórico sincronizado compasso a compasso + importador local `.gp/.gpx/.gp5`.
 * **Fase 4 (Expansão Futura):** Módulo de exportação de Guia de Bolso para impressão (`@media print` / PDF).

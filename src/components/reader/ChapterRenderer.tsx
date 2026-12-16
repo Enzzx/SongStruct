@@ -1,18 +1,11 @@
-import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Music2 } from 'lucide-react';
 import { getDossierExercisesForChapter } from '../../data/dossiers';
+import { getRealSongForVolume, getSongForVolume } from '../../data/songs';
 import { getNextVolumeCoreChapter, getVolumeForChapter } from '../../data/volumes';
 import type { EarTrainingCompletion } from '../../hooks/useLocalProgress';
 import type { VolumeChapter } from '../../types/curriculum';
-import { ChordXRay } from '../labs/ChordXRay';
-import { CircleOfFifthsWidget } from '../labs/CircleOfFifthsWidget';
-import { EarTrainingWidget } from '../labs/EarTrainingWidget';
-import { InteractiveFretboard } from '../labs/InteractiveFretboard';
-import { IntervalComparator } from '../labs/IntervalComparator';
-import { MetronomeWidget } from '../labs/MetronomeWidget';
-import { ProgressionPlayer } from '../labs/ProgressionPlayer';
-import { DeepDiveBox } from './DeepDiveBox';
+import { BlockRenderer } from './BlockRenderer';
 import { ExerciseCard } from './ExerciseCard';
-import { RichText } from './RichText';
 
 interface ChapterRendererProps {
   chapter: VolumeChapter;
@@ -29,6 +22,8 @@ interface ChapterRendererProps {
   onCompleteEarTraining?: (presetId: string, score: number, totalQuestions: number) => void;
   onSelectChapter: (chapterId: string) => void;
   onSelectDossier: (dossierId: string) => void;
+  onSelectSong?: (songId: string) => void;
+  isSongCompletedFn?: (songId: string) => boolean;
   onOpenDictionary: (termId: string) => void;
 }
 
@@ -44,9 +39,13 @@ export function ChapterRenderer({
   onCompleteEarTraining,
   onSelectChapter,
   onSelectDossier,
+  onSelectSong,
+  isSongCompletedFn,
   onOpenDictionary
 }: ChapterRendererProps) {
   const volume = getVolumeForChapter(chapter.id);
+  const realSong = volume ? getRealSongForVolume(volume.number) : undefined;
+  const guidedSong = volume ? getSongForVolume(volume.number) : undefined;
   const nextVolumeCore = volume ? getNextVolumeCoreChapter(volume.number) : undefined;
   const volumeDeepDives = volume
     ? volume.chapters.filter((c) => c.kind === 'deep-dive')
@@ -99,7 +98,7 @@ export function ChapterRenderer({
         </p>
       </header>
 
-      {/* Bloco introdutório limpo (sem cards aninhados) */}
+      {/* Bloco introdutório limpo */}
       <section className="rounded-xl border border-stone-200/80 bg-white/70 dark:bg-[#1B1815] dark:border-white/[0.08] p-5 space-y-4">
         <div className="space-y-1.5 max-w-[66ch]">
           <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
@@ -131,190 +130,18 @@ export function ChapterRenderer({
         )}
       </section>
 
-      {/* Blocos do capítulo */}
-      {chapter.blocks.map((block, index) => {
-        switch (block.type) {
-          case 'prose':
-            return (
-              <section
-                key={index}
-                className="max-w-[66ch] space-y-4 leading-[1.75] text-[16px] text-stone-800 dark:text-stone-200"
-              >
-                {block.heading && (
-                  <h2 className="font-serif text-2xl font-bold pt-2 text-stone-900 dark:text-stone-100">
-                    {block.heading}
-                  </h2>
-                )}
-                {block.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}>
-                    <RichText text={p} onOpenDictionary={onOpenDictionary} />
-                  </p>
-                ))}
-              </section>
-            );
-
-          case 'callout':
-            return (
-              <section
-                key={index}
-                className="max-w-[66ch] border-l-2 border-amber-700/50 dark:border-amber-500/50 pl-5 py-1 space-y-2"
-              >
-                {block.label && (
-                  <span className="block text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                    {block.label}
-                  </span>
-                )}
-                <p className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
-                  {block.title}
-                </p>
-                <ul className="list-disc pl-4 space-y-1.5 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-                  {block.items.map((item, iIdx) => (
-                    <li key={iIdx}>
-                      <RichText text={item} onOpenDictionary={onOpenDictionary} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-
-          case 'practical-context':
-            return (
-              <section
-                key={index}
-                className="rounded-xl border border-stone-200/80 bg-white/70 dark:bg-[#1B1815] dark:border-white/[0.08] p-5 space-y-3"
-              >
-                <div className="space-y-0.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                    {block.label ?? 'Aplicação Real'}
-                  </span>
-                  <h3 className="font-serif text-lg font-bold">{block.title}</h3>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-1">
-                  {block.items.map((item, iIdx) => (
-                    <div key={iIdx} className="space-y-0.5">
-                      <div className="font-medium text-sm text-stone-900 dark:text-stone-100">
-                        {item.context}
-                      </div>
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
-                        {item.example}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-
-          case 'deep-dive':
-            return (
-              <DeepDiveBox
-                key={index}
-                title={block.title}
-                paragraphs={block.paragraphs}
-                formula={block.formula}
-                onOpenDictionary={onOpenDictionary}
-              />
-            );
-
-          case 'interval-comparator':
-            return (
-              <IntervalComparator
-                key={index}
-                title={block.title}
-                items={block.items}
-              />
-            );
-
-          case 'fretboard':
-            return <InteractiveFretboard key={index} preset={block.preset} />;
-
-          case 'chord-xray':
-            return (
-              <ChordXRay
-                key={index}
-                title={block.title}
-                chords={block.chords}
-              />
-            );
-
-          case 'metronome':
-            return (
-              <MetronomeWidget
-                key={index}
-                title={block.title}
-                defaultBpm={block.defaultBpm}
-                initialTimeSignature={block.timeSignature}
-                compact={block.compact}
-              />
-            );
-
-          case 'progression':
-            return (
-              <ProgressionPlayer
-                key={index}
-                title={block.title}
-                progressions={block.progressions}
-              />
-            );
-
-          case 'ear-training':
-            return (
-              <EarTrainingWidget
-                key={block.preset.id}
-                preset={block.preset}
-                savedProgress={getEarTrainingProgress?.(block.preset.id)}
-                onCompleteRound={onCompleteEarTraining}
-              />
-            );
-
-          case 'circle-of-fifths':
-            return (
-              <CircleOfFifthsWidget
-                key={index}
-                preset={block.preset}
-              />
-            );
-
-          case 'exercise':
-            if (!block.exercise) return null;
-            return (
-              <ExerciseCard
-                key={block.exerciseId}
-                exercise={block.exercise}
-                isChecklistDone={isChecklistDone}
-                onToggleChecklist={onToggleChecklist}
-                getExerciseCompletion={getExerciseCompletion}
-                onSelectChapter={onSelectChapter}
-                onSelectDossier={onSelectDossier}
-                onOpenDictionary={onOpenDictionary}
-              />
-            );
-
-          case 'linked-dossier-challenge':
-            return (
-              <div
-                key={index}
-                className="p-4 sm:p-5 rounded-xl border border-stone-200/80 bg-[var(--bg-surface)] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3"
-              >
-                <div className="text-sm max-w-xl space-y-0.5">
-                  <span className="font-semibold block text-stone-900 dark:text-stone-100">
-                    {block.title}
-                  </span>
-                  <span className="text-stone-600 dark:text-stone-400">
-                    {block.description}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onSelectDossier(block.dossierId)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white transition-colors"
-                >
-                  {block.ctaLabel}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            );
-        }
-      })}
+      {/* Motor compartilhado de blocos */}
+      <BlockRenderer
+        blocks={chapter.blocks}
+        isChecklistDone={isChecklistDone}
+        onToggleChecklist={onToggleChecklist}
+        getExerciseCompletion={getExerciseCompletion}
+        getEarTrainingProgress={getEarTrainingProgress}
+        onCompleteEarTraining={onCompleteEarTraining}
+        onSelectChapter={onSelectChapter}
+        onSelectDossier={onSelectDossier}
+        onOpenDictionary={onOpenDictionary}
+      />
 
       {/* Desafios Aplicados vindos dos Dossiês de Gênero */}
       {linkedDossierChallenges.length > 0 && (
@@ -352,6 +179,68 @@ export function ChapterRenderer({
                 />
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Música Real + Estudo Integrado do Volume */}
+      {(realSong || guidedSong) && onSelectSong && (
+        <section className="rounded-xl border border-stone-200/80 bg-[var(--bg-surface)] dark:border-white/[0.08] p-5 space-y-3.5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1 max-w-[60ch]">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                Prática Musical Aplicada · Volume {volume?.number}
+              </div>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100">
+                {realSong
+                  ? `${realSong.title} — ${realSong.artist}`
+                  : guidedSong?.title}
+              </h2>
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400">
+                {realSong
+                  ? `${realSong.keySignature} · ${realSong.timeSignatureLabel} · ${realSong.bpm} BPM (sincronize seu .gp)`
+                  : `${guidedSong?.keySignature} · ${guidedSong?.timeSignatureLabel} · ${guidedSong?.bpm} BPM`}
+              </p>
+            </div>
+
+            {((realSong && isSongCompletedFn?.(realSong.id)) ||
+              (guidedSong && isSongCompletedFn?.(guidedSong.id))) && (
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-700/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Aprendida
+              </span>
+            )}
+          </div>
+
+          <p className="text-sm text-stone-600 dark:text-stone-400 max-w-[64ch] leading-relaxed">
+            {guidedSong?.summary ??
+              'Pratique os conceitos deste capítulo diretamente em uma música real com guia teórico compasso a compasso.'}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/70 dark:border-white/[0.07]">
+            {guidedSong && realSong ? (
+              <button
+                type="button"
+                onClick={() => onSelectSong(guidedSong.id)}
+                className="text-xs font-medium text-stone-600 hover:text-amber-800 dark:text-stone-400 dark:hover:text-amber-400 underline underline-offset-4 transition-colors"
+              >
+                Ou tocar estudo integrado pronto ({guidedSong.title})
+              </button>
+            ) : (
+              <span className="text-xs text-stone-500 dark:text-stone-400">
+                Tablatura interativa com loop A–B, velocidade ajustável e guia compasso a compasso.
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onSelectSong((realSong ?? guidedSong)!.id)}
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white transition-colors"
+            >
+              <Music2 className="w-4 h-4" />
+              {realSong ? `Estudar ${realSong.title} (.gp)` : 'Praticar esta música'}
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
       )}

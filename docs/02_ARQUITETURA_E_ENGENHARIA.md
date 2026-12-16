@@ -4,8 +4,8 @@
 * **Core:** Vite + React 18/19 + TypeScript (`strict: true`)
 * **Estilização:** Tailwind CSS v4 (com variáveis CSS para alternância Modo Papel / Modo Estúdio)
 * **Ícones:** `lucide-react`
-* **Áudio:** Web Audio API nativa (Karplus-Strong + Lookahead Scheduler)
-* **Roteamento:** estado sincronizado com hash (`#/vol-01-core`, `#/dossie/...`, `#/dicionario/...`, `#/ferramentas/...`)
+* **Áudio & Partitura:** Web Audio API nativa (Karplus-Strong + Lookahead Scheduler) + `@coderline/alphatab` com SoundFont (`sonivox.sf2`) para reprodução e renderização de tablatura/partitura estilo Songsterr
+* **Roteamento:** estado sincronizado com hash (`#/vol-01-core`, `#/musicas`, `#/musica/...`, `#/dossie/...`, `#/dicionario/...`, `#/ferramentas/...`)
 
 ## 2. Princípio Arquitetural: Motor Orientado a Dados
 A aplicação separa completamente o **motor (engine)** do **conteúdo**. Os livros são organizados em **Volumes** (`src/data/volumes/vol01.ts`..`vol10.ts`), cada um reunindo 1 capítulo essencial (`kind: 'core'`) e 0 ou mais capítulos de aprofundamento técnico (`kind: 'deep-dive'`).
@@ -21,7 +21,7 @@ src/
 │   └── musicTheory.ts             # Conversão MIDI <-> Hz, intervalos, escalas e fórmulas de compasso
 ├── components/
 │   ├── layout/                    # Sidebar (Trilha Essencial / Biblioteca Completa), MobileHeader, ReadingProgress
-│   ├── reader/                    # ChapterRenderer, RichText, TermTooltip, DeepDiveBox, ExerciseCard
+│   ├── reader/                    # BlockRenderer (motor compartilhado), ChapterRenderer, RichText, TermTooltip, DeepDiveBox, ExerciseCard
 │   ├── labs/
 │   │   ├── InteractiveFretboard.tsx   # Braço 6 cordas x 12-15 trastes clicável com afinações e quiz
 │   │   ├── ChordXRay.tsx              # Diagrama SVG de acorde com funções (T, 3ª, 5ª, 7ª) + strum/arpeggio
@@ -30,12 +30,14 @@ src/
 │   │   ├── ProgressionPlayer.tsx      # Player de progressões harmônicas em loop
 │   │   ├── EarTrainingWidget.tsx      # Treino auditivo configurável por dados ao final de cada capítulo
 │   │   └── CircleOfFifthsWidget.tsx   # Ciclo das Quintas interativo em SVG com armaduras e campo harmônico
-│   ├── dossiers/                  # DossiersIndexPage, DossierRenderer (mini-monografias interativas)
+│   ├── dossiers/                  # DossiersIndexPage, DossierRenderer (ensaios sequenciais em blocos)
+│   ├── songs/                     # AlphaTabPlayer, SongsIndexPage, SongPracticePage (estúdio Songsterr + importador .gp/.gp5/.gpx)
 │   └── dictionary/                # DictionaryPage (índice pesquisável e filtros por categoria)
 ├── data/
 │   ├── glossary.ts                # Dicionário técnico completo
 │   ├── tunings.ts                 # Afinações (Standard, Drop D, DADGAD, Open D, Open G)
 │   ├── circleOfFifths.ts          # 12 tonalidades, armaduras e campo harmônico diatônico
+│   ├── songs/                     # songsVol1to5.ts, songsVol6to10.ts + index.ts (10 músicas guiadas em alphaTex)
 │   ├── volumes/                   # vol01.ts .. vol10.ts + index.ts
 │   └── dossiers/                  # index.ts, folkPop.ts, bluesAcoustico.ts, rockClassicoAlt.ts, bossaNovaMpb.ts, progRock.ts
 ├── hooks/
@@ -105,35 +107,38 @@ export type ChapterBlock =
   | { type: 'linked-dossier-challenge'; dossierId: string; title: string; description: string; ctaLabel: string };
 ```
 
-export interface DossierKeyTrack {
-  title: string;
-  year: number;
-  whatToListenFor: string;
-}
-
-export interface DossierPioneer {
-  artist: string;
-  period: string;
-  roleInGenre: string;
-  theoreticalImpact: string;
-  keyTracks: DossierKeyTrack[];
-}
-
-export interface DossierInteractiveConcept {
+export interface DossierAudioConcept {
   label: string;
   midiChords: Array<{ label: string; midiNotes: number[] }>;
   bpm: number;
 }
 
-export interface DossierTrackBreakdown {
-  artist: string;
-  track: string;
-  year: number;
-  keyAndMeter: string;
-  whyItMatters: string;
-  musicalAnatomy: string[];
-  interactiveConcept?: DossierInteractiveConcept;
-}
+export type DossierBlock =
+  | ChapterBlock
+  | {
+      type: 'section-heading';
+      id?: string;
+      title: string;
+      subtitle?: string;
+      eraTag?: string;
+    }
+  | {
+      type: 'listening-cue';
+      artist: string;
+      track: string;
+      year: number;
+      keyAndMeter?: string;
+      whatToNotice: string;
+      linkedChapterId?: string;
+      audioConcept?: DossierAudioConcept;
+    }
+  | {
+      type: 'contrast-callout';
+      title: string;
+      vsGenre: string;
+      explanation: string;
+      linkedChapterId?: string;
+    };
 
 export interface GenreDossier {
   id: string;
@@ -141,25 +146,10 @@ export interface GenreDossier {
   tagline: string;
   era: string;
   difficultyRange: string;
-  overview: string;
   prerequisiteChapterIds: string[];
-  theoreticalDNA: Array<{ title: string; summary: string; linkedChapterId: string }>;
-  pioneersAndInfluences: DossierPioneer[];
-  signatureFretboardLab: {
-    title: string;
-    description: string;
-    preset: FretboardPreset;
-  };
-  progressions: Array<ProgressionData & { romanNumerals: string; grooveNote: string }>;
-  featuredTimeSignature?: {
-    title: string;
-    description: string;
-    defaultBpm: number;
-    timeSignature: TimeSignatureConfig;
-  };
-  chordsToInspect?: ChordDiagramData[];
-  trackBreakdowns: DossierTrackBreakdown[];
-  idiomaticTechniques: Array<{ name: string; description: string; linkedChapterId?: string }>;
+  definingTraits: string[];
+  blocks: DossierBlock[];
   exercises: CrossReferenceExercise[];
 }
+```
 No campo `paragraphs` e descrições, o parser [termParser.ts](file:///home/ghostshell/Área%20de%20trabalho/songStruct/src/utils/termParser.ts) transforma marcações `{{term:id}}` e `{{term:id|rótulo}}` em `<TermTooltip />`, garantindo integridade referencial com `glossary.ts`.

@@ -24,7 +24,7 @@ Todo capítulo e todo conceito principal deve obedecer ao **padrão editorial de
 O conteúdo é organizado em **três camadas interligadas**:
 
 1. **Trilha Principal (Volumes 1 a 10):** evolução em espiral onde ritmo, harmonia e domínio do braço crescem juntos. Todo capítulo essencial termina com um bloco de **Treino Auditivo** contextualizado ao tema do volume.
-2. **Dossiês de Gênero (Laboratórios de Estilo):** seções independentes dedicadas a gêneros musicais específicos (ex: Rock Progressivo, Bossa Nova, Blues, Folk/Pop) com referências bidirecionais aos Volumes e sem violação de direitos autorais.
+2. **Dossiês de Gênero (Ensaios Narrativos Interativos):** ensaios sequenciais (`blocks[]`) dedicados a gêneros musicais específicos (Folk/Pop, Blues Acústico, Rock Clássico/Alternativo, Bossa Nova/MPB e Rock Progressivo). Cada dossiê narra a história aplicada, o problema estético que o gênero rompeu, as viradas de linguagem de artistas-chave, quadros de contraste direto com gêneros vizinhos e laboratórios interativos intercalados logo abaixo dos parágrafos correspondentes — sempre com referências bidirecionais aos Volumes e sem violação de direitos autorais.
 3. **Camada Transversal (Apoio Constante):**
    * **Dicionário Técnico Integrado:** termos técnicos no meio do texto corrido abrem *tooltips* com definição curta, símbolo musical, fórmula e exemplo sonoro real, além da página pesquisável do Dicionário.
    * **Laboratórios Embutidos:** braço interativo, Raio-X de acordes, Ciclo das Quintas, comparador de intervalos, player de progressões, treino auditivo e metrônomo aparecem no meio do capítulo já pré-configurados para o parágrafo.

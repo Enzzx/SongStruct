@@ -9,10 +9,12 @@ import {
   Compass,
   Layers,
   Moon,
+  Music2,
   Sun,
   X
 } from 'lucide-react';
 import { DOSSIERS } from '../../data/dossiers';
+import { REAL_SONG_STUDIES } from '../../data/songs';
 import { getVolumeForChapter, VOLUME_PARTS } from '../../data/volumes';
 import type { AppRoute } from '../../hooks/useHashRoute';
 import type { SidebarTrackMode } from '../../hooks/useLocalProgress';
@@ -81,10 +83,16 @@ export function Sidebar({
     if (route.kind === 'dossier' && target.kind === 'dossier') {
       return route.dossierId === target.dossierId;
     }
+    if (route.kind === 'song' && target.kind === 'song') {
+      return route.songId === target.songId;
+    }
     if (route.kind === 'tool' && target.kind === 'tool') {
       return route.toolId === target.toolId;
     }
     if (route.kind === 'dossiers-index' && target.kind === 'dossiers-index') {
+      return true;
+    }
+    if (route.kind === 'songs-index' && target.kind === 'songs-index') {
       return true;
     }
     return route.kind === 'dictionary' && target.kind === 'dictionary';
@@ -94,6 +102,7 @@ export function Sidebar({
     totalCoreCount > 0 ? Math.round((completedCoreCount / totalCoreCount) * 100) : 0;
 
   const isDossierSection = route.kind === 'dossiers-index' || route.kind === 'dossier';
+  const isSongSection = route.kind === 'songs-index' || route.kind === 'song';
 
   const navItemClass = (active: boolean) =>
     `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors ${
@@ -284,8 +293,52 @@ export function Sidebar({
             </div>
           </div>
 
-          {/* Dossiês & Dicionário */}
+          {/* Prática, Dossiês & Dicionário */}
           <div className="pt-3 border-t border-[var(--border-sidebar)] space-y-1">
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate({ kind: 'songs-index' });
+                onCloseSidebar();
+              }}
+              className={navItemClass(route.kind === 'songs-index')}
+            >
+              <span className="flex items-center gap-2.5 text-[13.5px]">
+                <Music2 className="w-4 h-4 shrink-0 opacity-75" />
+                <span>Praticar Músicas</span>
+              </span>
+              <span className="text-[11px] font-mono opacity-55">{REAL_SONG_STUDIES.length}</span>
+            </button>
+
+            {isSongSection && (
+              <div className="pl-5 space-y-0.5 py-0.5">
+                {REAL_SONG_STUDIES.map((song) => {
+                  const active = isRouteActive({
+                    kind: 'song',
+                    songId: song.id
+                  });
+                  return (
+                    <button
+                      key={song.id}
+                      type="button"
+                      onClick={() => {
+                        onNavigate({ kind: 'song', songId: song.id });
+                        onCloseSidebar();
+                      }}
+                      className={`${navItemClass(active)} text-[12.5px]`}
+                    >
+                      <span className="truncate">
+                        <span className="font-mono text-[10.5px] opacity-65 mr-1.5">
+                          V{song.volumeNumber}
+                        </span>
+                        {song.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => {

@@ -300,35 +300,38 @@ export interface VolumePartGroup {
   volumes: Volume[];
 }
 
-export interface DossierKeyTrack {
-  title: string;
-  year: number;
-  whatToListenFor: string;
-}
-
-export interface DossierPioneer {
-  artist: string;
-  period: string;
-  roleInGenre: string;
-  theoreticalImpact: string;
-  keyTracks: DossierKeyTrack[];
-}
-
-export interface DossierInteractiveConcept {
+export interface DossierAudioConcept {
   label: string;
   midiChords: Array<{ label: string; midiNotes: number[] }>;
   bpm: number;
 }
 
-export interface DossierTrackBreakdown {
-  artist: string;
-  track: string;
-  year: number;
-  keyAndMeter: string;
-  whyItMatters: string;
-  musicalAnatomy: string[];
-  interactiveConcept?: DossierInteractiveConcept;
-}
+export type DossierBlock =
+  | ChapterBlock
+  | {
+      type: 'section-heading';
+      id?: string;
+      title: string;
+      subtitle?: string;
+      eraTag?: string;
+    }
+  | {
+      type: 'listening-cue';
+      artist: string;
+      track: string;
+      year: number;
+      keyAndMeter?: string;
+      whatToNotice: string;
+      linkedChapterId?: string;
+      audioConcept?: DossierAudioConcept;
+    }
+  | {
+      type: 'contrast-callout';
+      title: string;
+      vsGenre: string;
+      explanation: string;
+      linkedChapterId?: string;
+    };
 
 export interface GenreDossier {
   id: string;
@@ -336,24 +339,64 @@ export interface GenreDossier {
   tagline: string;
   era: string;
   difficultyRange: string;
-  overview: string;
   prerequisiteChapterIds: string[];
-  theoreticalDNA: Array<{ title: string; summary: string; linkedChapterId: string }>;
-  pioneersAndInfluences: DossierPioneer[];
-  signatureFretboardLab: {
-    title: string;
-    description: string;
-    preset: FretboardPreset;
-  };
-  progressions: ProgressionData[];
-  chordsToInspect?: ChordDiagramData[];
-  featuredTimeSignature?: {
-    title: string;
-    description: string;
-    defaultBpm: number;
-    timeSignature: TimeSignatureConfig;
-  };
-  trackBreakdowns: DossierTrackBreakdown[];
-  idiomaticTechniques: Array<{ name: string; description: string; linkedChapterId?: string }>;
+  definingTraits: string[];
+  blocks: DossierBlock[];
   exercises: CrossReferenceExercise[];
+}
+
+export interface SongMeasureGuide {
+  startBar: number;
+  endBar: number;
+  sectionLabel: string;
+  chordSymbol: string;
+  romanNumeral: string;
+  conceptFocus: string;
+  coachingNote: string;
+  rightHandTip?: string;
+}
+
+export interface GuidedSong {
+  id: string;
+  title: string;
+  composerOrOrigin: string;
+  isPublicDomain: boolean;
+  volumeNumber: number;
+  chapterId: string;
+  linkedChapterIds: string[];
+  difficulty: 'iniciante' | 'intermediario' | 'avancado';
+  keySignature: string;
+  timeSignatureLabel: string;
+  bpm: number;
+  tuningLabel: string;
+  durationEstimate: string;
+  summary: string;
+  conceptsApplied: string[];
+  practiceSteps: string[];
+  measureGuides: SongMeasureGuide[];
+  alphaTex: string;
+  externalReferences?: Array<{ label: string; note: string }>;
+}
+
+export interface RealSongStudy {
+  id: string;
+  title: string;
+  artist: string;
+  year: number;
+  volumeNumber: number;
+  chapterId: string;
+  linkedChapterIds: string[];
+  difficulty: 'iniciante' | 'intermediario' | 'avancado';
+  keySignature: string;
+  timeSignatureLabel: string;
+  bpm: number;
+  tuningLabel: string;
+  localFilePrefix: string;
+  localMatchKeywords?: string[];
+  preferredTrackHint?: string;
+  analysisStatus: 'preliminary' | 'synced';
+  whyThisSong: string;
+  conceptsApplied: string[];
+  practiceSteps: string[];
+  measureGuides: SongMeasureGuide[];
 }
