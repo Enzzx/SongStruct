@@ -43,14 +43,18 @@
 
 ---
 
-## 2. Dossiês de Gênero
-* **Piloto Ativo: Rock Progressivo (`src/data/dossiers/progRock.ts`)** — conectado aos Volumes 1, 2, 5, 8, 9 e 10 (`10.1` e `10.3`).
-* **Próximos Dossiês Planejados:** Folk & Pop Acústico, Blues Acústico, Bossa Nova & MPB.
+## 2. Dossiês de Gênero (5 Mini-Monografias Interativas)
+Cada Dossiê funciona como uma mini-monografia técnica com história aplicada, linhagem de artistas/bandas, laboratório de braço, progressões com graus romanos e levada, anatomia de faixas emblemáticas e exercícios cruzados com os Volumes:
+1. **Folk & Pop Acústico (`folkPop.ts`)** — ponte para os **Vols. 1 a 5**: tríades diatônicas, *hammer-ons*, baixo melódico descendente, `DADGAD` e empréstimo modal acessível (`iv`).
+2. **Blues Acústico (`bluesAcoustico.ts`)** — ponte para os **Vols. 3 a 6**: estrutura de 12 compassos, polegar alternado, *shuffle* `12/8`, *turnarounds*, afinações abertas e pentatônica + *blue note*.
+3. **Rock Clássico & Alternativo (`rockClassicoAlt.ts`)** — ponte para os **Vols. 4 a 9**: *power chords*, `Open G`, `Drop D`, cadências Mixolídias (`♭VII`), cromatismo grunge e métricas ímpares.
+4. **Bossa Nova & MPB (`bossaNovaMpb.ts`)** — ponte para os **Vols. 5 a 10**: batida sincopada de João Gilberto, `ii–V–I`, `SubV7`, tensões (`9`/`13`/`♯11`), afro-sambas e harmonia híbrida estilo Clube da Esquina.
+5. **Rock Progressivo (`progRock.ts`)** — ponte para os **Vols. 1, 2, 5, 8, 9 e 10**: compassos ímpares (`7/8`, `5/4`), empréstimo modal (`♭VI`, `♭VII`), acordes abertos em *drone* e arpejos contrapontísticos.
 
 ---
 
 ## 3. Estado do Roadmap
 * **Fase 1 (Fundação & Motor de Áudio):** Concluída.
 * **Fase 2 (Componentes Interativos):** Concluída (`InteractiveFretboard`, `ChordXRay`, `MetronomeWidget`, `IntervalComparator`, `ProgressionPlayer`, `EarTrainingWidget`, `CircleOfFifthsWidget`, `DictionaryPage`).
-* **Fase 3 (Arquitetura Volumes + Conteúdo Completo 10 Volumes):** Implementada com os 10 capítulos essenciais (`1.1`–`10.1`), 9 capítulos de aprofundamento técnico e checagem automatizada de integridade.
-* **Fase 4 (Expansão Futura):** Novos Dossiês (Folk/Pop, Blues, Bossa Nova) e módulo de exportação de Guia de Bolso para impressão (`@media print` / PDF).
+* **Fase 3 (Volumes + 5 Dossiês Completos):** Implementada com os 10 Volumes (19 capítulos) e os 5 Dossiês de Gênero em formato de mini-monografias interativas com checagem automatizada de integridade.
+* **Fase 4 (Expansão Futura):** Módulo de exportação de Guia de Bolso para impressão (`@media print` / PDF).

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { DOSSIER_BY_ID } from '../data/dossiers';
 import { CHAPTER_BY_ID } from '../data/volumes';
 
 export type AppRoute =
   | { kind: 'chapter'; chapterId: string }
+  | { kind: 'dossiers-index' }
   | { kind: 'dossier'; dossierId: string }
   | { kind: 'dictionary'; termId?: string }
   | { kind: 'tool'; toolId: 'metronome' | 'chord-xray' | 'circle-of-fifths' };
@@ -14,8 +16,14 @@ export function parseHashToRoute(hash: string): AppRoute {
   const parts = cleaned.split('/').filter(Boolean);
   const head = parts[0];
 
-  if (head === 'dossie' && parts[1]) {
-    return { kind: 'dossier', dossierId: parts[1] };
+  if (head === 'dossies') {
+    return { kind: 'dossiers-index' };
+  }
+  if (head === 'dossie') {
+    if (parts[1] && parts[1] in DOSSIER_BY_ID) {
+      return { kind: 'dossier', dossierId: parts[1] };
+    }
+    return { kind: 'dossiers-index' };
   }
   if (head === 'dicionario') {
     return { kind: 'dictionary', termId: parts[1] };
@@ -33,7 +41,6 @@ export function parseHashToRoute(hash: string): AppRoute {
     return { kind: 'chapter', chapterId: head };
   }
 
-  // Compatibilidade com links legados (#/cap-01 .. #/cap-10)
   const legacyMatch = /^cap-(\d{2})$/.exec(head);
   if (legacyMatch) {
     const candidate = `vol-${legacyMatch[1]}-core`;
@@ -49,6 +56,8 @@ export function routeToHash(route: AppRoute): string {
   switch (route.kind) {
     case 'chapter':
       return `#/${route.chapterId}`;
+    case 'dossiers-index':
+      return '#/dossies';
     case 'dossier':
       return `#/dossie/${route.dossierId}`;
     case 'dictionary':

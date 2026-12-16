@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Compass, Lightbulb, Sparkles } from 'lucide-react';
+import { getDossierExercisesForChapter } from '../../data/dossiers';
 import { CATEGORY_LABELS } from '../../data/glossary';
 import { getNextVolumeCoreChapter, getVolumeForChapter } from '../../data/volumes';
 import type { EarTrainingCompletion } from '../../hooks/useLocalProgress';
@@ -56,6 +57,15 @@ export function ChapterRenderer({
     chapter.kind === 'deep-dive' && volume
       ? volume.chapters[volume.chapters.findIndex((c) => c.id === chapter.id) + 1]
       : undefined;
+
+  const manualExerciseIds = new Set(
+    chapter.blocks
+      .filter((b) => b.type === 'exercise')
+      .map((b) => (b.type === 'exercise' ? b.exerciseId : ''))
+  );
+  const linkedDossierChallenges = getDossierExercisesForChapter(chapter.id).filter(
+    (entry) => !manualExerciseIds.has(entry.exercise.id)
+  );
 
   return (
     <article className="space-y-6">
@@ -325,6 +335,49 @@ export function ChapterRenderer({
             );
         }
       })}
+
+      {/* Desafios Aplicados vindos dos Dossiês de Gênero */}
+      {linkedDossierChallenges.length > 0 && (
+        <section className="pt-6 border-t border-stone-300/60 dark:border-[#332D27] space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold text-amber-800 dark:text-amber-400">
+                <Compass className="w-4 h-4" />
+                <span>Desafios Aplicados (Dossiês de Gênero)</span>
+              </div>
+              <p className="text-xs sm:text-sm opacity-75 mt-0.5">
+                Exercícios reais dos dossiês que aplicam diretamente os conceitos deste capítulo.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {linkedDossierChallenges.map(({ dossierId, dossierName, exercise }) => (
+              <div key={`${dossierId}-${exercise.id}`} className="space-y-1">
+                <div className="flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={() => onSelectDossier(dossierId)}
+                    className="text-[11px] font-mono text-amber-800 hover:underline dark:text-amber-400"
+                  >
+                    Origem: Dossiê {dossierName} →
+                  </button>
+                </div>
+                <ExerciseCard
+                  exercise={exercise}
+                  isChecklistDone={isChecklistDone}
+                  onToggleChecklist={onToggleChecklist}
+                  getExerciseCompletion={getExerciseCompletion}
+                  onSelectChapter={onSelectChapter}
+                  onSelectDossier={onSelectDossier}
+                  onOpenDictionary={onOpenDictionary}
+                  showInlineMetronome={false}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Navegação de Rodapé Inteligente */}
       <footer className="pt-8 mt-8 border-t border-stone-300/60 dark:border-[#332D27] space-y-5">

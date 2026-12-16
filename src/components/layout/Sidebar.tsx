@@ -10,6 +10,7 @@ import {
   Sun,
   X
 } from 'lucide-react';
+import { DOSSIERS } from '../../data/dossiers';
 import { VOLUME_PARTS } from '../../data/volumes';
 import type { AppRoute } from '../../hooks/useHashRoute';
 import type { SidebarTrackMode } from '../../hooks/useLocalProgress';
@@ -59,6 +60,9 @@ export function Sidebar({
     }
     if (route.kind === 'tool' && target.kind === 'tool') {
       return route.toolId === target.toolId;
+    }
+    if (route.kind === 'dossiers-index' && target.kind === 'dossiers-index') {
+      return true;
     }
     return route.kind === 'dictionary' && target.kind === 'dictionary';
   };
@@ -265,24 +269,51 @@ export function Sidebar({
 
           {/* Dossiês de Gênero */}
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider opacity-60 font-bold px-2 mb-2">
-              Dossiês de Gênero
+            <div className="flex items-center justify-between px-2 mb-2">
+              <span className="text-[11px] font-mono uppercase tracking-wider opacity-60 font-bold">
+                Dossiês de Gênero
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate({ kind: 'dossiers-index' });
+                  onCloseSidebar();
+                }}
+                className={`text-[11px] font-mono underline transition-colors ${
+                  isRouteActive({ kind: 'dossiers-index' })
+                    ? 'text-amber-700 dark:text-amber-400 font-bold'
+                    : 'opacity-70 hover:opacity-100'
+                }`}
+              >
+                Ver todos (5)
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate({ kind: 'dossier', dossierId: 'rock-progressivo' });
-                onCloseSidebar();
-              }}
-              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors ${
-                isRouteActive({ kind: 'dossier', dossierId: 'rock-progressivo' })
-                  ? 'bg-amber-700 dark:bg-amber-600 text-white font-semibold'
-                  : 'hover:bg-stone-500/10'
-              }`}
-            >
-              <Compass className="w-4 h-4 shrink-0" />
-              <span>Rock Progressivo</span>
-            </button>
+            <div className="space-y-1">
+              {DOSSIERS.map((dossier) => {
+                const active = isRouteActive({
+                  kind: 'dossier',
+                  dossierId: dossier.id
+                });
+                return (
+                  <button
+                    key={dossier.id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate({ kind: 'dossier', dossierId: dossier.id });
+                      onCloseSidebar();
+                    }}
+                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors ${
+                      active
+                        ? 'bg-amber-700 dark:bg-amber-600 text-white font-semibold'
+                        : 'hover:bg-stone-500/10'
+                    }`}
+                  >
+                    <Compass className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{dossier.name}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Laboratórios & Ferramentas */}

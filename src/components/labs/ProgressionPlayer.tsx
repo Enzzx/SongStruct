@@ -3,6 +3,7 @@ import { Play, Square, Volume2 } from 'lucide-react';
 import { guitarSynth, type StrumMode } from '../../audio/GuitarSynth';
 import { ProgressionScheduler } from '../../audio/ProgressionScheduler';
 import type { ProgressionData } from '../../types/curriculum';
+import { RichText } from '../reader/RichText';
 import { ChordXRay } from './ChordXRay';
 
 interface ProgressionPlayerProps {
@@ -99,9 +100,16 @@ export function ProgressionPlayer({
             {title}
           </span>
           <h3 className="font-serif text-xl font-bold mt-0.5">{prog.name}</h3>
-          {prog.subtitle && (
-            <div className="font-mono text-xs opacity-70 mt-0.5">{prog.subtitle}</div>
-          )}
+          <div className="flex flex-wrap items-center gap-2 mt-1">
+            {prog.subtitle && (
+              <span className="font-mono text-xs opacity-75">{prog.subtitle}</span>
+            )}
+            {prog.romanNumerals && (
+              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-600/15 text-amber-800 dark:text-amber-300">
+                {prog.romanNumerals}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -214,9 +222,17 @@ export function ProgressionPlayer({
         })}
       </div>
 
-      <div className="p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-[#F4EFE6] text-stone-700 dark:bg-[#181512] dark:text-stone-300">
-        <strong className="text-amber-800 dark:text-amber-400">Análise Harmônica: </strong>
-        {prog.analysis}
+      <div className="space-y-2">
+        {prog.grooveNote && (
+          <div className="p-3 rounded-xl text-xs sm:text-sm leading-relaxed border bg-[#FAF8F5] border-stone-200 text-stone-700 dark:bg-[#24201C] dark:border-[#332D27] dark:text-stone-300">
+            <strong className="text-emerald-800 dark:text-emerald-400">Mão Direita / Levada: </strong>
+            <RichText text={prog.grooveNote} />
+          </div>
+        )}
+        <div className="p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-[#F4EFE6] text-stone-700 dark:bg-[#181512] dark:text-stone-300">
+          <strong className="text-amber-800 dark:text-amber-400">Análise Harmônica: </strong>
+          <RichText text={prog.analysis} />
+        </div>
       </div>
 
       {diagramsInProg.length > 0 && (

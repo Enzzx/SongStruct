@@ -16,7 +16,7 @@ export const PROG_CHORDS: ChordDiagramData[] = [
     ],
     midiNotes: [40, 47, 54, 55, 59, 64],
     description:
-      'Clássico voicing de violão prog: adiciona a 9ª (F♯ na 4ª corda, casa 4) mantendo o G solto (♭3) e as cordas 1 e 2 em pedal.'
+      'Clássico voicing de violão prog: adiciona a 9ª (F♯ na 4ª corda, casa 4) criando um cluster com o G solto (♭3) e mantendo as cordas 1 e 2 em pedal.'
   },
   {
     id: 'd6-9-open',
@@ -76,6 +76,10 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
   name: 'Rock Progressivo no Violão',
   tagline:
     'Compassos ímpares, empréstimo modal épico e cordas soltas em pedal para construir paisagens acústicas sinfônicas.',
+  era: 'Final dos anos 1960 – Presente',
+  difficultyRange: 'Intermediário → Avançado',
+  overview:
+    'Quando bandas britânicas do fim dos anos 1960 decidiram cruzar a energia do rock com a arquitetura da música erudita e do folk celta, o violão deixou de ser mero acompanhante de base e assumiu o papel de pequena orquestra de câmara. Estudar Rock Progressivo no violão expande sua noção de {{term:compasso-impar}}, ensina a explorar {{term:emprestimo-modal}} dramático e revela como {{term:drone|cordas soltas em pedal}} criam acordes complexos com digitação ergonômica.',
   prerequisiteChapterIds: [
     'vol-01-core',
     'vol-02-core',
@@ -110,32 +114,110 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
       linkedChapterId: 'vol-05-core'
     }
   ],
-  idiomaticTechniques: [
+  pioneersAndInfluences: [
     {
-      name: 'Arpejos Assimétricos em P-I-M-A',
-      description:
-        'Padrões de 5 ou 7 notas distribuídos entre polegar no baixo e dedos nas primas, permitindo acentuar subdivisões de 2+2+3 com fluidez.'
+      artist: 'King Crimson (Robert Fripp & Greg Lake)',
+      period: '1969–1974',
+      roleInGenre: 'Arquitetos da métrica quebrada, dissonância e contraste extremo',
+      theoreticalImpact:
+        'Uniram violões de aço e nylon em baladas sombrias baseadas em {{term:emprestimo-modal}} (`♭VI` e `iv`) com arpejos polirrítmicos em `7/8` e intervalos tensos como o {{term:tritono}}.',
+      keyTracks: [
+        {
+          title: 'Epitaph',
+          year: 1969,
+          whatToListenFor:
+            'Violão de 12 cordas sustentando progressão dramática em Mi menor com descida cromática no baixo.'
+        },
+        {
+          title: 'Frame by Frame',
+          year: 1981,
+          whatToListenFor:
+            'Contraponto de dois violões/guitarras em 7/8 onde uma linha perde propositalmente uma nota por ciclo (deslocamento de fase).'
+        }
+      ]
     },
     {
-      name: 'Harmônicos Naturais (Trastes 12, 7 e 5)',
-      description:
-        'Pontuações cristalinas nos nós harmônicos ao final de frases ou sobre acordes suspensos em drone.'
+      artist: 'Yes (Steve Howe)',
+      period: '1971–1977',
+      roleInGenre: 'Ponte direta entre o violão clássico barroco e o rock sinfônico',
+      theoreticalImpact:
+        'Trouxe técnicas de {{term:contraponto}} e {{term:arpejo|arpejos}} eruditos (P-I-M-A), {{term:harmonico-natural|harmônicos naturais}} e trocas rápidas entre 4/4, 3/4 e 7/8 para o centro das faixas de arena.',
+      keyTracks: [
+        {
+          title: 'Roundabout',
+          year: 1971,
+          whatToListenFor:
+            'Introdução acústica que abre com harmônicos naturais na 12ª casa seguidos de arpejo rápido em Mi menor.'
+        },
+        {
+          title: 'Mood for a Day',
+          year: 1971,
+          whatToListenFor:
+            'Peça solo de violão de nylon misturando cadência flamenca (Frígio Dominante) com seções barrocas.'
+        }
+      ]
     },
     {
-      name: 'Contraste Extremo de Dinâmica',
-      description:
-        'Passagem controlada do dedilhado quase sussurrado próximo à escala (dolce) para rasgueios abertos e articulados junto ao cavalete.'
+      artist: 'Pink Floyd (David Gilmour & Roger Waters)',
+      period: '1971–1979',
+      roleInGenre: 'Mestres da economia modal e do espaço acústico',
+      theoreticalImpact:
+        'Provaram que o progressivo não precisa de velocidade: oscilar dois acordes em {{term:modo-dorico}} (`Em9 ↔ A7`) com {{term:dinamica}} respirada e {{term:cluster|clusters}} abertos constrói atmosferas imensas.',
+      keyTracks: [
+        {
+          title: 'Breathe (In the Air)',
+          year: 1973,
+          whatToListenFor:
+            'Abertura com Em9 (cordas soltas) alternando com A7/A13 e desvio climático para Cmaj7 → Bm7 → Fmaj7 → G.'
+        },
+        {
+          title: 'Wish You Were Here',
+          year: 1975,
+          whatToListenFor:
+            'Uso de hammer-ons simples na pentatônica de Sol Maior dentro de acordes abertos com as primas presas em pedal (D e G).'
+        }
+      ]
     },
     {
-      name: 'Afinações Alternativas (Drop D e DADGAD)',
-      description:
-        'Expandem o grave para Ré2 e liberam múltiplas cordas soltas para pedais modais e intervalos abertos de 5ª e 4ª.'
+      artist: 'Rush (Alex Lifeson)',
+      period: '1976–1982',
+      roleInGenre: 'Pioneiro dos acordes suspensos com cordas soltas em pedal e 7/8',
+      theoreticalImpact:
+        'Desenvolveu uma assinatura harmônica usando shapes de F♯m e A deslizados pelo braço enquanto as cordas 1 (E) e 2 (B) permanecem soltas em {{term:drone}}, gerando {{term:acorde-suspenso|acordes suspensos}} e add9.',
+      keyTracks: [
+        {
+          title: 'Closer to the Heart',
+          year: 1977,
+          whatToListenFor:
+            'Dedilhado cristalino de 12 cordas alternando Aadd9, G6 e D/F♯ sobre o brilho contínuo de cordas soltas.'
+        },
+        {
+          title: 'Xanadu',
+          year: 1977,
+          whatToListenFor:
+            'Introdução em 7/8 e 4/4 combinando volume swells com arpejos em Mi Lídio/Mixolídio.'
+        }
+      ]
     }
   ],
+  signatureFretboardLab: {
+    title: 'Laboratório de Braço • Mi Dórico & Cordas Soltas em Pedal',
+    description:
+      'Explore as notas de {{term:modo-dorico|Mi Dórico}} (`E–F♯–G–A–B–C♯–D`) combinadas às cordas 1 (`E4`) e 2 (`B3`) soltas. Repare na nota `C♯` (6ª maior) que dá brilho sofisticado sobre acordes menores.',
+    preset: {
+      tuningId: 'standard',
+      frets: 12,
+      rootNote: 'E',
+      customPresetLabel: 'Mi Dórico (6M = C♯)',
+      highlightNotes: ['E', 'F#', 'G', 'A', 'B', 'C#', 'D'],
+      showIntervals: true,
+      title: 'Braço Prog • Mi Dórico + Cordas Soltas em Pedal'
+    }
+  },
   featuredTimeSignature: {
     title: 'Laboratório Prog: Métrica 7/8 (2 + 2 + 3)',
     description:
-      'Ouça o pulso assimétrico abaixo. Em vez de contar até sete rapidamente, sinta os três agrupamentos: **UM-dois, UM-dois, UM-dois-três**.',
+      'Ouça o pulso assimétrico abaixo. Em vez de contar até sete rapidamente, sinta os três agrupamentos: **UM-dois, UM-dois, UM-dois-três** (também experimente alternar para **5/4** no seletor).',
     defaultBpm: 116,
     timeSignature: {
       presetKey: '7/8',
@@ -151,6 +233,9 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
       id: 'modal-drone',
       name: 'Atmosfera Modal com Cordas Soltas (Drone)',
       subtitle: 'Em9 → D6/9 → Cmaj7 → B7',
+      romanNumerals: 'i9 → ♭VII6/9 → ♭VImaj7 → V7',
+      grooveNote:
+        'Dedilhe com {{term:pima|P-I-M-A}} deixando as cordas 1 (E) e 2 (B) vibrarem sem abafamento entre os acordes; ataque mais próximo à escala ({{term:sul-tasto}}).',
       bpm: 84,
       timeSignature: {
         presetKey: '4/4',
@@ -160,7 +245,7 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
         label: '4/4'
       },
       analysis:
-        'Observe como as cordas 1 (E4) e 2 (B3) permanecem soltas durante quase toda a cadência, criando um fio condutor aéreo enquanto o baixo desce cromaticamente/diatonicamente de E → D → C → B.',
+        'As cordas 1 (E4) e 2 (B3) permanecem soltas durante toda a cadência como fio condutor aéreo, enquanto o baixo desce passo a passo de E → D → C → B.',
       chords: [
         {
           label: 'Em9',
@@ -200,6 +285,9 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
       id: 'borrowed-epic',
       name: 'Cadência de Empréstimo Modal (Épico)',
       subtitle: 'E → D → C → B7',
+      romanNumerals: 'I → ♭VII → ♭VI → V7',
+      grooveNote:
+        'Rasgueio firme em semínimas e colcheias perto do cavalete ({{term:sul-ponticello}}) crescendo em {{term:dinamica}} até a resolução no B7.',
       bpm: 88,
       timeSignature: {
         presetKey: '4/4',
@@ -209,7 +297,7 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
         label: '4/4'
       },
       analysis:
-        'Mesmo partindo de um acorde maior luminoso (E), a cadência importa os graus ♭VII (D) e ♭VI (C) do modo paralelo de Mi menor antes de resolver no V7 (B7).',
+        'Mesmo partindo de um acorde maior luminoso (E), a cadência importa os graus ♭VII (D) e ♭VI (C) do modo paralelo de Mi menor via {{term:emprestimo-modal}} antes de resolver no V7 (B7).',
       chords: [
         {
           label: 'E',
@@ -243,30 +331,97 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
     }
   ],
   chordsToInspect: PROG_CHORDS,
-  listeningReferences: [
+  trackBreakdowns: [
     {
       artist: 'Pink Floyd',
-      track: 'Breathe / Shine On You Crazy Diamond',
-      focus:
-        'Economia modal (oscilação Em9 ↔ A7 Dórico) e valorização do espaço entre acordes para destacar o timbre e a ressonância.'
+      track: 'Breathe (In the Air)',
+      year: 1973,
+      keyAndMeter: 'Mi Dórico • 4/4 lento',
+      whyItMatters:
+        'Demonstra como dois acordes ricos (`Em9` e `A7`) sustentam uma faixa hipnótica inteira sem pressa, antes de um desvio climático inesperado.',
+      musicalAnatomy: [
+        'O verso oscila entre i9 (Em9 com F♯ na 4ª corda e G solto formando um cluster suave) e IV7 (A7/A13), expondo a nota característica C♯ do Modo Dórico.',
+        'O refrão quebra a estase modal entrando por Cmaj7 (♭VI) → Bm7 → Fmaj7 (acorde napolitano/frígio ♭II) → G → D7(♯9)/D7(♭9) antes de voltar a Em.',
+        'O uso de espaço entre os acordes valoriza o decaimento natural das cordas e da ambiência.'
+      ],
+      interactiveConcept: {
+        label: 'Ouvir oscilação Dórica (Em9 ↔ A13 → Cmaj7)',
+        bpm: 66,
+        midiChords: [
+          { label: 'Em9', midiNotes: [40, 47, 54, 55, 59, 64] },
+          { label: 'A13', midiNotes: [45, 52, 55, 61, 66] },
+          { label: 'Cmaj7', midiNotes: [48, 52, 55, 59, 64] }
+        ]
+      }
     },
     {
       artist: 'Yes (Steve Howe)',
-      track: 'Mood for a Day / Roundabout',
-      focus:
-        'Arpejos acústicos de inspiração clássica, harmônicos naturais na 12ª casa e trocas rápidas entre métricas simétricas e quebradas.'
+      track: 'Roundabout',
+      year: 1971,
+      keyAndMeter: 'Mi Menor • 4/4 (com viradas métricas)',
+      whyItMatters:
+        'Um dos momentos mais icônicos do violão acústico no rock: abre com harmônicos naturais puros antes de engatar arpejos virtuosos em velocidade.',
+      musicalAnatomy: [
+        'A introdução isola os parciais da série harmônica na 12ª e 7ª casas sobre Mi menor, criando um efeito de sino antes da entrada da banda.',
+        'Os arpejos descendentes combinam cordas presas e soltas em condução contrapontística derivada da técnica clássica P-I-M-A.',
+        'A ponte explora acordes suspensos e mudanças de centro tonal antes de retornar ao tema principal.'
+      ],
+      interactiveConcept: {
+        label: 'Ouvir ressonância de harmônicos + Em aberto',
+        bpm: 84,
+        midiChords: [
+          { label: 'Harm. 12 (E–B–G)', midiNotes: [52, 59, 67] },
+          { label: 'Em aberto', midiNotes: [40, 47, 52, 55, 59, 64] }
+        ]
+      }
     },
     {
       artist: 'Rush (Alex Lifeson)',
-      track: 'Closer to the Heart / Xanadu',
-      focus:
-        'Uso magistral de cordas 1 e 2 soltas em pedal (drone) combinadas com acordes suspensos, add9 e harmonia modal em 7/8.'
+      track: 'Closer to the Heart',
+      year: 1977,
+      keyAndMeter: 'Lá Maior / Mixolídio • 4/4 (com seções assimétricas)',
+      whyItMatters:
+        'Aula prática de como usar duas cordas soltas como pedal contínuo para dar brilho de 12 cordas mesmo em um violão comum.',
+      musicalAnatomy: [
+        'A progressão inicial A → G → D/F♯ → G mantém notas agudas em comum (E e B/D) ecoando acima do movimento do baixo.',
+        'Os acordes evitam pestanas pesadas: formas parciais nas cordas graves e médias permitem que as primas respirem abertas.',
+        'A transição para a seção instrumental troca o clima contemplativo por arpejos em dinâmica crescente.'
+      ],
+      interactiveConcept: {
+        label: 'Ouvir cadência com pedal agudo (Aadd9 → G6 → D/F♯)',
+        bpm: 82,
+        midiChords: [
+          { label: 'Aadd9', midiNotes: [45, 52, 57, 61, 64] },
+          { label: 'G6', midiNotes: [43, 47, 50, 55, 59, 64] },
+          { label: 'D/F♯', midiNotes: [42, 50, 57, 62, 64] }
+        ]
+      }
+    }
+  ],
+  idiomaticTechniques: [
+    {
+      name: 'Arpejos Assimétricos em P-I-M-A',
+      description:
+        'Padrões de 5 ou 7 notas distribuídos entre polegar no baixo e dedos nas primas, permitindo acentuar subdivisões de 2+2+3 com fluidez.',
+      linkedChapterId: 'vol-10-ritmo-avancado'
     },
     {
-      artist: 'King Crimson',
-      track: 'Frame by Frame / Epitaph',
-      focus:
-        'Polirritmia assimétrica (7/8 sobre 4/4) em arpejos limpos e uso dramático de empréstimo modal com baixos descendentes.'
+      name: 'Harmônicos Naturais (Trastes 12, 7 e 5)',
+      description:
+        'Pontuações cristalinas nos nós harmônicos ao final de frases ou sobre acordes suspensos em drone.',
+      linkedChapterId: 'vol-01-acustica'
+    },
+    {
+      name: 'Contraste Extremo de Dinâmica',
+      description:
+        'Passagem controlada do dedilhado quase sussurrado próximo à escala (sul tasto) para rasgueios articulados junto ao cavalete (sul ponticello).',
+      linkedChapterId: 'vol-01-timbre-afinacoes'
+    },
+    {
+      name: 'Afinações Alternativas (Drop D e DADGAD)',
+      description:
+        'Expandem o grave para Ré2 e liberam múltiplas cordas soltas para pedais modais e intervalos abertos de 5ª e 4ª.',
+      linkedChapterId: 'vol-01-timbre-afinacoes'
     }
   ],
   exercises: [

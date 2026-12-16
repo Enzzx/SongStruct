@@ -30,14 +30,14 @@ src/
 │   │   ├── ProgressionPlayer.tsx      # Player de progressões harmônicas em loop
 │   │   ├── EarTrainingWidget.tsx      # Treino auditivo configurável por dados ao final de cada capítulo
 │   │   └── CircleOfFifthsWidget.tsx   # Ciclo das Quintas interativo em SVG com armaduras e campo harmônico
-│   ├── dossier/                   # DossierRenderer
+│   ├── dossiers/                  # DossiersIndexPage, DossierRenderer (mini-monografias interativas)
 │   └── dictionary/                # DictionaryPage (índice pesquisável e filtros por categoria)
 ├── data/
 │   ├── glossary.ts                # Dicionário técnico completo
 │   ├── tunings.ts                 # Afinações (Standard, Drop D, DADGAD, Open D, Open G)
 │   ├── circleOfFifths.ts          # 12 tonalidades, armaduras e campo harmônico diatônico
 │   ├── volumes/                   # vol01.ts .. vol10.ts + index.ts
-│   └── dossiers/                  # progRock.ts ...
+│   └── dossiers/                  # index.ts, folkPop.ts, bluesAcoustico.ts, rockClassicoAlt.ts, bossaNovaMpb.ts, progRock.ts
 ├── hooks/
 │   ├── useHashRoute.ts            # Navegação por hash com fallback para IDs legados
 │   ├── useLocalProgress.ts        # Persistência separada (core vs deep-dive, checklists, ear training, tema)
@@ -105,5 +105,61 @@ export type ChapterBlock =
   | { type: 'linked-dossier-challenge'; dossierId: string; title: string; description: string; ctaLabel: string };
 ```
 
-## 5. Sintaxe de Termos no Texto Corrido
+export interface DossierKeyTrack {
+  title: string;
+  year: number;
+  whatToListenFor: string;
+}
+
+export interface DossierPioneer {
+  artist: string;
+  period: string;
+  roleInGenre: string;
+  theoreticalImpact: string;
+  keyTracks: DossierKeyTrack[];
+}
+
+export interface DossierInteractiveConcept {
+  label: string;
+  midiChords: Array<{ label: string; midiNotes: number[] }>;
+  bpm: number;
+}
+
+export interface DossierTrackBreakdown {
+  artist: string;
+  track: string;
+  year: number;
+  keyAndMeter: string;
+  whyItMatters: string;
+  musicalAnatomy: string[];
+  interactiveConcept?: DossierInteractiveConcept;
+}
+
+export interface GenreDossier {
+  id: string;
+  name: string;
+  tagline: string;
+  era: string;
+  difficultyRange: string;
+  overview: string;
+  prerequisiteChapterIds: string[];
+  theoreticalDNA: Array<{ title: string; summary: string; linkedChapterId: string }>;
+  pioneersAndInfluences: DossierPioneer[];
+  signatureFretboardLab: {
+    title: string;
+    description: string;
+    preset: FretboardPreset;
+  };
+  progressions: Array<ProgressionData & { romanNumerals: string; grooveNote: string }>;
+  featuredTimeSignature?: {
+    title: string;
+    description: string;
+    defaultBpm: number;
+    timeSignature: TimeSignatureConfig;
+  };
+  chordsToInspect?: ChordDiagramData[];
+  trackBreakdowns: DossierTrackBreakdown[];
+  idiomaticTechniques: Array<{ name: string; description: string; linkedChapterId?: string }>;
+  exercises: CrossReferenceExercise[];
+}
 No campo `paragraphs` e descrições, o parser [termParser.ts](file:///home/ghostshell/Área%20de%20trabalho/songStruct/src/utils/termParser.ts) transforma marcações `{{term:id}}` e `{{term:id|rótulo}}` em `<TermTooltip />`, garantindo integridade referencial com `glossary.ts`.

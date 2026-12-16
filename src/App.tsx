@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DictionaryPage } from './components/dictionary/DictionaryPage';
-import { DossierRenderer } from './components/dossier/DossierRenderer';
+import { DossierRenderer } from './components/dossiers/DossierRenderer';
+import { DossiersIndexPage } from './components/dossiers/DossiersIndexPage';
 import { ChordXRay } from './components/labs/ChordXRay';
 import { CircleOfFifthsWidget } from './components/labs/CircleOfFifthsWidget';
 import { MetronomeWidget } from './components/labs/MetronomeWidget';
@@ -8,7 +9,8 @@ import { MobileHeader } from './components/layout/MobileHeader';
 import { ReadingProgress } from './components/layout/ReadingProgress';
 import { Sidebar } from './components/layout/Sidebar';
 import { ChapterRenderer } from './components/reader/ChapterRenderer';
-import { PROG_CHORDS, PROG_ROCK_DOSSIER } from './data/dossiers/progRock';
+import { DOSSIER_BY_ID, DOSSIERS } from './data/dossiers';
+import { PROG_CHORDS } from './data/dossiers/progRock';
 import { CHAPTER_BY_ID } from './data/volumes';
 import { VOL_01_CHORDS } from './data/volumes/vol01';
 import { useHashRoute } from './hooks/useHashRoute';
@@ -49,6 +51,15 @@ export default function App() {
     setSidebarOpen(false);
   };
 
+  const handleSelectDossier = (dossierId: string) => {
+    if (dossierId in DOSSIER_BY_ID) {
+      navigate({ kind: 'dossier', dossierId });
+    } else {
+      navigate({ kind: 'dossiers-index' });
+    }
+    setSidebarOpen(false);
+  };
+
   const handleOpenDictionary = (termId: string) => {
     navigate({ kind: 'dictionary', termId });
     setSidebarOpen(false);
@@ -57,6 +68,11 @@ export default function App() {
   const activeChapter =
     route.kind === 'chapter'
       ? CHAPTER_BY_ID[route.chapterId] ?? CHAPTER_BY_ID['vol-01-core']
+      : undefined;
+
+  const activeDossier =
+    route.kind === 'dossier'
+      ? DOSSIER_BY_ID[route.dossierId] ?? DOSSIERS[0]
       : undefined;
 
   return (
@@ -102,16 +118,23 @@ export default function App() {
                 getEarTrainingProgress={getEarTrainingProgress}
                 onCompleteEarTraining={recordEarTrainingResult}
                 onSelectChapter={handleSelectChapter}
-                onSelectDossier={(dossierId) =>
-                  navigate({ kind: 'dossier', dossierId })
-                }
+                onSelectDossier={handleSelectDossier}
                 onOpenDictionary={handleOpenDictionary}
               />
             )}
 
-            {route.kind === 'dossier' && (
+            {route.kind === 'dossiers-index' && (
+              <DossiersIndexPage
+                onSelectDossier={handleSelectDossier}
+                onSelectChapter={handleSelectChapter}
+                getExerciseCompletion={getExerciseCompletion}
+              />
+            )}
+
+            {activeDossier && (
               <DossierRenderer
-                dossier={PROG_ROCK_DOSSIER}
+                dossier={activeDossier}
+                onBackToIndex={() => navigate({ kind: 'dossiers-index' })}
                 onSelectChapter={handleSelectChapter}
                 onOpenDictionary={handleOpenDictionary}
                 isChecklistDone={isChecklistDone}

@@ -1338,6 +1338,173 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       label: 'Subdivisão combinada em grade de 6 pontos'
     },
     relatedChapterId: 'vol-10-ritmo-avancado'
+  },
+  {
+    id: 'turnaround',
+    term: 'Turnaround',
+    symbol: 'I → V7',
+    category: 'harmonia',
+    shortDefinition:
+      'Frase ou pequena cadência nos últimos dois compassos de um ciclo (especialmente no blues de 12 compassos) que devolve a música com impulso ao início.',
+    fullExplanation:
+      'Em vez de terminar os 12 compassos parado no acorde de repouso, o turnaround cria movimento cromático ou retorno rápido ao V7 para conectar o fim de um coro ao começo do próximo.',
+    guitarTip:
+      'No blues em Mi, desça a 4ª corda (E → D♯ → D → C♯) enquanto mantém a 1ª corda solta (E4) antes de cair em B7.',
+    audioExample: {
+      type: 'scale',
+      midiNotes: [52, 51, 50, 49, 47],
+      label: 'Descida cromática clássica até o V7 (B7)'
+    },
+    relatedChapterId: 'vol-05-core'
+  },
+  {
+    id: 'power-chord',
+    term: 'Power Chord (Acorde de Quinta)',
+    symbol: 'E5, A5, D5',
+    category: 'harmonia',
+    shortDefinition:
+      'Díade formada apenas por Tônica e Quinta Justa (1–5, às vezes dobrando a oitava 1–5–8), sem terça maior ou menor.',
+    fullExplanation:
+      'Sem a 3ª, o power chord elimina qualquer ambiguidade ou batimento denso nos graves, soando neutro, percussivo e sólido tanto no violão acústico quanto na guitarra com ganho.',
+    guitarTip:
+      'Em Drop D, basta pressionar as cordas 6, 5 e 4 na mesma casa com um único dedo para tocar qualquer power chord.',
+    formula: '1 – 5J (ou 1 – 5J – 8ª)',
+    audioExample: {
+      type: 'chord',
+      midiNotes: [40, 47, 52],
+      label: 'E5 (E2 – B2 – E3)'
+    },
+    relatedChapterId: 'vol-03-consonancia'
+  },
+  {
+    id: 'shuffle',
+    term: 'Shuffle (12/8)',
+    symbol: '♩ ♪ (tercina)',
+    category: 'ritmo',
+    shortDefinition:
+      'Subdivisão ternária característica do blues e rock clássico em que cada pulso se divide em três colcheias, ligando as duas primeiras ("longo–curto").',
+    fullExplanation:
+      'Enquanto o rock reto divide o tempo em duas colcheias iguais (50% / 50%), o shuffle balança na proporção 2:1 de uma tercina (67% / 33%), criando o gingado clássico de compassos 12/8.',
+    guitarTip:
+      'Conte "1-2-3, 2-2-3, 3-2-3, 4-2-3" tocando apenas nos números "1" (descida) e "3" (subida).',
+    audioExample: {
+      type: 'rhythm',
+      accents: [2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1],
+      bpm: 112,
+      denominator: 8,
+      label: 'Pulso Shuffle em 12/8 (ênfase longo-curto)'
+    },
+    relatedChapterId: 'vol-10-ritmo-avancado'
+  },
+  {
+    id: 'walking-bass',
+    term: 'Walking Bass (Baixo Caminhante)',
+    symbol: '♩ ♩ ♩ ♩',
+    category: 'harmonia',
+    shortDefinition:
+      'Linha de baixo contínua em semínimas que conecta acordes por graus conjuntos, notas do acorde e aproximações cromáticas.',
+    fullExplanation:
+      'No violão solo, o polegar assume o papel do contrabaixista: preenche cada tempo do compasso desenhando uma melodia grave enquanto os dedos I-M-A pontuam os acordes nos contratempos.',
+    guitarTip:
+      'Use aproximações de 1 semitom acima ou abaixo para chegar na tônica do próximo acorde exatamente no tempo 1.',
+    audioExample: {
+      type: 'scale',
+      midiNotes: [45, 48, 50, 49, 50, 47, 43, 48],
+      label: 'Linha de baixo caminhante em Am7 → Dm7 → G7 → C'
+    },
+    relatedChapterId: 'vol-07-core'
+  },
+  {
+    id: 'afro-samba',
+    term: 'Afro-Samba',
+    symbol: 'Samba + Modal',
+    category: 'ritmo',
+    shortDefinition:
+      'Linguagem brasileira criada por Baden Powell e Vinicius de Moraes nos anos 1960 fundindo síncopes afro-brasileiras, violão erudito e harmonia modal.',
+    fullExplanation:
+      'Os afro-sambas usam linhas de baixo ostinatas inspiradas no berimbau e atabaques, harmonias menores modais (Dórico/Frígio) e ligados expressivos no violão de nylon.',
+    guitarTip:
+      'Mantenha o polegar firme num padrão sincopado repetitivo enquanto os dedos superiores alternam terças e sextas.',
+    audioExample: {
+      type: 'chord',
+      midiNotes: [45, 52, 57, 60, 65],
+      label: 'Colorido menor modal característico'
+    },
+    relatedChapterId: 'vol-08-core'
+  },
+  {
+    id: 'fingerpicking',
+    term: 'Fingerpicking (Travis Picking)',
+    symbol: 'P alternado + I/M',
+    category: 'tecnica',
+    shortDefinition:
+      'Técnica de violão em que o polegar mantém uma batida alternada constante entre dois bordões enquanto os dedos agudos tocam a melodia sincopada.',
+    fullExplanation:
+      'Popularizada por Merle Travis, Chet Atkins, Bert Jansch e Nick Drake, cria a ilusão de dois violões tocando ao mesmo tempo — uma base rítmica firme nos graves e uma melodia lírica acima.',
+    guitarTip:
+      'Treine primeiro apenas o polegar alternando entre a 6ª e a 4ª corda (ou 5ª e 4ª) como um relógio antes de adicionar os dedos agudos.',
+    audioExample: {
+      type: 'scale',
+      midiNotes: [48, 64, 52, 60, 48, 64, 52, 62],
+      label: 'Padrão alternado polegar + primas em C'
+    },
+    relatedChapterId: 'vol-02-core'
+  },
+  {
+    id: 'hammer-on',
+    term: 'Hammer-On / Pull-Off (Ligados)',
+    symbol: 'h / p',
+    category: 'tecnica',
+    shortDefinition:
+      'Articulação de mão esquerda em que uma nota é soada martelando o dedo na corda (hammer-on) ou puxando-a levemente ao soltar (pull-off) sem novo ataque da mão direita.',
+    fullExplanation:
+      'Além de dar fluidez vocal a solos, hammer-ons dentro de acordes abertos (como 0h2 na 4ª corda de C ou G) criam movimento melódico interno no folk e no rock acústico.',
+    guitarTip:
+      'No hammer-on, ataque com a ponta firme do dedo próximo ao traste; no pull-off, faça um leve "beliscão" para baixo para manter o volume.',
+    audioExample: {
+      type: 'interval',
+      midiNotes: [50, 52],
+      label: 'Ligado D3 → E3 (casa 0 → casa 2)'
+    },
+    relatedChapterId: 'vol-06-core'
+  },
+  {
+    id: 'slide-guitar',
+    term: 'Slide / Glissando',
+    symbol: '/ ou \\',
+    category: 'tecnica',
+    shortDefinition:
+      'Deslizamento contínuo do dedo (ou de um tubo de vidro/metal) ao longo da corda ligando duas alturas sem interrupção do som.',
+    fullExplanation:
+      'No blues e no folk, o slide aproxima o violão da inflexão microtonal da voz humana — especialmente quando usado em afinações abertas como Open D e Open G.',
+    guitarTip:
+      'Mantenha pressão constante enquanto desliza até a casa de destino e mire exatamente o filete metálico se estiver usando bottleneck.',
+    audioExample: {
+      type: 'interval',
+      midiNotes: [52, 55],
+      label: 'Deslizamento melódico E3 → G3'
+    },
+    relatedChapterId: 'vol-06-core'
+  },
+  {
+    id: 'batida-bossa',
+    term: 'Batida de Bossa Nova',
+    symbol: 'P + I–M–A (2 comp.)',
+    category: 'ritmo',
+    shortDefinition:
+      'Síntese violonística criada por João Gilberto em que o polegar marca o surdo (tempos 1 e 3) enquanto I-M-A puxam os acordes com síncopes de tamborim.',
+    fullExplanation:
+      'O padrão clássico dura dois compassos de 4/4 (ou 2/4), alternando acordes antecipados no contratempo com pausas secas que fazem a harmonia "flutuar" sobre o pulso.',
+    guitarTip:
+      'Toque as puxadas de I-M-A de forma seca e equilibrada (sem arpejar demais), abafando rapidamente ao devolver os dedos às cordas.',
+    audioExample: {
+      type: 'rhythm',
+      accents: [2, 0, 1, 1, 0, 1, 1, 0],
+      bpm: 112,
+      denominator: 8,
+      label: 'Célula sincopada de Bossa Nova em colcheias'
+    },
+    relatedChapterId: 'vol-02-core'
   }
 ];
 

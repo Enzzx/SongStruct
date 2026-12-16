@@ -140,6 +140,8 @@ export interface ProgressionData {
   id: string;
   name: string;
   subtitle?: string;
+  romanNumerals?: string;
+  grooveNote?: string;
   chords: ProgressionChord[];
   bpm: number;
   timeSignature: TimeSignatureConfig;
@@ -291,13 +293,51 @@ export interface VolumePartGroup {
   volumes: Volume[];
 }
 
+export interface DossierKeyTrack {
+  title: string;
+  year: number;
+  whatToListenFor: string;
+}
+
+export interface DossierPioneer {
+  artist: string;
+  period: string;
+  roleInGenre: string;
+  theoreticalImpact: string;
+  keyTracks: DossierKeyTrack[];
+}
+
+export interface DossierInteractiveConcept {
+  label: string;
+  midiChords: Array<{ label: string; midiNotes: number[] }>;
+  bpm: number;
+}
+
+export interface DossierTrackBreakdown {
+  artist: string;
+  track: string;
+  year: number;
+  keyAndMeter: string;
+  whyItMatters: string;
+  musicalAnatomy: string[];
+  interactiveConcept?: DossierInteractiveConcept;
+}
+
 export interface GenreDossier {
   id: string;
   name: string;
   tagline: string;
+  era: string;
+  difficultyRange: string;
+  overview: string;
   prerequisiteChapterIds: string[];
   theoreticalDNA: Array<{ title: string; summary: string; linkedChapterId: string }>;
-  idiomaticTechniques: Array<{ name: string; description: string }>;
+  pioneersAndInfluences: DossierPioneer[];
+  signatureFretboardLab: {
+    title: string;
+    description: string;
+    preset: FretboardPreset;
+  };
   progressions: ProgressionData[];
   chordsToInspect?: ChordDiagramData[];
   featuredTimeSignature?: {
@@ -306,10 +346,7 @@ export interface GenreDossier {
     defaultBpm: number;
     timeSignature: TimeSignatureConfig;
   };
-  listeningReferences: Array<{
-    artist: string;
-    track: string;
-    focus: string;
-  }>;
+  trackBreakdowns: DossierTrackBreakdown[];
+  idiomaticTechniques: Array<{ name: string; description: string; linkedChapterId?: string }>;
   exercises: CrossReferenceExercise[];
 }
