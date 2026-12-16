@@ -167,8 +167,8 @@ export const VOLUME_05: Volume = {
           type: 'prose',
           heading: '5.1 Como a escala gera sua família de 7 acordes',
           paragraphs: [
-            'Se você pegar cada nota da {{term:escala-maior}} e pular notas de duas em duas (empilhando terças usando apenas notas da própria escala), nasce o {{term:campo-harmonico}}: uma família fixa de sete tríades onde a qualidade de cada grau nunca muda em nenhum tom maior: **I (Maior), ii (menor), iii (menor), IV (Maior), V (Maior), vi (menor) e vii° (diminuto)**.',
-            'Olhe para o {{term:ciclo-das-quintas}} abaixo: os três acordes maiores principais (`IV`, `I`, `V`) ficam literalmente lado a lado no anel externo, com suas respectivas relativas menores (`ii`, `vi`, `iii`) logo abaixo no anel interno. Clique em qualquer tonalidade para conferir instantaneamente seus sete acordes e ouvir cada um no violão.'
+            'Se você pegar cada uma das sete notas da {{term:escala-maior}} e empilhar notas de duas em duas usando exclusivamente notas pertencentes à própria escala (tônica, terça e quinta diatônicas), nasce o {{term:campo-harmonico}}: a família natural de sete acordes de uma tonalidade. O detalhe mais libertador é que a qualidade de cada grau é idêntica em todos os 12 tons maiores: **I (Maior), ii (menor), iii (menor), IV (Maior), V (Maior), vi (menor) e vii° (diminuto)**.',
+            'Olhe para o {{term:ciclo-das-quintas}} abaixo e perceba como a geometria explica a harmonia: para qualquer tonalidade escolhida no topo (`I`), sua Subdominante (`IV`) está imediatamente uma casa à esquerda e sua Dominante (`V`) uma casa à direita — formando o trio maior `IV–I–V` presente em milhares de canções do folk, blues e pop. Logo abaixo no anel interno aparecem suas três relativas menores (`ii`, `vi`, `iii`). Clique em qualquer tom para enxergar essa rede e ouvir cada acorde no violão.'
           ]
         },
         {
@@ -184,8 +184,8 @@ export const VOLUME_05: Volume = {
           type: 'prose',
           heading: '5.2 As três funções harmônicas e o capotraste inteligente',
           paragraphs: [
-            'Cada um dos sete acordes carrega uma {{term:funcao-harmonica|função harmônica}} clara. **Tônica (`I`, `vi`, `iii`)** entrega estabilidade e sensação de casa; **Subdominante (`IV`, `ii`)** cria movimento e afasta a música do repouso sem gerar choque; **Dominante (`V`, `vii°`)** concentra tensão (especialmente pela nota sensível, 7º grau da escala) pedindo retorno imediato para a Tônica.',
-            'Esse raciocínio funcional torna a transposição instantânea: uma progressão `I – V – vi – IV` soa estruturalmente idêntica em Sol (`G – D – Em – C`) ou em Dó (`C – G – Am – F`). E quando o arranjo pede o timbre brilhante das cordas soltas em uma tonalidade cheia de bemóis ou sustenidos (como `E♭` ou `B♭`), o **capotraste** simplesmente desloca o "zero" do braço para você usar os moldes abertos mais musicais.'
+            'Conhecer os sete acordes é apenas metade da história; o que guia seu ouvido ao tirar uma música é a {{term:funcao-harmonica|função harmônica}} que cada grau exerce no discurso. Os acordes de **Tônica (`I`, `vi`, `iii`)** entregam repouso e centro de gravidade; os de **Subdominante (`IV`, `ii`)** afastam a música de casa criando movimento sereno; e os de **Dominante (`V`, `vii°`)** concentram tensão — especialmente através da nota sensível (7º grau da escala) — exigindo retorno para a Tônica. Por dividirem as mesmas funções e notas-chave, acordes da mesma família podem se substituir (`IV ↔ ii` ou `I ↔ vi`) sem quebrar a melodia.',
+            'Pensar por números romanos e funções torna a transposição instantânea: em vez de decorar "Sol–Ré–Mim–Dó", você memoriza `I – V – vi – IV` e reproduz a mesma estrutura em qualquer tom. E quando uma música está em `E♭` ou `B♭`, mas o arranjo pede o timbre brilhante das cordas soltas do **Volume 1**, o **capotraste** resolve o impasse com elegância: basta colocá-lo na 3ª casa e tocar os moldes abertos de `G` (`G–D–Em–C`), que soarão exatamente em `B♭`.'
           ]
         },
         {

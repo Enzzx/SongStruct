@@ -8,6 +8,7 @@ import type { ChordDiagramData, HarmonicRole } from '../../types/curriculum';
 interface ChordXRayProps {
   title?: string;
   chords: ChordDiagramData[];
+  onEditInSandbox?: (chord: ChordDiagramData) => void;
 }
 
 type LabelViewMode = 'role' | 'note' | 'finger';
@@ -21,13 +22,18 @@ function getRoleFillColor(role?: HarmonicRole): string {
       return '#059669'; // esmeralda — Terça
     case '5J':
     case '♭5':
+    case '♯5':
       return '#475569'; // ardósia — Quinta
     default:
-      return '#7C3AED'; // violeta — Sétimas e tensões (7M, ♭7, 9, 6, 11)
+      return '#7C3AED'; // violeta — Sétimas, suspensões e tensões
   }
 }
 
-export function ChordXRay({ title = 'Raio-X do Acorde', chords }: ChordXRayProps) {
+export function ChordXRay({
+  title = 'Raio-X do Acorde',
+  chords,
+  onEditInSandbox
+}: ChordXRayProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [labelMode, setLabelMode] = useState<LabelViewMode>('role');
   const [flashingString, setFlashingString] = useState<number | null>(null);
@@ -333,6 +339,15 @@ export function ChordXRay({ title = 'Raio-X do Acorde', chords }: ChordXRayProps
             >
               Arpejo
             </button>
+            {onEditInSandbox && (
+              <button
+                type="button"
+                onClick={() => onEditInSandbox(chord)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-amber-700/50 text-amber-800 hover:bg-amber-50 dark:border-amber-500/50 dark:text-amber-300 dark:hover:bg-amber-950/40"
+              >
+                Personalizar no Modo Livre →
+              </button>
+            )}
           </div>
 
           {/* Legenda funcional */}

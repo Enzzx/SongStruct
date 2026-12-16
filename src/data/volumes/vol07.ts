@@ -203,8 +203,8 @@ export const VOLUME_07: Volume = {
           type: 'prose',
           heading: '7.1 Os quatro sabores fundamentais das tétrades',
           paragraphs: [
-            'Ao empilhar mais uma terça acima da quinta de uma tríade nasce a {{term:tetrade|tétrade}} (`1–3–5–7`). Cada combinação de terça e sétima cria uma personalidade imediata: **Maj7 (`1–3–5–7M`)** soa ampla e contemplativa; **m7 (`1–♭3–5–♭7`)** entrega maciez; **7 Dominante (`1–3–5–♭7`)** guarda o {{term:tritono}} entre 3ª e ♭7 exigindo resolução; e **m7♭5 (`1–♭3–♭5–♭7`)** funciona como ponte dramática em tons menores.',
-            'No violão, tentar tocar todas as 6 cordas em acordes com sétima costuma soar carregado. A solução profissional é o {{term:shell-voicing}}: manter apenas **Tônica, Terça e Sétima**, omitindo a 5ª justa.'
+            'Quando adicionamos mais uma terça acima da quinta de qualquer tríade, nascem as {{term:tetrade|tétrades}} (`1–3–5–7`), e o violão imediatamente ganha profundidade de cinema, Bossa Nova e Jazz. Cada combinação de terça e sétima pinta uma atmosfera precisa: **Maj7 (`1–3–5–7M`)** soa ampla e contemplativa; **m7 (`1–♭3–5–♭7`)** traz calor aveludado; **7 Dominante (`1–3–5–♭7`)** aprisiona um {{term:tritono}} instável entre a 3ª maior e a 7ª menor pedindo resolução; e **m7♭5 (`1–♭3–♭5–♭7`)** atua como ponte tensa antes de dominantes em tons menores.',
+            'O erro mais comum no violão ao enfrentar tétrades é tentar tocar todas as 6 cordas com pestanas pesadas: o excesso de notas repetidas embola os médios-graves e trava os dedos. A técnica profissional é enxugar pelo {{term:shell-voicing}}: manter apenas **Tônica, Terça e Sétima** (omitindo a 5ª justa, que não muda a cor funcional do acorde). Com apenas três dedos você ganha clareza de estúdio e espaço livre para adicionar extensões no **Volume 10**.'
           ]
         },
         {
@@ -216,8 +216,8 @@ export const VOLUME_07: Volume = {
           type: 'prose',
           heading: '7.2 Condução de vozes, inversões e baixo pedal',
           paragraphs: [
-            'A {{term:conducao-de-vozes|condução de vozes}} busca o menor caminho físico e melódico entre um acorde e o próximo: notas em comum ficam paradas e as que precisam mudar andam apenas 1 ou 2 semitons. Em `Dm7 → G7 → Cmaj7`, a terça e a sétima se transformam uma na outra movendo apenas 1 casa — evitando saltos bruscos e deixando o encadeamento fluido.',
-            'Combinada a {{term:inversao|inversões}} (`C/E`, `G/B`) e ao **baixo pedal** (uma mesma nota grave repetida sob vários acordes), essa economia transforma progressões simples em arranjos elegantes. Ouça no player abaixo como as vozes-guia caminham quase sem saltar.'
+            'Por que um acorde parece deslizar naturalmente para o próximo nas mãos de João Gilberto ou Tom Jobim enquanto parece dar saltos bruscos na mão de quem lê cifras cruas? A resposta é a {{term:conducao-de-vozes}}: tratar cada corda do violão como uma pequena linha melódica que busca o menor caminho possível. Notas compartilhadas permanecem paradas no mesmo traste, enquanto a 3ª e a 7ª caminham apenas 1 ou 2 semitons (`F → E` e `C → B` entre `Dm7 → G7 → Cmaj7`).',
+            'Somando {{term:inversao|inversões}} (`C/E`, `G/B`) para desenhar baixos cantantes e o recurso do **baixo pedal** (sustentar uma mesma nota grave solta sob diferentes acordes agudos), você conecta progressões inteiras na mesma região do braço com suavidade absoluta — exatamente a base da linguagem que exploramos no **Dossiê de Bossa Nova & MPB**.'
           ]
         },
         {

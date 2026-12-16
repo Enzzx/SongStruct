@@ -281,8 +281,8 @@ export const VOLUME_03: Volume = {
           type: 'prose',
           heading: '3.1 Intervalos: os tijolos de toda melodia e acorde',
           paragraphs: [
-            'Memorizar notas isoladas não explica por que um acorde soa alegre e outro melancólico; o que cria emoção musical é a **distância entre duas notas**, chamada {{term:intervalo}}. Classificamos intervalos pelo número de letras da escala (`2ª, 3ª, 4ª, 5ª…`) e pela qualidade (**justo**, **maior**, **menor**, **aumentado** ou **diminuto**).',
-            'Dois intervalos dominam a construção de acordes básicos: a **5ª justa** (7 semitons), que dá sustentação neutra e poderosa, e a **3ª**, que decide o gênero emocional do acorde — a **3ª maior** (4 semitons) soa luminosa e assertiva, enquanto a **3ª menor** (3 semitons) traz recolhimento e melancolia.'
+            'Decorar nomes isolados de notas não explica por que um acorde soa ensolarado e outro melancólico; o que cria emoção musical é a **relação de distância entre duas notas**, chamada {{term:intervalo}}. Classificamos todo intervalo por dois dados complementares: o número de degraus alfabéticos percorridos (`2ª, 3ª, 4ª, 5ª…`) e a qualidade exata em semitons (**justo**, **maior**, **menor**, **aumentado** ou **diminuto**).',
+            'Dois intervalos governam a construção de todos os acordes fundamentais do violão: a **5ª justa** (7 semitons), que entrega estabilidade neutra e encorpada (e sozinha já forma o {{term:power-chord}} do rock), e a **3ª**, que atua como interruptor emocional imediato — a **3ª maior** (4 semitons) soa luminosa e resoluta, enquanto a **3ª menor** (3 semitons) tinge o acorde de recolhimento e introspecção. No violão, esses intervalos também viram **desenhos geométricos fixos** (exceto ao cruzar o degrau Sol→Si do Vol. 1), permitindo enxergar terças e quintas pelo braço sem contar casas.'
           ]
         },
         {
@@ -319,8 +319,8 @@ export const VOLUME_03: Volume = {
           type: 'prose',
           heading: '3.2 Tríades no violão e os 8 acordes abertos fundamentais',
           paragraphs: [
-            'Uma {{term:triade|tríade}} empilha exatamente três notas: **Tônica (1)**, **Terça (3)** e **Quinta (5)**. Com apenas essas três notas formamos os três sabores principais: **Maior (`1–3–5`)**, **Menor (`1–♭3–5`)** e **Diminuta (`1–♭3–♭5`)**. Mesmo quando você rasgueia seis cordas no violão, está apenas dobrando essas mesmas três notas em oitavas diferentes.',
-            'Os oito acordes abertos essenciais (`C, A, G, E, D, Am, Em, Dm`) ganham sentido imediato quando você olha para a função de cada dedo no Raio-X abaixo. Ao trocar de um acorde para outro, identifique sempre o {{term:dedo-pivo|dedo-pivô}} antes de levantar a mão inteira.'
+            'Uma {{term:triade|tríade}} empilha exatamente três notas distintas em saltos de terça: **Tônica (1)**, **Terça (3)** e **Quinta (5)**. Com apenas essas três peças montamos as qualidades fundamentais: **Maior (`1–3M–5J`)**, **Menor (`1–♭3–5J`)** e **Diminuta (`1–♭3–♭5`)** — além da tríade **Aumentada (`1–3M–♯5`)**. Mesmo quando você rasgueia todas as seis cordas de um `Em` ou `G` aberto, está ouvindo apenas três notas dobradas em oitavas diferentes para dar volume acústico.',
+            'Os oito acordes abertos fundamentais (`C, A, G, E, D, Am, Em, Dm`) deixam de ser desenhos aleatórios quando você lê a função de cada dedo no Raio-X abaixo: você enxerga na hora por que baixar 1 casa na 1ª corda transforma `D` em `Dm` ou por que `C` e `Am` compartilham dois dedos imóveis — o famoso {{term:dedo-pivo|dedo-pivô}} que elimina pausas na troca de acordes e prepara o caminho para as pestanas móveis do **Volume 4**.'
           ]
         },
         {
@@ -525,8 +525,8 @@ export const VOLUME_03: Volume = {
           type: 'prose',
           heading: '3.3.1 Posição fundamental, 1ª e 2ª inversão em 3 cordas',
           paragraphs: [
-            'Uma {{term:triade|tríade}} tem três notas — portanto possui três formas de empilhamento. Na **posição fundamental**, a Tônica está na base (`1–3–5`). Na **1ª {{term:inversao|inversão}}**, a Terça assume o baixo (`3–5–1`, cifrada como `C/E`). Na **2ª inversão**, a Quinta fica na base (`5–1–3`, como `C/G`).',
-            'No braço do violão, dividir essas formas por conjuntos de três cordas adjacentes (`1-2-3`, `2-3-4` e `3-4-5`) revela apenas três formatos móveis que percorrem toda a extensão do instrumento. Quando você alterna `C`, `F` e `G` usando a inversão mais próxima da mão em vez de voltar à casa 1, as notas internas caminham apenas 1 ou 2 casas.'
+            'Uma {{term:triade|tríade}} possui três notas — logo pode ser organizada em três posições verticais diferentes. Na **posição fundamental**, a Tônica sustenta a base (`1–3–5`). Na **1ª {{term:inversao|inversão}}**, a Terça assume a ponta mais grave (`3–5–1`, cifrada como `C/E`). Na **2ª inversão**, é a Quinta que fica na base (`5–1–3`, como `C/G`). O acorde continua sendo Dó Maior, mas sua cor e sua capacidade de ligação mudam completamente.',
+            'No braço do violão, dividir essas formas por conjuntos de três cordas adjacentes (`1-2-3`, `2-3-4` e `3-4-5`) revela três moldes móveis compactos que viajam pelo instrumento inteiro — preparando diretamente a condução econômica de vozes que aprofundaremos no **Volume 7**. Quando você encadeia `C`, `F` e `G` nas três cordas agudas usando a inversão mais próxima da mão em vez de voltar sempre à 1ª casa, as notas internas caminham apenas 1 ou 2 trastes, o som fica limpo e você nunca disputa espaço com o contrabaixo.'
           ]
         },
         {

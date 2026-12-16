@@ -80,7 +80,7 @@ export const FOLK_POP_DOSSIER: GenreDossier = {
   era: 'Anos 1960 – Presente',
   difficultyRange: 'Iniciante → Intermediário',
   overview:
-    'O Folk e o Pop Acústico são o laboratório perfeito para quem está consolidando os **Volumes 1 a 5**: mostram que você não precisa de dezenas de acordes raros para emocionar, desde que domine o pêndulo da mão direita, ornamentações com {{term:hammer-on|hammer-ons}}, {{term:inversao|inversões}} para conduzir o baixo e o uso estratégico de {{term:afinacao-aberta|afinações alternativas}} e capotraste.',
+    'O Folk e o Pop Acústico são o laboratório perfeito para consolidar tudo o que construímos nos **Volumes 1 a 5**: mostram na prática que você não precisa de dezenas de cifras raras para emocionar, desde que controle o pêndulo da mão direita, os ornamentos sutis dentro dos acordes abertos e a condução melódica do polegar.\n\nHistoricamente, o ressurgimento do violão folk nos anos 1960 transformou o instrumento de acompanhamento de estúdio em voz principal das canções de protesto e autorais — primeiro através das tríades diretas e {{term:hammer-on|hammer-ons}} rítmicos de Bob Dylan e Neil Young, depois pela explosão polifônica do {{term:fingerpicking}} britânico e das {{term:afinacao-aberta|afinações abertas}} de Joni Mitchell.\n\nNo campo harmônico, bandas como os Beatles provaram que é possível inserir {{term:inversao|inversões}} elegantes (`C → G/B → Am`), acordes suspensos e toques de {{term:emprestimo-modal}} (`iv` menor) mantendo o som completamente acessível e cantável.',
   prerequisiteChapterIds: [
     'vol-01-core',
     'vol-02-core',

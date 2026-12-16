@@ -268,8 +268,8 @@ export const VOLUME_08: Volume = {
           type: 'prose',
           heading: '8.1 O segredo da nota característica',
           paragraphs: [
-            'Se você tocar a escala de Dó Maior sobre um acorde parado de C, ouvirá o modo **Jônio** (alegre e estável). Se tocar exatamente as mesmas notas sobre um baixo contínuo em Ré, porém, o centro de gravidade muda e o ouvido passa a ouvir tudo a partir de D: nasce o {{term:modo-grego|modo}} **Dórico**. Na prática, em vez de fazer contas de "relativo de quem?", compare sempre os {{term:modo-grego|Modos Gregos}} diretamente contra a escala Maior ou Menor da mesma tônica.',
-            'Três modos maiores e três menores dominam o uso real: nos maiores, o **Jônio** é o padrão, o {{term:modo-lidio|Lídio}} eleva a 4ª (`♯4`, onírico) e o {{term:modo-mixolidio|Mixolídio}} abaixa a 7ª (`♭7`, pulsante). Nos menores, o **Eólio** é o menor natural, o {{term:modo-dorico|Dórico}} eleva a 6ª (`♮6`, elegante) e o {{term:modo-frigio|Frígio}} abaixa a 2ª (`♭2`, sombrio). O sétimo modo, **Lócrio**, traz `♭2` e `♭5` atuando sobre acordes meio-diminutos.'
+            'Se você tocar as notas de Dó Maior sobre um acorde parado de C, ouvirá o modo **Jônio** (luminoso e estável). Se tocar exatamente as mesmas teclas brancas sobre um baixo contínuo em Ré, porém, o ponto de gravidade muda e o ouvido passa a julgar cada intervalo em relação ao Ré: nasce o {{term:modo-grego|modo}} **Dórico**. Em vez de perder tempo calculando "qual é o relativo de quem" durante uma música, o método intuitivo é comparar todos os {{term:modo-grego|Modos Gregos}} contra a escala Maior ou Menor da mesma tônica — como trocar o filtro de iluminação sobre o mesmo acorde.',
+            'Seis modos governam a prática violonística (enquanto o sétimo, **Lócrio**, traz `♭2` e `♭5` atuando sobre acordes meio-diminutos): nos modos com terça maior, o **Jônio** é o padrão neutro, o {{term:modo-lidio|Lídio}} eleva a 4ª (`♯4`, criando flutuação espacial) e o {{term:modo-mixolidio|Mixolídio}} rebaixa a 7ª (`♭7`, entregando o balanço do rock clássico e do baião). Nos modos menores, o **Eólio** é a menor natural, o {{term:modo-dorico|Dórico}} eleva a 6ª (`♮6`, som sofisticado de Pink Floyd e Santana) e o {{term:modo-frigio|Frígio}} rebaixa a 2ª (`♭2`, tensão espanhola e metal). Ouça o mapa de Mi Dórico abaixo mantendo a 6ª corda solta como referência.'
           ]
         },
         {
@@ -381,8 +381,8 @@ export const VOLUME_08: Volume = {
           type: 'prose',
           heading: '8.2.1 Frígio Dominante, Lídio ♭7 e Escala Alterada',
           paragraphs: [
-            'Partindo da {{term:menor-harmonica}}, seu 5º modo é o mais famoso: o {{term:frigio-dominante}} (`1–♭2–3–4–5–♭6–♭7`). Sobre um acorde de `E7` caminhando para `Am`, ele preserva o semitom espanhol (`E–F`) ao mesmo tempo em que destaca a sensível (`G♯`), gerando o som inconfundível do flamenco e do metal neoclássico.',
-            'Da {{term:menor-melodica}} nascem duas armas centrais da harmonia contemporânea: no 4º grau surge o {{term:lidio-b7|Lídio ♭7}} (`1–2–3–♯4–5–6–♭7`), perfeito para acordes `7(♯11)` e substitutos trítonos; e no 7º grau surge a {{term:escala-alterada|Escala Alterada (Superlócrio)}} (`1–♭9–♯9–3–♭5–♯5–♭7`), onde nenhuma nota é "neutra" — todas conduzem dramaticamente para a tônica seguinte.'
+            'Partindo da {{term:menor-harmonica}}, seu 5º modo resolve um dilema clássico do violão: quando você está em Lá menor e aparece o acorde dominante `E7`, a escala menor natural falha porque tem `G` natural em vez de `G♯`. Ao começar Lá menor harmônica a partir de Mi (`E–F–G♯–A–B–C–D`), nasce o {{term:frigio-dominante}} (`1–♭2–3–4–5–♭6–♭7`), unindo a dramaticidade flamenca da `♭2` (`F`) com a força de resolução da 3ª maior (`G♯`).',
+            'Já da {{term:menor-melodica}} nascem duas cores indispensáveis no jazz, na MPB e no fusion. No 4º grau surge o {{term:lidio-b7|Lídio ♭7}} (`1–2–3–♯4–5–6–♭7`), perfeito para acordes dominantes que não querem resolver (`7♯11`, `SubV7` ou `IV7`), porque substitui a 4ª justa chocante pela `♯4` luminosa. E no 7º grau aparece a {{term:escala-alterada|Escala Alterada (Superlócrio)}} (`1–♭9–♯9–3–♭5–♯5–♭7`), que você acha instantaneamente tocando a menor melódica **1 semitom acima da tônica do dominante** (ex: `A♭` menor melódica sobre `G7alt`), cercando a 3ª e a ♭7 de tensões a 1 casa das notas de chegada.'
           ]
         },
         {
@@ -476,8 +476,8 @@ export const VOLUME_08: Volume = {
           type: 'prose',
           heading: '8.3.1 Por que existem apenas 3 diminutas e 2 tons inteiros',
           paragraphs: [
-            'A {{term:escala-diminuta}} alterna estritamente **Tom e Semitom** formando 8 notas que dividem as 12 casas em quatro blocos iguais de 3 semitons. Por causa dessa simetria, avançar qualquer frase em 3 casas cai exatamente sobre as mesmas notas da escala! Na prática, existem apenas três coleções diminutas distintas em toda a música.',
-            'Já a {{term:tons-inteiros|Escala de Tons Inteiros}} avança sempre de 2 em 2 casas (`T–T–T–T–T–T`). Sem semitons nem quintas justas para apontar um repouso óbvio, ela cria uma sensação de gravidade suspensa ideal para introduções cinematográficas ou acordes dominantes aumentados (`G7♯5`).'
+            'Diferente das escalas de sete notas, cujo formato no braço muda completamente entre uma região e outra, a {{term:escala-diminuta}} constrói uma engrenagem geométrica simétrica: alterna estritamente **Tom e Semitom** (ou Semitom–Tom) gerando 8 notas que dividem as 12 casas em quatro fatias idênticas de 3 semitons. Na prática do violão, qualquer frase ou arpejo que você montar na casa 2 pode ser copiado identicamente nas casas 5, 8 e 11 sem alterar uma única abertura de dedo — tornando passagens rápidas sobre acordes diminutos (`C°7 → Dm7`) e dominantes `7(♭9, 13)` surpreendentemente fáceis de mapear.',
+            'No outro extremo simétrico está a {{term:tons-inteiros|Escala de Tons Inteiros}}: seis notas separadas apenas por passos de 2 casas (`T–T–T–T–T–T`). Como não há nenhum semitom nem 5ª justa para puxar o ouvido rumo a uma tônica óbvia, ela cria uma sensação de suspensão onírica e futurista sobre acordes dominantes aumentados (`G7♯5`) — e todo desenho se repete idêntico apenas deslizando 2 casas para frente ou para trás.'
           ]
         },
         {

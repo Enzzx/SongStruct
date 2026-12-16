@@ -83,7 +83,7 @@ export const BOSSA_NOVA_MPB_DOSSIER: GenreDossier = {
   era: 'Final dos anos 1950 – Presente',
   difficultyRange: 'Intermediário → Avançado',
   overview:
-    'A Bossa Nova e a MPB elevaram o violão acústico a instrumento de vanguarda mundial ao unir a síncope percussiva do samba à sofisticação de {{term:tetrade|tétrades}}, {{term:tensoes|extensões}} (`9`, `13`, `♯11`) e {{term:conducao-de-vozes}} minimalista. Este dossiê conecta os **Volumes 5 a 10**, transformando o seu polegar e os dedos I-M-A em bateria e piano ao mesmo tempo.',
+    'No final dos anos 1950, a Bossa Nova e a MPB colocaram o violão acústico brasileiro no centro da harmonia mundial. O ponto de virada não foi apenas acrescentar acordes sofisticados, mas transformar o instrumento em uma síntese de bateria e piano: a {{term:batida-bossa}} criada por João Gilberto condensa o surdo no polegar e o tamborim nas puxadas sincopadas de `I-M-A`.\n\nHarmonicamente, este dossiê amarra os **Volumes 5 a 10**: mostra como Tom Jobim apoiou melodias cantáveis sobre {{term:tensoes|extensões (`9ª`, `13ª`, `♯11`)}} e ligou acordes com {{term:dominante-secundario|dominantes secundários}} e {{term:subv7|SubV7}} de baixos cromáticos descendentes — tudo com {{term:shell-voicing|shell voicings}} enxutos que economizam dedos e evitam graves embolados.\n\nNa sequência, Baden Powell expandiu o vocabulário com os {{term:afro-samba|afro-sambas}} e o {{term:contraponto}} erudito, enquanto Milton Nascimento e o Clube da Esquina cruzaram essa sofisticação com {{term:slash-chord|acordes híbridos}} e cordas soltas herdadas do folk e do rock.',
   prerequisiteChapterIds: [
     'vol-05-core',
     'vol-07-core',

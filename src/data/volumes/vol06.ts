@@ -122,8 +122,8 @@ export const VOLUME_06: Volume = {
           type: 'prose',
           heading: '6.1 Relativa menor e os três sabores do mundo menor',
           paragraphs: [
-            'Toda tonalidade maior possui uma {{term:relativa-menor}} exatamente 3 semitons abaixo (o 6º grau): **Dó Maior (`C`) e Lá Menor (`Am`)** dividem exatamente as mesmas sete notas naturais, mas mudam o centro gravitacional. Na **menor natural** (`A–B–C–D–E–F–G`), o 5º grau gera um acorde menor (`Em`), com resolução suave e melancólica.',
-            'Quando a música pede um retorno dramático e firme para `Am`, substituímos `Em` por `E7` — e para que a escala acompanhe essa mudança, elevamos o 7º grau (`G → G♯`) criando a {{term:menor-harmonica}}. Se quisermos suavizar o salto exótico de 1,5 tom entre `F` e `G♯` em uma melodia cantável, elevamos também o 6º grau (`F → F♯`) chegando à {{term:menor-melodica}}.'
+            'Muita gente estuda escalas menores como se fossem um universo totalmente à parte do maior, mas no braço do violão os dois mundos compartilham exatamente as mesmas casas. Toda tonalidade maior abriga uma {{term:relativa-menor}} exatos 3 semitons (três casas) abaixo — o 6º grau da escala: **Dó Maior (`C`) e Lá Menor (`Am`)** contêm exatamente as mesmas sete notas naturais, mudando apenas qual acorde funciona como casa de repouso. Quando tocamos essas sete notas a partir de Lá (`A–B–C–D–E–F–G`), ouvimos a **menor natural**, cujo 5º grau gera um acorde menor (`Em`) com resolução suave e melancólica.',
+            'Por que existem outras duas variações da escala menor? O motivo é puramente harmônico: `Em` não tem a sensível (`G♯`) necessária para puxar o ouvido com força de volta para `Am`. Quando o compositor troca `Em` por `E7` (`V7`), a escala precisa acompanhar essa mudança elevando a 7ª (`G → G♯`) — assim nasce a {{term:menor-harmonica}}. Esse ajuste resolve o acorde dominante, mas deixa um salto dramático de 1,5 tom entre `F` e `G♯`; quando queremos suavizar esse salto em melodias cantáveis (ou gerar os modos avançados que veremos no **Vol. 8.2**), elevamos também a 6ª (`F → F♯`), chegando à {{term:menor-melodica}}.'
           ]
         },
         {
@@ -135,8 +135,8 @@ export const VOLUME_06: Volume = {
           type: 'prose',
           heading: '6.2 Pentatônica, Blue Note e técnicas de expressão',
           paragraphs: [
-            'Se a escala de sete notas às vezes parece conter notas demais para criar melodias memoráveis, a solução é enxugar a coleção: removendo a 2ª e a 6ª menor da escala menor natural obtemos a {{term:pentatonica|pentatônica menor}} (`1–♭3–4–5–♭7`), um desenho simétrico com exatamente **duas notas por corda** que cai debaixo dos dedos em cinco posições pelo braço.',
-            'Adicionando apenas uma nota cromática entre a 4ª e a 5ª justa — a {{term:blue-note}} (`♭5`) — ganhamos a tensão vocal do blues. Para fazer essas cinco ou seis notas respirarem como canto no violão, substitua ataques mecânicos por ligados (**hammer-on** e **pull-off**), **slides** e **bends** controlados.'
+            'Se uma escala de sete notas às vezes parece carregar notas tensas demais na hora de improvisar um solo, o segredo está em subtrair os dois pontos de maior atrito. Removendo a 2ª e a 6ª menor da escala menor natural obtemos a {{term:pentatonica|pentatônica menor}} (`1–♭3–4–5–♭7`), que se encaixa no braço em cinco "caixas" com exatamente **duas notas por corda** — a geometria mais ágil e ergonômica do instrumento para rock, blues e pop.',
+            'Para injetar expressão humana e vocal nessas cinco notas, o blues e o rock adicionam um único tempero cromático entre a 4ª e a 5ª justa — a {{term:blue-note}} (`♭5`), que estudaremos em profundidade no **Dossiê de Blues Acústico**. Em vez de tocar notas secas uma após a outra como um teclado, faça a corda cantar usando ligados ({{term:hammer-on|hammer-on e pull-off}}), **slides** e **bends** controlados.'
           ]
         },
         {

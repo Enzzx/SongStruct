@@ -79,7 +79,7 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
   era: 'Final dos anos 1960 – Presente',
   difficultyRange: 'Intermediário → Avançado',
   overview:
-    'Quando bandas britânicas do fim dos anos 1960 decidiram cruzar a energia do rock com a arquitetura da música erudita e do folk celta, o violão deixou de ser mero acompanhante de base e assumiu o papel de pequena orquestra de câmara. Estudar Rock Progressivo no violão expande sua noção de {{term:compasso-impar}}, ensina a explorar {{term:emprestimo-modal}} dramático e revela como {{term:drone|cordas soltas em pedal}} criam acordes complexos com digitação ergonômica.',
+    'Quando bandas britânicas do final dos anos 1960 decidiram cruzar a energia do rock com a arquitetura da música erudita, do jazz modal e do folk celta, o violão deixou de ser mero acompanhante de base e assumiu o papel de pequena orquestra de câmara — abrindo suítes épicas com timbres limpos antes das explosões elétricas.\n\nEstudar Rock Progressivo no violão sintetiza conceitos avançados dos **Volumes 1, 2, 5, 8, 9 e 10**: você descobre como {{term:compasso-impar|compassos ímpares (`7/8`, `5/4`)}} quebram a simetria previsível através da soma de grupos de 2 e 3 colcheias, e como o {{term:emprestimo-modal}} (`♭VI`, `♭VII`, `iv`) cria paisagens cinematográficas sem perder o centro tonal.\n\nDo ponto de vista ergonômico, mestres como Steve Howe e Alex Lifeson revelaram como {{term:drone|cordas soltas em pedal}} combinadas a {{term:harmonico-natural|harmônicos naturais}} e {{term:cluster|clusters}} produzem acordes `add9`, `sus2` e `maj7` com brilho sinfônico usando poucos dedos no braço.',
   prerequisiteChapterIds: [
     'vol-01-core',
     'vol-02-core',

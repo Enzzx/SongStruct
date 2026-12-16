@@ -62,7 +62,7 @@ export const BLUES_ACOUSTICO_DOSSIER: GenreDossier = {
   era: 'Anos 1920 – Presente',
   difficultyRange: 'Iniciante → Intermediário',
   overview:
-    'Praticamente toda a música popular do século XX — do rock ao jazz — bebeu diretamente da linguagem do violão blues do Delta e de Chicago. Estudar Blues Acústico conecta os **Volumes 3 a 6**: você descobre por que o gênero transforma todos os três acordes principais (`I`, `IV` e `V`) em dominantes com `♭7`, aprende a manter o pulso de {{term:shuffle}} com o polegar e domina a {{term:blue-note}} em frases de pergunta e resposta.',
+    'Praticamente toda a música popular do século XX — do rock clássico ao jazz e à soul music — bebeu diretamente da linguagem do violão blues nascido no Delta do Mississippi e eletrificado depois em Chicago. Estudar Blues Acústico cria uma ponte viva entre os **Volumes 3 a 6** e revela como a teoria tradicional é dobrada pela expressividade.\n\nAo contrário da harmonia escolar rígida, o blues coloca sétima menor (`♭7`) sobre todos os três acordes principais (`I7`, `IV7` e `V7`), criando uma tensão azulada contínua que dialoga com a {{term:pentatonica|pentatônica menor}} e a {{term:blue-note}} (`♭5`) nos solos. Ao mesmo tempo, exige precisão rítmica em {{term:shuffle}} (`12/8`), onde o polegar funciona como baixista e bumbo enquanto os dedos respondem nas primas.\n\nAprender os {{term:turnaround|turnarounds}} cromáticos e as afinações abertas do estilo (`Open D` e `Open G` com {{term:slide-guitar|slide}}) dá ao seu violão autonomia absoluta para tocar sozinho como uma pequena banda.',
   prerequisiteChapterIds: ['vol-03-core', 'vol-05-core', 'vol-06-core'],
   theoreticalDNA: [
     {

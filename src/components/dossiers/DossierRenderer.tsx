@@ -126,9 +126,19 @@ export function DossierRenderer({
           </p>
         </div>
 
-        <p className="text-[15.5px] leading-relaxed text-stone-800 dark:text-stone-200">
-          <RichText text={dossier.overview} onOpenDictionary={onOpenDictionary} />
-        </p>
+        <div className="space-y-3">
+          {dossier.overview
+            .split('\n\n')
+            .filter((p) => p.trim().length > 0)
+            .map((paragraph, pIdx) => (
+              <p
+                key={pIdx}
+                className="text-[15.5px] leading-relaxed text-stone-800 dark:text-stone-200"
+              >
+                <RichText text={paragraph} onOpenDictionary={onOpenDictionary} />
+              </p>
+            ))}
+        </div>
 
         {/* Pré-requisitos clicáveis */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -359,11 +369,15 @@ export function DossierRenderer({
                   </span>
                 </div>
 
-                <p className="text-sm font-medium opacity-90">{item.whyItMatters}</p>
+                <p className="text-sm font-medium opacity-90">
+                  <RichText text={item.whyItMatters} onOpenDictionary={onOpenDictionary} />
+                </p>
 
                 <ul className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed opacity-85">
                   {item.musicalAnatomy.map((point, idx) => (
-                    <li key={idx}>{point}</li>
+                    <li key={idx}>
+                      <RichText text={point} onOpenDictionary={onOpenDictionary} />
+                    </li>
                   ))}
                 </ul>
 

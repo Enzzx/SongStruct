@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { DictionaryPage } from './components/dictionary/DictionaryPage';
 import { DossierRenderer } from './components/dossiers/DossierRenderer';
 import { DossiersIndexPage } from './components/dossiers/DossiersIndexPage';
-import { ChordXRay } from './components/labs/ChordXRay';
+import { ChordXRayStudio } from './components/labs/ChordXRayStudio';
 import { CircleOfFifthsWidget } from './components/labs/CircleOfFifthsWidget';
 import { MetronomeWidget } from './components/labs/MetronomeWidget';
 import { MobileHeader } from './components/layout/MobileHeader';
@@ -10,9 +10,7 @@ import { ReadingProgress } from './components/layout/ReadingProgress';
 import { Sidebar } from './components/layout/Sidebar';
 import { ChapterRenderer } from './components/reader/ChapterRenderer';
 import { DOSSIER_BY_ID, DOSSIERS } from './data/dossiers';
-import { PROG_CHORDS } from './data/dossiers/progRock';
 import { CHAPTER_BY_ID } from './data/volumes';
-import { VOL_01_CHORDS } from './data/volumes/vol01';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useLocalProgress } from './hooks/useLocalProgress';
 
@@ -39,11 +37,6 @@ export default function App() {
 
   const { route, navigate } = useHashRoute();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const allXRayChords = useMemo(
-    () => [...VOL_01_CHORDS, ...PROG_CHORDS],
-    []
-  );
 
   const handleSelectChapter = (chapterId: string) => {
     const resolvedId = chapterId in CHAPTER_BY_ID ? chapterId : 'vol-01-core';
@@ -172,17 +165,15 @@ export default function App() {
               <div className="space-y-6">
                 <header className="pb-5 border-b border-stone-300/50 dark:border-[#332D27]">
                   <h1 className="font-serif text-3xl font-bold mb-2">
-                    Raio-X de Acordes
+                    Raio-X de Acordes &amp; Construtor Livre
                   </h1>
                   <p className="text-sm sm:text-base opacity-75">
-                    Inspecione a função harmônica (Tônica, Terça, Quinta, Sétima e Tensões),
-                    ouça corda por corda e compare rasgueio com arpejo.
+                    Consulte qualquer acorde nas 12 tonalidades e 18 qualidades ou monte
+                    acordes livremente nas 6 cordas com identificação harmônica e áudio em
+                    tempo real.
                   </p>
                 </header>
-                <ChordXRay
-                  title="Biblioteca Inicial de Acordes (Vol. 1 + Prog Rock)"
-                  chords={allXRayChords}
-                />
+                <ChordXRayStudio />
               </div>
             )}
 

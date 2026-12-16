@@ -440,8 +440,8 @@ export const VOLUME_10: Volume = {
           type: 'prose',
           heading: '10.1 Empilhando acima da 7ª e abrindo com Drop Voicings',
           paragraphs: [
-            'Quando continuamos empilhando terças depois da sétima, a 2ª, 4ª e 6ª reaparecem uma oitava acima como {{term:tensoes|tensões}}: **9ª, 11ª e 13ª**. Em acordes maiores e menores estáveis, essas extensões adicionam brilho atmosférico (`Cmaj9`, `Dm9`, `G13`); em acordes dominantes que resolvem em tom menor, alterá-las para `♭9`, `♯9`, `♯11` ou `♭13` multiplica a gravidade do retorno.',
-            'Como você só tem quatro dedos para pressionar cordas, a regra de ouro no violão é simples: **omita a 5ª justa** (e em bandas, até a Tônica) para liberar dedos às extensões, ou aplique um {{term:drop-voicing}} — descendo a 2ª voz mais aguda uma oitava abaixo para distribuir o acorde de forma limpa em quatro cordas adjacentes.'
+            'Continuando o empilhamento de terças depois da sétima, a 2ª, a 4ª e a 6ª reaparecem uma oitava acima como {{term:tensoes|tensões}} (**9ª, 11ª e 13ª**). Em acordes de repouso e preparação suave, essas notas adicionam brilho atmosférico sem apagar a função básica (`Cmaj9`, `Dm9`, `G13`); já em acordes dominantes resolvendo em tom menor, alterá-las (`♭9`, `♯9`, `♯11`, `♭13`) intensifica o atrito cromático até o pouso.',
+            'Como a anatomia humana oferece apenas quatro dedos para pressionar o braço, a regra prática da harmonia avançada no violão é **cortar o supérfluo para dar ar ao voicing**: omita a 5ª justa (e, se houver contrabaixo, até a própria Tônica) para acomodar 3ª, 7ª e extensão. E quando o empilhamento fechado parecer impossível de digitar, aplique o princípio dos {{term:drop-voicing|Drop Voicings}} (`Drop 2` ou `Drop 3`): rebaixar uma oitava a segunda ou terceira voz de cima distribui as quatro notas de maneira ergonômica em cordas adjacentes, deixando a tensão cantar limpa no agudo.'
           ]
         },
         {
@@ -542,8 +542,8 @@ export const VOLUME_10: Volume = {
           type: 'prose',
           heading: '10.2.1 Quartas, tríades sobre baixos externos e clusters',
           paragraphs: [
-            'Em vez de empilhar terças (`1–3–5`), a {{term:harmonia-quartal}} empilha intervalos de **4ª justa**. Como o violão já é afinado principalmente em quartas, pressionar várias cordas vizinhas na mesma casa produz imediatamente sonoridades abertas e ambíguas — a assinatura do jazz modal de McCoy Tyner e Bill Evans.',
-            'Outro recurso poderoso são os {{term:slash-chord|acordes híbridos (slash chords)}} como `D/E` ou `F/G`, onde uma tríade simples nos agudos soa sobre um baixo independente, combinando {{term:acorde-suspenso|acordes suspensos}} com tensões. Por fim, o {{term:cluster}} posiciona notas a apenas 1 semitom ou 1 tom de distância entre uma corda pressionada e uma corda solta vizinha, gerando cintilação acústica única.'
+            'Por que todo acorde em terças às vezes parece previsível demais para música modal ou contemporânea? Porque a terça já define logo no primeiro instante se o acorde é "alegre" ou "triste". A {{term:harmonia-quartal}} resolve isso empilhando intervalos de **4ª justa** (`E–A–D–G`), uma geometria que cai como luva no braço porque o violão já nasce afinado em quartas. O resultado é uma sonoridade aberta, espaçosa e ambígua — imortalizada por Bill Evans e McCoy Tyner no jazz modal e amplamente explorada no fusion.',
+            'Outras duas ferramentas ampliam essa paleta não-tercial no violão: os {{term:slash-chord|acordes híbridos (slash chords)}} como `D/E` ou `F/G` — que sobrepõem uma tríade simples nas agudas a um baixo independente, criando uma síntese instantânea de {{term:acorde-suspenso|acordes suspensos}} e extensões sem poluir a cifra — e o {{term:cluster}}, que aproxima propositalmente duas notas a apenas 1 semitom ou 1 tom de distância entre uma corda presa e uma corda solta vizinha (como `F♯` na 4ª corda contra `G` solto na 3ª), produzindo um efeito cintilante de harpa.'
           ]
         },
         {
@@ -601,8 +601,8 @@ export const VOLUME_10: Volume = {
           type: 'prose',
           heading: '10.3.1 Aritmética de 2 e 3: Compostos, Ímpares e Polirritmia',
           paragraphs: [
-            'Em compassos compostos como **6/8** e **12/8**, o número superior não indica quantos pulsos batemos com o pé, mas quantas colcheias cabem em grupos de três: em `12/8`, sentimos quatro pulsos largos subdivididos em `3+3+3+3`. Já no {{term:compasso-impar}}, combinamos células assimétricas de 2 e 3 dentro do mesmo compasso — como **5/4 (`3+2`)** e **7/8 (`2+2+3`)**.',
-            'Dentro dessas grades surgem duas ferramentas expressivas de alto nível: a {{term:hemiola}}, que troca temporariamente o acento de `3+3` para `2+2+2` sobre seis colcheias constantes, e a {{term:polirritmia}}, onde o polegar mantém uma divisão binária enquanto os dedos agudos tocam tercinas (`3 contra 2`). Teste todas as métricas diretamente no metrônomo abaixo.'
+            'Ao ouvir um blues lento em **12/8**, um tema folclórico em **6/8** ou um riff de rock progressivo em **7/8**, o erro mais comum é tentar contar mentalmente números altos muito depressa. Na verdade, toda métrica complexa se reduz à combinação de apenas duas células orgânicas: passos binários (2 colcheias) e passos ternários (3 colcheias). Em compassos compostos como `6/8` (`3+3`) e `12/8` (`3+3+3+3`), cada pulso amplo balança em ondas de três; já no {{term:compasso-impar}}, somamos blocos assimétricos — como **5/4 (`3+2`)** ou **7/8 (`2+2+3`)** —, onde a alternância de passos curtos e longos cria impulso contínuo.',
+            'Dentro dessas grades nascem dois recursos de alto impacto no violão solo: a {{term:hemiola}}, que mantém as seis colcheias constantes enquanto troca a acentuação interna de `3+3` para `2+2+2` (criando uma ilusão momentânea de 3/4 dentro do 6/8 muito usada no flamenco e no barroco), e a {{term:polirritmia}}, onde o polegar nos bordões sustenta uma divisão binária regular enquanto os dedos agudos articulam tercinas (`3 contra 2`). Experimente alternar essas fórmulas no metrônomo abaixo para sentir a mudança física de gravidade entre elas.'
           ]
         },
         {
@@ -666,8 +666,8 @@ export const VOLUME_10: Volume = {
           type: 'prose',
           heading: '10.4.1 Movimento das vozes, Forma AABA e leitura em duas camadas',
           paragraphs: [
-            'No {{term:contraponto}} aplicado ao violão, o segredo para duas vozes soarem independentes está na direção relativa entre baixo e melodia. Quando ambos sobem ou descem juntos (**movimento paralelo**), o som ganha densidade; quando uma nota fica parada enquanto outra caminha (**movimento oblíquo**), nasce tensão; e quando o baixo desce enquanto a melodia sobe (**movimento contrário**), o violão soa como uma pequena orquestra.',
-            'Para sustentar um arranjo completo em {{term:chord-melody}}, organize o discurso usando a {{term:forma-aaba|Forma AABA}} (exposição do tema, repetição variada, contraste na ponte B e retorno conclusivo) e leia a partitura em **Clave de Sol** observando as duas direções de haste: hastes voltadas para cima mostram a melodia nos dedos I-M-A, enquanto hastes para baixo guiam o polegar nos bordões.'
+            'Tocar violão solo vai muito além de acompanhar uma melodia cantada: é assumir simultaneamente o papel do baixista, do pianista e do cantor com dez dedos. No {{term:contraponto}} violonístico, a independência nasce da direção relativa entre os bordões (polegar) e a voz aguda (dedos `I-M-A`). Quando ambas caminham na mesma direção (**movimento paralelo**), o bloco ganha força; quando o baixo ou o agudo permanece parado como pedal enquanto a outra voz se move (**movimento oblíquo**), nasce expectativa; e quando o baixo desce enquanto a melodia sobe (**movimento contrário**), as duas vozes se separam com clareza cristalina.',
+            'Para transformar qualquer canção em um arranjo completo de {{term:chord-melody}}, comece sempre identificando a arquitetura macroscópica da peça — como a clássica {{term:forma-aaba|Forma AABA}} (exposição do tema, repetição, ponte contrastante em B e retorno a A) — e aprenda a ler a **Clave de Sol** em paralelo à tablatura observando duas camadas no mesmo pentagrama: notas com **hastes para cima** pertencem à melodia cantada nos dedos agudos, enquanto notas com **hastes para baixo** desenham o caminho autônomo do polegar.'
           ]
         },
         {

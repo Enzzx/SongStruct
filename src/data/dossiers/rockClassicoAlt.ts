@@ -64,7 +64,7 @@ export const ROCK_CLASSICO_ALT_DOSSIER: GenreDossier = {
   era: 'Final dos anos 1960 – Anos 2000',
   difficultyRange: 'Intermediário',
   overview:
-    'Longe de ser apenas um gênero de guitarra distorcida, o Rock Clássico e o Rock Alternativo nasceram muitas vezes no violão de aço: de Jimmy Page afinado em `DADGAD` e Keith Richards em `Open G` até os *power chords* cromáticos em `Drop D` de Seattle e as rearmonizações melancólicas do Radiohead. Este dossiê conecta os **Volumes 4 a 9** mostrando como {{term:power-chord|power chords}}, {{term:modo-mixolidio|cadências Mixolídias}} e {{term:emprestimo-modal}} constroem riffs com peso e personalidade.',
+    'Longe de ser apenas um gênero de guitarra distorcida em alto volume, grande parte do Rock Clássico e do Rock Alternativo nasceu diretamente no violão de aço: das linhas acústicas de Jimmy Page em `DADGAD` e dos riffs de Keith Richards em `Open G` até os arranjos crus de Seattle e as rearmonizações melancólicas do Radiohead.\n\nEste dossiê conecta os **Volumes 4 a 9** mostrando por que o rock rompeu com a cadência perfeita tradicional (`V7 → I`): usando {{term:power-chord|power chords}} neutros (sem terça), {{term:modo-mixolidio|cadências Mixolídias (`♭VII → IV → I`)}} e blocos de {{term:emprestimo-modal}} (`♭III`, `♭VI`), você ganha liberdade para mover formas pesadas pelo braço sem choques desagradáveis.\n\nNa esfera rítmica e estrutural, o gênero mostra como {{term:afinacao-aberta|Drop D e Open G}} multiplicam o alcance grave e como {{term:compasso-impar|métricas ímpares}} (`5/4`, `6/4`, `7/8`) podem soar naturais e cativantes dentro de uma canção de rock.',
   prerequisiteChapterIds: [
     'vol-04-core',
     'vol-06-core',

@@ -75,8 +75,8 @@ export const VOLUME_02: Volume = {
           type: 'prose',
           heading: '2.1 O pêndulo invisível e a arquitetura do compasso',
           paragraphs: [
-            'Quando um iniciante tenta acompanhar uma batida decorando "baixo, baixo, cima, cima, baixo", o braço trava a cada pausa porque ele tenta calcular o momento exato de mexer a mão. O segredo profissional funciona ao contrário: seu antebraço direito funciona como um pêndulo conectado ao {{term:pulso}} da música. Ele **desce em cada tempo forte** (`1, 2, 3, 4`) e **sobe exatamente nos contratempos** (`e`).',
-            'O {{term:compasso}} organiza esses pulsos em ciclos previsíveis: em **4/4**, quatro semínimas formam o quadro padrão com apoio natural no tempo 1 e leve apoio no 3; em **3/4**, três tempos criam a rotação ternária da valsa. Quando dividimos cada tempo ao meio surgem as **colcheias** (dois ataques por pulso); quando silenciamos intencionalmente uma descida sem parar o braço, nascem as **pausas** e a {{term:sincope}} — o deslocamento de ênfase que injeta balanço imediato na levada.'
+            'Quando um iniciante tenta acompanhar uma batida decorando sequências abstratas como "baixo, baixo, cima, cima, baixo", o braço trava a cada pausa porque ele tenta calcular o momento exato de mexer a mão no ar. O segredo dos violonistas fluentes funciona pelo princípio oposto: o antebraço direito atua como um **pêndulo mecânico contínuo** conectado ao {{term:pulso}} da música. Ele **desce em todo tempo forte** (`1, 2, 3, 4`) e **sobe exatamente nos contratempos** (`e`), mantendo essa oscilação mesmo quando não encosta nas cordas.',
+            'O {{term:compasso}} organiza esses pulsos em ciclos métricos regulares: em **4/4**, quatro semínimas formam o quadro universal do pop, rock e MPB, com apoio principal no tempo 1 e apoio secundário no 3; em **3/4**, três tempos criam o giro ternário da valsa e das baladas tradicionais. Quando dividimos cada tempo ao meio obtemos as **colcheias** (dois movimentos por pulso: uma descida e uma subida); e quando deixamos de ferir as cordas em uma descida forte para atacar na subida anterior e deixar o som atravessar o tempo seguinte, nasce a {{term:sincope}} — exatamente o motor do balanço no **Blues (Vol. 6 / Dossiê)** e na **Bossa Nova (Dossiê Bossa)**.'
           ]
         },
         {
@@ -96,8 +96,8 @@ export const VOLUME_02: Volume = {
           type: 'prose',
           heading: '2.2 Abafamento percussivo e dedilhado P-I-M-A',
           paragraphs: [
-            'Nem toda levada quer que as cordas fiquem soando sem fim: usar a lateral da palma direita (ou relaxar os dedos da mão esquerda) cria o **abafamento percussivo**, transformando o violão em caixa e chimbal ao mesmo tempo. Alternar ataques abertos e abafados dá {{term:dinamica}} real ao acompanhamento.',
-            'Para passagens dedilhadas, abandone a improvisação aleatória de dedos e adote o padrão clássico {{term:pima|P-I-M-A}}: **Polegar (P)** responsável pelos bordões (cordas 6, 5 e 4), **Indicador (I)** na 3ª corda, **Médio (M)** na 2ª e **Anelar (A)** na 1ª. Essa distribuição fixa transforma {{term:arpejo|arpejos}} complexos em movimentos automáticos.'
+            'Nem toda levada quer que as seis cordas fiquem ressoando sem controle: apoiar suavemente a lateral da palma direita junto ao cavalete (*palm mute*) ou aliviar a pressão dos dedos da mão esquerda transforma o ataque em **abafamento percussivo**. Esse contraste entre cordas abertas e estalos secos simula caixa e chimbal dentro do próprio violão, criando {{term:dinamica}} e clareza mesmo quando você toca sozinho.',
+            'Para passagens dedilhadas — seja em baladas folk, MPB ou arpejos progressivos —, abandone a improvisação aleatória de dedos e adote a escola clássica do {{term:pima|P-I-M-A}}: o **Polegar (P)** cuida exclusivamente dos bordões (6ª, 5ª e 4ª cordas), enquanto **Indicador (I)** assume a 3ª corda, **Médio (M)** a 2ª e **Anelar (A)** a 1ª. Essa divisão territorial elimina colisões, permite que o polegar execute linhas de baixo independentes (o que usaremos no **Contraponto do Vol. 10.4**) e transforma {{term:arpejo|arpejos}} rápidos em reflexo motor limpo.'
           ]
         },
         {
