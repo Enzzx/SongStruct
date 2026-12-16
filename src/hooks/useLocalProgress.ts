@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CORE_CHAPTERS, DEEP_DIVE_CHAPTERS } from '../data/volumes';
 
 export type ThemeMode = 'paper' | 'studio';
+export type SidebarTrackMode = 'essential' | 'complete';
 
 export interface EarTrainingCompletion {
   bestScore: number;
@@ -11,6 +13,7 @@ export interface EarTrainingCompletion {
 
 interface StoredProgress {
   theme: ThemeMode;
+  sidebarTrackMode: SidebarTrackMode;
   completedChecklist: Record<string, boolean>;
   completedChapters: string[];
   completedEarTraining: Record<string, EarTrainingCompletion>;
@@ -20,10 +23,16 @@ const STORAGE_KEY = 'cordas-e-teoria:v1';
 
 const DEFAULT_PROGRESS: StoredProgress = {
   theme: 'paper',
+  sidebarTrackMode: 'complete',
   completedChecklist: {},
   completedChapters: [],
   completedEarTraining: {}
 };
+
+function migrateLegacyChapterId(id: string): string {
+  const match = /^cap-(\d{2})$/.exec(id);
+  return match ? `vol-${match[1]}-core` : id;
+}
 
 function readInitialProgress(): StoredProgress {
   if (typeof window === 'undefined') return DEFAULT_PROGRESS;
@@ -31,17 +40,29 @@ function readInitialProgress(): StoredProgress {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<StoredProgress>;
+
+    const rawChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+    const migratedChapters = Array.from(new Set(rawChapters.map(migrateLegacyChapterId)));
+
+    const rawEar =
+      parsed.completedEarTraining && typeof parsed.completedEarTraining === 'object'
+        ? parsed.completedEarTraining
+        : {};
+    const migratedEar: Record<string, EarTrainingCompletion> = { ...rawEar };
+    if (migratedEar['cap-01-ear-training'] && !migratedEar['vol-01-ear-training']) {
+      migratedEar['vol-01-ear-training'] = migratedEar['cap-01-ear-training'];
+      delete migratedEar['cap-01-ear-training'];
+    }
+
     return {
       theme: parsed.theme === 'studio' ? 'studio' : 'paper',
+      sidebarTrackMode: parsed.sidebarTrackMode === 'essential' ? 'essential' : 'complete',
       completedChecklist:
         parsed.completedChecklist && typeof parsed.completedChecklist === 'object'
           ? parsed.completedChecklist
           : {},
-      completedChapters: Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [],
-      completedEarTraining:
-        parsed.completedEarTraining && typeof parsed.completedEarTraining === 'object'
-          ? parsed.completedEarTraining
-          : {}
+      completedChapters: migratedChapters,
+      completedEarTraining: migratedEar
     };
   } catch {
     return DEFAULT_PROGRESS;
@@ -66,6 +87,13 @@ export function useLocalProgress() {
     setProgress((prev) => ({
       ...prev,
       theme: prev.theme === 'paper' ? 'studio' : 'paper'
+    }));
+  }, []);
+
+  const setSidebarTrackMode = useCallback((mode: SidebarTrackMode) => {
+    setProgress((prev) => ({
+      ...prev,
+      sidebarTrackMode: mode
     }));
   }, []);
 
@@ -155,12 +183,30 @@ export function useLocalProgress() {
     [progress.completedEarTraining]
   );
 
+  const completedCoreCount = CORE_CHAPTERS.filter((ch) =>
+    progress.completedChapters.includes(ch.id)
+  ).length;
+  const totalCoreCount = CORE_CHAPTERS.length;
+
+  const completedCoreEarCount = CORE_CHAPTERS.filter((ch) => {
+    const earBlock = ch.blocks.find((b) => b.type === 'ear-training');
+    if (!earBlock || earBlock.type !== 'ear-training') return false;
+    return (progress.completedEarTraining[earBlock.preset.id]?.completedRounds ?? 0) > 0;
+  }).length;
+
+  const completedDeepDiveCount = DEEP_DIVE_CHAPTERS.filter((ch) =>
+    progress.completedChapters.includes(ch.id)
+  ).length;
+  const totalDeepDiveCount = DEEP_DIVE_CHAPTERS.length;
+
   const totalChecklistDone = Object.values(progress.completedChecklist).filter(Boolean).length;
 
   return {
     theme: progress.theme,
     dark: progress.theme === 'studio',
     toggleTheme,
+    sidebarTrackMode: progress.sidebarTrackMode,
+    setSidebarTrackMode,
     toggleChecklistItem,
     isChecklistDone,
     getExerciseCompletion,
@@ -170,6 +216,11 @@ export function useLocalProgress() {
     getEarTrainingProgress,
     isEarTrainingCompleted,
     completedChapters: progress.completedChapters,
+    completedCoreCount,
+    totalCoreCount,
+    completedCoreEarCount,
+    completedDeepDiveCount,
+    totalDeepDiveCount,
     totalChecklistDone
   };
 }

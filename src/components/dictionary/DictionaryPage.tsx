@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search, Volume2 } from 'lucide-react';
 import { guitarSynth } from '../../audio/GuitarSynth';
-import { CHAPTER_OUTLINE_BY_ID } from '../../data/bookOutline';
+import { CHAPTER_BY_ID } from '../../data/volumes';
 import { CATEGORY_LABELS, GLOSSARY_TERMS } from '../../data/glossary';
 import type { TheoryCategory } from '../../types/curriculum';
 
@@ -98,8 +98,8 @@ export function DictionaryPage({ initialTermId, onSelectChapter }: DictionaryPag
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((item) => {
             const isHighlighted = initialTermId === item.id;
-            const relatedOutline = item.relatedChapterId
-              ? CHAPTER_OUTLINE_BY_ID[item.relatedChapterId]
+            const relatedChapter = item.relatedChapterId
+              ? CHAPTER_BY_ID[item.relatedChapterId]
               : undefined;
 
             return (
@@ -144,13 +144,13 @@ export function DictionaryPage({ initialTermId, onSelectChapter }: DictionaryPag
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200/70 dark:border-[#332D27]">
-                  {relatedOutline ? (
+                  {relatedChapter ? (
                     <button
                       type="button"
-                      onClick={() => onSelectChapter(relatedOutline.id)}
+                      onClick={() => onSelectChapter(relatedChapter.id)}
                       className="inline-flex items-center gap-1 text-xs font-mono text-stone-600 hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-400"
                     >
-                      Cap. {relatedOutline.number}: {relatedOutline.title}
+                      {relatedChapter.code}: {relatedChapter.title}
                       <ArrowRight className="w-3 h-3" />
                     </button>
                   ) : (

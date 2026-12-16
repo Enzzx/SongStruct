@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CHAPTER_BY_ID } from '../data/volumes';
 
 export type AppRoute =
   | { kind: 'chapter'; chapterId: string }
@@ -8,7 +9,7 @@ export type AppRoute =
 
 export function parseHashToRoute(hash: string): AppRoute {
   const cleaned = hash.replace(/^#\/?/, '').trim();
-  if (!cleaned) return { kind: 'chapter', chapterId: 'cap-01' };
+  if (!cleaned) return { kind: 'chapter', chapterId: 'vol-01-core' };
 
   const parts = cleaned.split('/').filter(Boolean);
   const head = parts[0];
@@ -28,11 +29,20 @@ export function parseHashToRoute(hash: string): AppRoute {
     }
     return { kind: 'tool', toolId: 'metronome' };
   }
-  if (/^cap-\d{2}$/.test(head)) {
+  if (head in CHAPTER_BY_ID) {
     return { kind: 'chapter', chapterId: head };
   }
 
-  return { kind: 'chapter', chapterId: 'cap-01' };
+  // Compatibilidade com links legados (#/cap-01 .. #/cap-10)
+  const legacyMatch = /^cap-(\d{2})$/.exec(head);
+  if (legacyMatch) {
+    const candidate = `vol-${legacyMatch[1]}-core`;
+    if (candidate in CHAPTER_BY_ID) {
+      return { kind: 'chapter', chapterId: candidate };
+    }
+  }
+
+  return { kind: 'chapter', chapterId: 'vol-01-core' };
 }
 
 export function routeToHash(route: AppRoute): string {
@@ -54,7 +64,7 @@ export function useHashRoute() {
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined'
       ? parseHashToRoute(window.location.hash)
-      : { kind: 'chapter', chapterId: 'cap-01' }
+      : { kind: 'chapter', chapterId: 'vol-01-core' }
   );
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { Headphones } from 'lucide-react';
-import { CHAPTER_OUTLINE_BY_ID } from '../../data/bookOutline';
+import { CHAPTER_BY_ID } from '../../data/volumes';
 import type { GenreDossier } from '../../types/curriculum';
 import { ChordXRay } from '../labs/ChordXRay';
 import { MetronomeWidget } from '../labs/MetronomeWidget';
@@ -35,7 +35,7 @@ export function DossierRenderer({
             Dossiê de Gênero
           </span>
           {dossier.prerequisiteChapterIds.map((chId) => {
-            const ch = CHAPTER_OUTLINE_BY_ID[chId];
+            const ch = CHAPTER_BY_ID[chId];
             return (
               <button
                 key={chId}
@@ -43,7 +43,7 @@ export function DossierRenderer({
                 onClick={() => onSelectChapter(chId)}
                 className="text-xs font-mono px-2.5 py-1 rounded-md border transition-colors border-stone-200 bg-white hover:border-amber-700 text-stone-700 dark:border-[#3A342E] dark:bg-[#24201C] dark:hover:border-amber-500 dark:text-stone-300"
               >
-                {ch ? `Cap. ${ch.number} • ${ch.title}` : chId}
+                {ch ? `${ch.code} • ${ch.title}` : chId}
               </button>
             );
           })}
@@ -62,7 +62,7 @@ export function DossierRenderer({
         <h2 className="font-serif text-2xl font-bold">DNA Teórico do Gênero</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {dossier.theoreticalDNA.map((dna) => {
-            const ch = CHAPTER_OUTLINE_BY_ID[dna.linkedChapterId];
+            const ch = CHAPTER_BY_ID[dna.linkedChapterId];
             return (
               <div
                 key={dna.title}
@@ -79,7 +79,7 @@ export function DossierRenderer({
                       onClick={() => onSelectChapter(ch.id)}
                       className="text-xs font-mono text-amber-700 hover:underline dark:text-amber-400"
                     >
-                      Base teórica: Cap. {ch.number} — {ch.title}
+                      Base teórica: {ch.code} — {ch.title}
                     </button>
                   </div>
                 )}

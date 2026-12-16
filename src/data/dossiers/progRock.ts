@@ -76,31 +76,38 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
   name: 'Rock Progressivo no Violão',
   tagline:
     'Compassos ímpares, empréstimo modal épico e cordas soltas em pedal para construir paisagens acústicas sinfônicas.',
-  prerequisiteChapterIds: ['cap-01', 'cap-02', 'cap-05', 'cap-08', 'cap-09', 'cap-10'],
+  prerequisiteChapterIds: [
+    'vol-01-core',
+    'vol-02-core',
+    'vol-05-core',
+    'vol-08-core',
+    'vol-09-core',
+    'vol-10-ritmo-avancado'
+  ],
   theoreticalDNA: [
     {
       title: 'Compassos Ímpares (7/8 e 5/4)',
       summary:
         'Em vez de repousar na simetria do 4/4, o gênero combina células de 2 e 3 colcheias (ex: 7/8 = 2+2+3 ou 5/4 = 3+2), gerando riffs que parecem respirar fora do eixo previsível.',
-      linkedChapterId: 'cap-10'
+      linkedChapterId: 'vol-10-ritmo-avancado'
     },
     {
       title: 'Empréstimo Modal (♭VI, ♭VII, iv)',
       summary:
         'Importa acordes do modo menor paralelo (como C e D dentro da tonalidade de Mi Maior) para criar tensão cinematográfica sem perder o centro gravitacional da tônica.',
-      linkedChapterId: 'cap-09'
+      linkedChapterId: 'vol-09-core'
     },
     {
       title: 'Cordas Soltas em Pedal (Drone)',
       summary:
         'Mantém as cordas 1 (E) e 2 (B) soando soltas enquanto desenhos móveis caminham pelo braço, transformando tríades simples em acordes add9, sus2 e maj7.',
-      linkedChapterId: 'cap-08'
+      linkedChapterId: 'vol-08-core'
     },
     {
       title: 'Condução Econômica & Modulação',
       summary:
         'Usa notas comuns entre acordes distantes e substituições inesperadas para conectar seções acústicas calmas a explosões elétricas.',
-      linkedChapterId: 'cap-05'
+      linkedChapterId: 'vol-05-core'
     }
   ],
   idiomaticTechniques: [
@@ -269,7 +276,7 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
       description:
         'Mantenha a forma de {{term:drone|Em9}} na mão esquerda e toque sete colcheias contínuas com a mão direita, acentuando os grupos 1-2, 1-2, 1-2-3.',
       difficulty: 'avancado',
-      linkedChapterIds: ['cap-02', 'cap-10'],
+      linkedChapterIds: ['vol-02-core', 'vol-10-ritmo-avancado'],
       sourceDossierId: 'rock-progressivo',
       bpmRange: [96, 132],
       timeSignature: {
@@ -301,7 +308,7 @@ export const PROG_ROCK_DOSSIER: GenreDossier = {
       description:
         'Conecte Em9 → D6/9 → Cmaj7 → B7 em 4/4 preservando as cordas 1 e 2 soltas vibrantes durante toda a mudança de graves.',
       difficulty: 'intermediario',
-      linkedChapterIds: ['cap-01', 'cap-09'],
+      linkedChapterIds: ['vol-01-core', 'vol-09-core'],
       sourceDossierId: 'rock-progressivo',
       bpmRange: [68, 92],
       timeSignature: {

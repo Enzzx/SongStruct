@@ -73,8 +73,12 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
     preset?.showIntervals ? 'intervals' : 'notes'
   );
   const [useFlats, setUseFlats] = useState(false);
+  const hasCustomPreset = Boolean(
+    (preset?.highlightNotes && preset.highlightNotes.length > 0) ||
+      (preset?.lockedPositions && preset.lockedPositions.length > 0)
+  );
   const [activeFilter, setActiveFilter] = useState<string>(
-    preset?.initialPresetKey ?? (preset?.lockedPositions ? 'custom' : 'open')
+    preset?.initialPresetKey ?? (hasCustomPreset ? 'custom' : 'open')
   );
 
   const tuning = TUNINGS[tuningId] ?? TUNINGS.standard;
@@ -178,6 +182,33 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
   };
 
   const handlePlaySelection = () => {
+    if (activeFilter === 'custom') {
+      if (preset?.lockedPositions && preset.lockedPositions.length > 0) {
+        const sorted = [...preset.lockedPositions].sort((a, b) => b.string - a.string);
+        const midis = sorted
+          .map((p) => {
+            const str = tuning.strings.find((g) => g.number === p.string);
+            return str ? str.midi + p.fret : 0;
+          })
+          .filter((m) => m > 0);
+        guitarSynth.playChord(midis, 'strum-down', 30, 2.2);
+        return;
+      }
+      if (customHighlightPitchClasses) {
+        const rootPc = activeRootPitchClass;
+        const baseMidi = 48 + rootPc;
+        const scaleMidis = Array.from(customHighlightPitchClasses)
+          .map((pc) => {
+            const dist = (pc - rootPc + 12) % 12;
+            return baseMidi + dist;
+          })
+          .sort((a, b) => a - b);
+        scaleMidis.push(baseMidi + 12);
+        guitarSynth.playSequence(scaleMidis, 260, 1.1);
+        return;
+      }
+    }
+
     if (activeFilter === 'emChord' || activeFilter === 'cChord') {
       const positions = [...(FILTER_PRESETS[activeFilter].positions ?? [])].sort((a, b) => b.s - a.s);
       const midis = positions
@@ -291,6 +322,19 @@ export function InteractiveFretboard({ preset }: InteractiveFretboardProps) {
 
           {/* Filtros de destaque */}
           <div className="flex flex-wrap gap-1.5">
+            {hasCustomPreset && (
+              <button
+                type="button"
+                onClick={() => setActiveFilter('custom')}
+                className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                  activeFilter === 'custom'
+                    ? 'bg-emerald-800 dark:bg-emerald-700 text-white'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-[#282420] dark:text-stone-300 dark:hover:bg-[#332E28]'
+                }`}
+              >
+                {preset?.customPresetLabel ?? 'Foco do Capítulo'}
+              </button>
+            )}
             {Object.entries(FILTER_PRESETS).map(([key, cfg]) => (
               <button
                 key={key}

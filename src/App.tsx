@@ -6,20 +6,20 @@ import { CircleOfFifthsWidget } from './components/labs/CircleOfFifthsWidget';
 import { MetronomeWidget } from './components/labs/MetronomeWidget';
 import { MobileHeader } from './components/layout/MobileHeader';
 import { ReadingProgress } from './components/layout/ReadingProgress';
-import { RoadmapModal } from './components/layout/RoadmapModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { ChapterRenderer } from './components/reader/ChapterRenderer';
-import { CHAPTER_OUTLINE_BY_ID } from './data/bookOutline';
-import { CHAPTER_01, CHAPTER_01_CHORDS } from './data/chapters/cap01';
 import { PROG_CHORDS, PROG_ROCK_DOSSIER } from './data/dossiers/progRock';
+import { CHAPTER_BY_ID } from './data/volumes';
+import { VOL_01_CHORDS } from './data/volumes/vol01';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useLocalProgress } from './hooks/useLocalProgress';
-import type { ChapterOutlineItem } from './types/curriculum';
 
 export default function App() {
   const {
     dark,
     toggleTheme,
+    sidebarTrackMode,
+    setSidebarTrackMode,
     isChecklistDone,
     toggleChecklistItem,
     getExerciseCompletion,
@@ -28,35 +28,36 @@ export default function App() {
     recordEarTrainingResult,
     getEarTrainingProgress,
     completedChapters,
-    totalChecklistDone
+    completedCoreCount,
+    totalCoreCount,
+    completedCoreEarCount,
+    completedDeepDiveCount,
+    totalDeepDiveCount
   } = useLocalProgress();
 
   const { route, navigate } = useHashRoute();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [roadmapModal, setRoadmapModal] = useState<ChapterOutlineItem | null>(null);
 
   const allXRayChords = useMemo(
-    () => [...CHAPTER_01_CHORDS, ...PROG_CHORDS],
+    () => [...VOL_01_CHORDS, ...PROG_CHORDS],
     []
   );
 
   const handleSelectChapter = (chapterId: string) => {
-    if (chapterId === 'cap-01') {
-      navigate({ kind: 'chapter', chapterId: 'cap-01' });
-      setSidebarOpen(false);
-      return;
-    }
-    const found = CHAPTER_OUTLINE_BY_ID[chapterId];
-    if (found) {
-      setRoadmapModal(found);
-      setSidebarOpen(false);
-    }
+    const resolvedId = chapterId in CHAPTER_BY_ID ? chapterId : 'vol-01-core';
+    navigate({ kind: 'chapter', chapterId: resolvedId });
+    setSidebarOpen(false);
   };
 
   const handleOpenDictionary = (termId: string) => {
     navigate({ kind: 'dictionary', termId });
     setSidebarOpen(false);
   };
+
+  const activeChapter =
+    route.kind === 'chapter'
+      ? CHAPTER_BY_ID[route.chapterId] ?? CHAPTER_BY_ID['vol-01-core']
+      : undefined;
 
   return (
     <div className="min-h-screen transition-colors duration-200 bg-[var(--bg-page)] text-[var(--text-primary)]">
@@ -68,7 +69,7 @@ export default function App() {
         onOpenSidebar={() => setSidebarOpen(true)}
       />
 
-      <div className="max-w-[1380px] mx-auto flex">
+      <div className="max-w-[1440px] mx-auto flex">
         <Sidebar
           dark={dark}
           onToggleTheme={toggleTheme}
@@ -77,16 +78,23 @@ export default function App() {
           onCloseSidebar={() => setSidebarOpen(false)}
           onSelectChapter={handleSelectChapter}
           onNavigate={navigate}
+          sidebarTrackMode={sidebarTrackMode}
+          onChangeTrackMode={setSidebarTrackMode}
           completedChapters={completedChapters}
-          totalChecklistDone={totalChecklistDone}
+          completedCoreCount={completedCoreCount}
+          totalCoreCount={totalCoreCount}
+          completedCoreEarCount={completedCoreEarCount}
+          completedDeepDiveCount={completedDeepDiveCount}
+          totalDeepDiveCount={totalDeepDiveCount}
         />
 
         <main className="flex-1 min-w-0 px-5 sm:px-10 py-8 sm:py-12">
           <div className="max-w-[820px] mx-auto">
-            {route.kind === 'chapter' && (
+            {activeChapter && (
               <ChapterRenderer
-                chapter={CHAPTER_01}
-                isCompleted={isChapterCompleted(CHAPTER_01.id)}
+                chapter={activeChapter}
+                isCompleted={isChapterCompleted(activeChapter.id)}
+                isChapterDoneFn={isChapterCompleted}
                 onToggleCompleted={toggleChapterCompleted}
                 isChecklistDone={isChecklistDone}
                 onToggleChecklist={toggleChecklistItem}
@@ -127,7 +135,7 @@ export default function App() {
                   </h1>
                   <p className="text-sm sm:text-base opacity-75">
                     Lookahead Scheduler de alta precisão via Web Audio API com suporte a
-                    compassos simples, compostos e ímpares (5/4 e 7/8).
+                    compassos simples, compostos (`6/8`, `12/8`) e ímpares (`5/4`, `7/8`).
                   </p>
                 </header>
                 <MetronomeWidget
@@ -149,7 +157,7 @@ export default function App() {
                   </p>
                 </header>
                 <ChordXRay
-                  title="Biblioteca Inicial de Acordes (Cap. 1 + Prog Rock)"
+                  title="Biblioteca Inicial de Acordes (Vol. 1 + Prog Rock)"
                   chords={allXRayChords}
                 />
               </div>
@@ -173,11 +181,6 @@ export default function App() {
           </div>
         </main>
       </div>
-
-      <RoadmapModal
-        chapter={roadmapModal}
-        onClose={() => setRoadmapModal(null)}
-      />
     </div>
   );
 }

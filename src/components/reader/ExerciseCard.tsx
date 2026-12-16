@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Activity, CheckCircle2, Circle, Compass } from 'lucide-react';
-import { CHAPTER_OUTLINE_BY_ID } from '../../data/bookOutline';
+import { CHAPTER_BY_ID } from '../../data/volumes';
 import type { CrossReferenceExercise } from '../../types/curriculum';
 import { MetronomeWidget } from '../labs/MetronomeWidget';
 import { RichText } from './RichText';
@@ -89,7 +89,7 @@ export function ExerciseCard({
             Conexões:
           </span>
           {exercise.linkedChapterIds.map((chId) => {
-            const outline = CHAPTER_OUTLINE_BY_ID[chId];
+            const linkedChapter = CHAPTER_BY_ID[chId];
             return (
               <button
                 key={chId}
@@ -97,7 +97,7 @@ export function ExerciseCard({
                 onClick={() => onSelectChapter(chId)}
                 className="text-xs font-mono px-2 py-0.5 rounded-md border border-stone-200 bg-[#FAF8F5] hover:border-amber-700 text-stone-700 dark:border-[#3A342E] dark:bg-[#24201C] dark:hover:border-amber-500 dark:text-stone-300 transition-colors"
               >
-                {outline ? `Cap. ${outline.number} • ${outline.title}` : chId}
+                {linkedChapter ? `${linkedChapter.code} • ${linkedChapter.title}` : chId}
               </button>
             );
           })}

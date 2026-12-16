@@ -5,28 +5,33 @@
 
 A premissa central é que teoria e instrumento não devem ser estudados em blocos separados: todo conceito teórico apresentado no texto vira imediatamente uma visualização sonora no braço virtual e um exercício físico no violão real.
 
-## 2. Filosofia Editorial e Tom de Voz
+## 2. Arquitetura Pedagógica: Volumes → Capítulos (`core` vs `deep-dive`)
+O livro é organizado em **4 Partes** e **10 Volumes temáticos**. Cada Volume contém:
+* **1 Capítulo Essencial (`kind: 'core'`, código `X.1`):** traz os conceitos indispensáveis para o aluno tocar, compreender e avançar sem gargalos.
+* **0 ou mais Capítulos de Aprofundamento Técnico (`kind: 'deep-dive'`, códigos `X.2`, `X.3`, `X.4`):** exploram acústica aplicada, física da consonância, geometria avançada de inversões, modos derivados, escalas simétricas, harmonia não-tercial, polirritmia e contraponto/chord melody.
+
+Na barra lateral, o leitor alterna livremente entre a **Trilha Essencial** (apenas capítulos `core`) e a **Biblioteca Completa** (expande todos os aprofundamentos), com barras de progresso independentes para não travar quem deseja fluidez na primeira leitura.
+
+## 3. Filosofia Editorial e Padrão Obrigatório em 3 Tempos
 A interface e a escrita devem parecer um **livro digital bem editado** (como um manual técnico moderno), e nunca um aplicativo gamificado raso ou uma lista solta de dicas.
 
-* **Texto corrido e denso na medida certa:** parágrafos bem construídos, diretos, sem enrolação ou preenchimento motivacional vazio.
-* **Linguagem técnica acessível:** usar nomenclatura real da música (tônica, semitom, trítono, condução de vozes, *shell voicing*, empréstimo modal), nunca infantilizar termos.
-* **Aprofundamento sob demanda:** manter o fluxo principal enxuto e objetivo; detalhes mais densos (física das frequências, série harmônica, exceções harmônicas) devem ficar em caixas expansíveis de **"Aprofundamento Técnico"**.
-* **Ponte explícita para o instrumento físico:** nas seções práticas, descrever claramente postura, posicionamento de dedos, o que observar no som e como treinar com o metrônomo.
+Todo capítulo e todo conceito principal deve obedecer ao **padrão editorial de 3 tempos**:
+1. **O Problema Musical (Por que aprender isso?):** antes da regra teórica, explicitar o problema real que o violonista resolve (ex: por que 5 moldes CAGED evitam decorar centenas de acordes; por que inversões criam baixos melódicos sem saltos no braço; por que `♭VI` e `♭VII` trazem peso épico).
+2. **A Mecânica (Teoria + Laboratório):** texto corrido direto, preciso e técnico (sem infantilização de termos como tônica, semitom, trítono, condução de vozes, *shell voicing* ou empréstimo modal), enriquecido por termos clicáveis (`{{term:...}}`) e laboratórios interativos logo abaixo.
+3. **Aplicação Real (Quando e onde usar):** situações concretas, sonoridades e gêneros onde o conceito é aplicado na música real (`whenToUse` no cabeçalho editorial e blocos `practical-context` ao longo da leitura).
 
-## 3. Pilares da Experiência de Estudo
+## 4. Pilares da Experiência de Estudo
 O conteúdo é organizado em **três camadas interligadas**:
 
-1. **Trilha Principal (Progressiva em Espiral):** 10 capítulos divididos em 4 partes (do básico ao avançado). Ritmo, harmonia e domínio do braço evoluem juntos para que a técnica das mãos acompanhe o entendimento teórico.
-2. **Dossiês de Gênero (Laboratórios de Estilo):** seções independentes dedicadas a gêneros musicais específicos (ex: Rock Progressivo, Bossa Nova, Blues, Folk/Pop).
-   * **Reuso bidirecional:** exercícios e progressões dos dossiês carregam tags ligando-os aos capítulos da trilha principal (ex: `Cap. 9 • Empréstimo Modal`), aparecendo como "Desafios Aplicados" na trilha. Inversamente, cada dossiê lista seus pré-requisitos teóricos com links diretos para os capítulos.
-   * **Direitos autorais e didática:** não transcrever cifras ou tablaturas completas de músicas comerciais. Disserte sobre a engenharia harmônica/rítmica da faixa (progressão, fórmula de compasso, *voicing* típico) indicando artistas e trechos para o aluno ouvir e analisar.
+1. **Trilha Principal (Volumes 1 a 10):** evolução em espiral onde ritmo, harmonia e domínio do braço crescem juntos. Todo capítulo essencial termina com um bloco de **Treino Auditivo** contextualizado ao tema do volume.
+2. **Dossiês de Gênero (Laboratórios de Estilo):** seções independentes dedicadas a gêneros musicais específicos (ex: Rock Progressivo, Bossa Nova, Blues, Folk/Pop) com referências bidirecionais aos Volumes e sem violação de direitos autorais.
 3. **Camada Transversal (Apoio Constante):**
-   * **Dicionário Técnico Integrado:** termos técnicos no meio do texto corrido são interativos (destaque sutil sublinhado). Ao passar o mouse (*hover*) ou clicar, abre um *tooltip* com: definição curta, símbolo musical (`♯`, `♭`, `Δ7`, `ø`, `♭5`), fórmula/regra e botão para **ouvir o exemplo sonoro**. Todos os termos também existem em uma página de Dicionário pesquisável e filtrável por área (`Harmonia`, `Ritmo`, `Braço`, `Técnica`).
-   * **Laboratórios Embutidos:** o braço interativo, o Raio-X de acordes e o metrônomo aparecem no meio do capítulo **já pré-configurados** para o assunto daquele parágrafo.
+   * **Dicionário Técnico Integrado:** termos técnicos no meio do texto corrido abrem *tooltips* com definição curta, símbolo musical, fórmula e exemplo sonoro real, além da página pesquisável do Dicionário.
+   * **Laboratórios Embutidos:** braço interativo, Raio-X de acordes, Ciclo das Quintas, comparador de intervalos, player de progressões, treino auditivo e metrônomo aparecem no meio do capítulo já pré-configurados para o parágrafo.
 
-## 4. Diretrizes de Interface (UI/UX)
+## 5. Diretrizes de Interface (UI/UX)
 * **Dois temas obrigatórios:**
-  * **Modo Papel (Claro):** fundo off-white/creme quente, tipografia serifada para corpo de leitura + sans-serif limpa para controles + monospace para cifras, BPM e fórmulas.
-  * **Modo Estúdio (Escuro):** alto contraste confortável para praticar à noite com o violão no colo.
-* **Zero poluição visual:** manter coluna de leitura confortável (`max-width: 740px`–`820px` para texto), com componentes interativos podendo expandir ligeiramente para dar respiro ao braço de 6 cordas.
-* **Persistência local:** salvar progresso de leitura, checklist de exercícios concluídos e preferência de tema em `localStorage`.
+  * **Modo Papel (Claro):** fundo off-white/creme quente (`#FAF8F5`), tipografia serifada para corpo de leitura + sans-serif limpa para controles + monospace para cifras, BPM e fórmulas.
+  * **Modo Estúdio (Escuro):** alto contraste confortável para praticar à noite com o violão no colo (`#141210`).
+* **Zero poluição visual:** coluna de leitura confortável (`max-width: 820px`), com laboratórios interativos expansíveis.
+* **Persistência local:** progresso separado para Capítulos Essenciais, Aprofundamentos Concluídos, Treinos Auditivos, checklists de exercícios, modo de trilha na sidebar e tema em `localStorage`.

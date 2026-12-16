@@ -27,6 +27,14 @@ export const TIME_SIGNATURE_PRESETS: Record<string, TimeSignatureConfig> = {
     label: '6/8 (Composto)',
     groupHint: '3 + 3'
   },
+  '12/8': {
+    presetKey: '12/8',
+    numerator: 12,
+    denominator: 8,
+    accents: [2, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0],
+    label: '12/8 (Composto)',
+    groupHint: '3 + 3 + 3 + 3'
+  },
   '5/4': {
     presetKey: '5/4',
     numerator: 5,

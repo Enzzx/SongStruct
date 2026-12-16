@@ -6,11 +6,13 @@ import {
   Compass,
   Layers,
   Moon,
+  Sparkles,
   Sun,
   X
 } from 'lucide-react';
-import { BOOK_OUTLINE } from '../../data/bookOutline';
+import { VOLUME_PARTS } from '../../data/volumes';
 import type { AppRoute } from '../../hooks/useHashRoute';
+import type { SidebarTrackMode } from '../../hooks/useLocalProgress';
 
 interface SidebarProps {
   dark: boolean;
@@ -20,8 +22,14 @@ interface SidebarProps {
   onCloseSidebar: () => void;
   onSelectChapter: (chapterId: string) => void;
   onNavigate: (route: AppRoute) => void;
+  sidebarTrackMode: SidebarTrackMode;
+  onChangeTrackMode: (mode: SidebarTrackMode) => void;
   completedChapters: string[];
-  totalChecklistDone: number;
+  completedCoreCount: number;
+  totalCoreCount: number;
+  completedCoreEarCount: number;
+  completedDeepDiveCount: number;
+  totalDeepDiveCount: number;
 }
 
 export function Sidebar({
@@ -32,8 +40,14 @@ export function Sidebar({
   onCloseSidebar,
   onSelectChapter,
   onNavigate,
+  sidebarTrackMode,
+  onChangeTrackMode,
   completedChapters,
-  totalChecklistDone
+  completedCoreCount,
+  totalCoreCount,
+  completedCoreEarCount,
+  completedDeepDiveCount,
+  totalDeepDiveCount
 }: SidebarProps) {
   const isRouteActive = (target: AppRoute): boolean => {
     if (route.kind !== target.kind) return false;
@@ -49,6 +63,9 @@ export function Sidebar({
     return route.kind === 'dictionary' && target.kind === 'dictionary';
   };
 
+  const essentialProgressPct =
+    totalCoreCount > 0 ? Math.round((completedCoreCount / totalCoreCount) * 100) : 0;
+
   return (
     <>
       {sidebarOpen && (
@@ -59,87 +76,188 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 border-r overflow-y-auto transition-transform duration-200 flex flex-col bg-[#F4F0E8] border-[#E5DDD0] dark:bg-[#191613] dark:border-[#2D2823] ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-80 shrink-0 border-r overflow-y-auto transition-transform duration-200 flex flex-col bg-[#F4F0E8] border-[#E5DDD0] dark:bg-[#191613] dark:border-[#2D2823] ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-5 border-b border-stone-500/15 flex items-center justify-between">
-          <div>
-            <div className="font-serif font-bold text-xl tracking-tight">Cordas &amp; Teoria</div>
-            <div className="text-[11px] font-mono opacity-65">
-              {dark ? 'Modo Estúdio' : 'Modo Papel'} • {totalChecklistDone} itens praticados
+        <div className="p-5 border-b border-stone-500/15 space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="font-serif font-bold text-xl tracking-tight">Cordas &amp; Teoria</div>
+              <div className="text-[11px] font-mono opacity-65">
+                {dark ? 'Modo Estúdio' : 'Modo Papel'} • 10 Volumes
+              </div>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="hidden lg:inline-flex p-2 rounded-lg hover:bg-stone-500/10"
+                title={dark ? 'Mudar para Modo Papel (Claro)' : 'Mudar para Modo Estúdio (Escuro)'}
+                aria-label={dark ? 'Mudar para Modo Papel' : 'Mudar para Modo Estúdio'}
+              >
+                {dark ? (
+                  <Sun className="w-4 h-4 text-amber-400" />
+                ) : (
+                  <Moon className="w-4 h-4 text-stone-700" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={onCloseSidebar}
+                className="lg:hidden p-2 rounded-lg hover:bg-stone-500/10"
+                aria-label="Fechar menu"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
           </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="hidden lg:inline-flex p-2 rounded-lg hover:bg-stone-500/10"
-              title={dark ? 'Mudar para Modo Papel (Claro)' : 'Mudar para Modo Estúdio (Escuro)'}
-              aria-label={dark ? 'Mudar para Modo Papel' : 'Mudar para Modo Estúdio'}
-            >
-              {dark ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-stone-700" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={onCloseSidebar}
-              className="lg:hidden p-2 rounded-lg hover:bg-stone-500/10"
-              aria-label="Fechar menu"
-            >
-              <X className="w-4 h-4" />
-            </button>
+
+          {/* Progresso separado: Trilha Essencial vs Aprofundamentos */}
+          <div className="p-3 rounded-xl border bg-white/75 border-[#E5DDD0] dark:bg-[#211D19] dark:border-[#332D27] space-y-2">
+            <div className="flex items-center justify-between text-[11px] font-mono">
+              <span className="font-semibold">Trilha Essencial</span>
+              <span>
+                {completedCoreCount}/{totalCoreCount} ({essentialProgressPct}%)
+              </span>
+            </div>
+            <div className="h-1.5 rounded-full overflow-hidden bg-stone-200 dark:bg-[#2F2923]">
+              <div
+                className="h-full bg-amber-600 dark:bg-amber-500 transition-[width] duration-300"
+                style={{ width: `${essentialProgressPct}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between text-[10px] font-mono opacity-75">
+              <span>Ouvido: {completedCoreEarCount}/{totalCoreCount}</span>
+              <span>
+                Aprofundamentos: {completedDeepDiveCount}/{totalDeepDiveCount}
+              </span>
+            </div>
           </div>
         </div>
 
         <nav className="p-4 space-y-6 flex-1 text-sm">
-          {/* Trilha Principal */}
+          {/* Alternador Trilha Essencial vs Biblioteca Completa */}
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider opacity-60 font-bold px-2 mb-2">
-              Trilha Principal (Livro)
+            <div className="text-[11px] font-mono uppercase tracking-wider opacity-60 font-bold px-1 mb-2">
+              Volumes &amp; Capítulos
             </div>
-            <div className="space-y-4">
-              {BOOK_OUTLINE.map((group) => (
-                <div key={group.part}>
-                  <div className="px-2 text-[11px] font-semibold text-amber-800 dark:text-amber-400 mb-1">
+
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl border bg-white/60 border-[#E5DDD0] dark:bg-[#141210] dark:border-[#2D2823] mb-4">
+              <button
+                type="button"
+                onClick={() => onChangeTrackMode('essential')}
+                className={`text-[11px] font-semibold py-1.5 px-2 rounded-lg transition-colors ${
+                  sidebarTrackMode === 'essential'
+                    ? 'bg-amber-700 text-white dark:bg-amber-600'
+                    : 'opacity-70 hover:opacity-100'
+                }`}
+              >
+                Trilha Essencial
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeTrackMode('complete')}
+                className={`text-[11px] font-semibold py-1.5 px-2 rounded-lg transition-colors ${
+                  sidebarTrackMode === 'complete'
+                    ? 'bg-amber-700 text-white dark:bg-amber-600'
+                    : 'opacity-70 hover:opacity-100'
+                }`}
+              >
+                Biblioteca Completa
+              </button>
+            </div>
+
+            <div className="space-y-5">
+              {VOLUME_PARTS.map((group) => (
+                <div key={group.part} className="space-y-2.5">
+                  <div className="px-2 text-[11px] font-semibold text-amber-800 dark:text-amber-400">
                     {group.part} — {group.title}
                   </div>
-                  <ul className="space-y-0.5">
-                    {group.chapters.map((ch) => {
-                      const active = isRouteActive({ kind: 'chapter', chapterId: ch.id });
-                      const done = completedChapters.includes(ch.id);
+
+                  <div className="space-y-2.5">
+                    {group.volumes.map((volume) => {
+                      const visibleChapters =
+                        sidebarTrackMode === 'essential'
+                          ? volume.chapters.filter((c) => c.kind === 'core')
+                          : volume.chapters;
+
                       return (
-                        <li key={ch.id}>
-                          <button
-                            type="button"
-                            onClick={() => onSelectChapter(ch.id)}
-                            className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors ${
-                              active
-                                ? 'bg-amber-700 dark:bg-amber-600 text-white font-semibold'
-                                : 'hover:bg-stone-500/10'
-                            }`}
-                          >
-                            <span className="truncate flex items-center gap-1.5">
-                              <span className="font-mono text-xs opacity-75">{ch.number}.</span>
-                              <span className="truncate">{ch.title}</span>
+                        <div key={volume.id} className="space-y-0.5">
+                          <div className="px-2 text-[11px] font-mono uppercase tracking-wide opacity-60 flex items-center justify-between">
+                            <span className="truncate">
+                              Vol. {volume.number} • {volume.title}
                             </span>
-                            {done ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                            ) : (
-                              ch.status === 'roadmap' && (
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 bg-stone-200/80 text-stone-600 dark:bg-stone-800 dark:text-stone-400">
-                                  Roteiro
-                                </span>
-                              )
-                            )}
-                          </button>
-                        </li>
+                          </div>
+                          <ul className="space-y-0.5">
+                            {visibleChapters.map((ch) => {
+                              const active = isRouteActive({
+                                kind: 'chapter',
+                                chapterId: ch.id
+                              });
+                              const done = completedChapters.includes(ch.id);
+                              const isDeepDive = ch.kind === 'deep-dive';
+
+                              return (
+                                <li key={ch.id}>
+                                  <button
+                                    type="button"
+                                    onClick={() => onSelectChapter(ch.id)}
+                                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors ${
+                                      isDeepDive ? 'pl-4 text-[13px]' : ''
+                                    } ${
+                                      active
+                                        ? 'bg-amber-700 dark:bg-amber-600 text-white font-semibold'
+                                        : 'hover:bg-stone-500/10'
+                                    }`}
+                                  >
+                                    <span className="truncate flex items-center gap-1.5">
+                                      <span className="font-mono text-[11px] opacity-80 shrink-0">
+                                        {ch.code}
+                                      </span>
+                                      <span className="truncate">{ch.title}</span>
+                                    </span>
+
+                                    <span className="flex items-center gap-1 shrink-0">
+                                      {done && (
+                                        <CheckCircle2
+                                          className={`w-3.5 h-3.5 ${
+                                            active
+                                              ? 'text-white'
+                                              : 'text-emerald-600 dark:text-emerald-400'
+                                          }`}
+                                        />
+                                      )}
+                                      {sidebarTrackMode === 'complete' && (
+                                        <span
+                                          className={`text-[9px] font-mono px-1.5 py-0.5 rounded uppercase ${
+                                            active
+                                              ? 'bg-white/20 text-white'
+                                              : isDeepDive
+                                              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                              : 'bg-stone-200/80 text-stone-700 dark:bg-stone-800 dark:text-stone-300'
+                                          }`}
+                                        >
+                                          {isDeepDive ? (
+                                            <span className="inline-flex items-center gap-0.5">
+                                              <Sparkles className="w-2.5 h-2.5" />
+                                              Aprof.
+                                            </span>
+                                          ) : (
+                                            'Essencial'
+                                          )}
+                                        </span>
+                                      )}
+                                    </span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
                       );
                     })}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>

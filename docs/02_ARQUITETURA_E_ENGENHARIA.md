@@ -1,193 +1,109 @@
 # Arquitetura de Software e Especificação Técnica
 
 ## 1. Stack Recomendada
-* **Core:** Vite + React 18+ + TypeScript (strict mode)
-* **Estilização:** Tailwind CSS (com variáveis CSS para alternância Modo Papel / Modo Estúdio)
+* **Core:** Vite + React 18/19 + TypeScript (`strict: true`)
+* **Estilização:** Tailwind CSS v4 (com variáveis CSS para alternância Modo Papel / Modo Estúdio)
 * **Ícones:** `lucide-react`
-* **Áudio:** Web Audio API nativa (sem dependência obrigatória de bibliotecas externas pesadas de samples)
-* **Roteamento:** React Router (ou estado estruturado com hash/URL limpa para links diretos entre capítulos, dossiês e termos do dicionário)
-* **Exportação complementar (fase futura):** geração de Cheat Sheet / Guia de Bolso em PDF (CSS `@media print` otimizado ou gerador dedicado)
+* **Áudio:** Web Audio API nativa (Karplus-Strong + Lookahead Scheduler)
+* **Roteamento:** estado sincronizado com hash (`#/vol-01-core`, `#/dossie/...`, `#/dicionario/...`, `#/ferramentas/...`)
 
 ## 2. Princípio Arquitetural: Motor Orientado a Dados
-A aplicação deve separar completamente o **motor (engine)** do **conteúdo**. Adicionar o Capítulo 7 ou um novo Dossiê de Bossa Nova deve exigir apenas a criação de arquivos em `src/data/`, sem modificar a lógica dos componentes principais.
+A aplicação separa completamente o **motor (engine)** do **conteúdo**. Os livros são organizados em **Volumes** (`src/data/volumes/vol01.ts`..`vol10.ts`), cada um reunindo 1 capítulo essencial (`kind: 'core'`) e 0 ou mais capítulos de aprofundamento técnico (`kind: 'deep-dive'`).
 
-### Estrutura de Pastas Sugerida
+### Estrutura de Pastas
 ```text
 src/
 ├── audio/
-│   ├── AudioEngine.ts         # Singleton do AudioContext, master gain e desbloqueio por gesto do usuário
-│   ├── GuitarSynth.ts         # Síntese de corda dedilhada (Karplus-Strong ou oscilador filtrado + ADSR)
-│   ├── MetronomeEngine.ts     # Lookahead scheduler de alta precisão (suporte a compassos ímpares)
-│   └── musicTheory.ts         # Conversão MIDI <-> Hz, cálculo de notas, intervalos, escalas e afinações
+│   ├── AudioEngine.ts             # Singleton do AudioContext, master gain e compressor
+│   ├── GuitarSynth.ts             # Síntese Karplus-Strong com atraso fracionário + filtro acústico
+│   ├── MetronomeEngine.ts         # Lookahead scheduler de alta precisão (4/4, 3/4, 6/8, 12/8, 5/4, 7/8)
+│   ├── ProgressionScheduler.ts    # Agendador lookahead para loop de progressões harmônicas
+│   └── musicTheory.ts             # Conversão MIDI <-> Hz, intervalos, escalas e fórmulas de compasso
 ├── components/
-│   ├── layout/                # Sidebar, Header, ThemeToggle, ReadingProgress
-│   ├── reader/                # Renderizador de blocos de capítulo, TermTooltip (hover), DeepDiveBox
+│   ├── layout/                    # Sidebar (Trilha Essencial / Biblioteca Completa), MobileHeader, ReadingProgress
+│   ├── reader/                    # ChapterRenderer, RichText, TermTooltip, DeepDiveBox, ExerciseCard
 │   ├── labs/
-│   │   ├── InteractiveFretboard.tsx   # Braço 6 cordas x 12-15 trastes clicável com filtros
-│   │   ├── ChordXRay.tsx              # Diagrama de acorde com funções (T, 3ª, 5ª, 7ª) + strum/arpeggio
-│   │   ├── MetronomeWidget.tsx        # Controle de BPM, acentuação e agrupamentos (ex: 7/8 = 2+2+3)
-│   │   ├── IntervalComparator.tsx     # Comparador auditivo de semitons/intervalos
+│   │   ├── InteractiveFretboard.tsx   # Braço 6 cordas x 12-15 trastes clicável com afinações e quiz
+│   │   ├── ChordXRay.tsx              # Diagrama SVG de acorde com funções (T, 3ª, 5ª, 7ª) + strum/arpeggio
+│   │   ├── MetronomeWidget.tsx        # Controle de BPM, tap tempo e agrupamentos ímpares/compostos
+│   │   ├── IntervalComparator.tsx     # Comparador auditivo melódico/harmônico
 │   │   ├── ProgressionPlayer.tsx      # Player de progressões harmônicas em loop
 │   │   ├── EarTrainingWidget.tsx      # Treino auditivo configurável por dados ao final de cada capítulo
 │   │   └── CircleOfFifthsWidget.tsx   # Ciclo das Quintas interativo em SVG com armaduras e campo harmônico
-│   └── dictionary/            # Índice pesquisável e filtros por categoria
+│   ├── dossier/                   # DossierRenderer
+│   └── dictionary/                # DictionaryPage (índice pesquisável e filtros por categoria)
 ├── data/
-│   ├── glossary.ts            # Dicionário técnico completo
-│   ├── tunings.ts             # Afinações (Standard, Drop D, DADGAD, etc.)
-│   ├── chapters/              # cap01.ts, cap02.ts ... cap10.ts
-│   └── dossiers/              # progRock.ts, folkPop.ts, bossaNova.ts ...
+│   ├── glossary.ts                # Dicionário técnico completo
+│   ├── tunings.ts                 # Afinações (Standard, Drop D, DADGAD, Open D, Open G)
+│   ├── circleOfFifths.ts          # 12 tonalidades, armaduras e campo harmônico diatônico
+│   ├── volumes/                   # vol01.ts .. vol10.ts + index.ts
+│   └── dossiers/                  # progRock.ts ...
 ├── hooks/
-│   └── useLocalProgress.ts    # Persistência em localStorage
+│   ├── useHashRoute.ts            # Navegação por hash com fallback para IDs legados
+│   ├── useLocalProgress.ts        # Persistência separada (core vs deep-dive, checklists, ear training, tema)
+│   └── useMetronome.ts            # Wrapper React do MetronomeEngine
 └── types/
-    └── curriculum.ts          # Interfaces TypeScript centrais
+    └── curriculum.ts              # Interfaces TypeScript centrais
 ```
 
-## 3. Requisitos do Motor de Áudio (`src/audio/`)
-
-### 3.1. Síntese de Violão (`GuitarSynth.ts`)
-* Deve soar organicamente próximo a um violão acústico (evitar ondas senoidais puras sem envelope).
-* **Abordagem recomendada:** algoritmo **Karplus-Strong** (buffer de ruído filtrado por passa-baixa com linha de atraso proporcional à frequência) ou síntese subtrativa com harmônicos triangulares/dente-de-serra + filtro passa-baixa dinâmico (envelope de brilho no ataque) + decay natural.
-* **Suporte a modos de execução:**
-  * `playNote(midiNote, duration, velocity)` — nota isolada.
-  * `playChord(midiNotes[], mode: 'strum-down' | 'strum-up' | 'arpeggio', spreadMs)` — rasgueio com leve atraso entre cordas (20–35ms) para realismo.
-* **Mapeamento de frequência:** `freq = 440 * Math.pow(2, (midi - 69) / 12)`.
-
-### 3.2. Metrônomo de Alta Precisão (`MetronomeEngine.ts`)
-* **Proibido usar `setInterval` direto para disparar som** (causa jitter perceptível).
-* Implementar o padrão **Lookahead Scheduler** de Chris Wilson: um timer JS leve (`25ms`) agenda os cliques no futuro usando `audioContext.currentTime` com janela de `100ms`.
-* **Suporte obrigatório a compassos compostos e ímpares:**
-  * Receber fórmula (`numerator`, `denominator`) e padrão de acentuação explícito (`accents: number[]`), ex.:
-    * `4/4` → `[2, 0, 1, 0]` (2 = forte, 1 = médio, 0 = fraco)
-    * `7/8 (2+2+3)` → `[2, 0, 1, 0, 1, 0, 0]`
-    * `5/4 (3+2)` → `[2, 0, 0, 1, 0]`
-* Emitir callback sincronizado para animação visual dos pulsos na UI.
+## 3. Navegação e Progresso na Sidebar
+* **Alternador de Trilha (`sidebarTrackMode`):**
+  * `essential` (**Trilha Essencial**): exibe apenas os capítulos `core` (`1.1` a `10.1`).
+  * `complete` (**Biblioteca Completa**): exibe todos os Volumes expandidos com seus respectivos capítulos `core` e `deep-dive` (identificados por badge `Essencial` vs `Aprof.`).
+* **Progresso Independente (`useLocalProgress`):**
+  * A barra de progresso principal mede a conclusão dos **10 Capítulos Essenciais (`core`)** e dos treinos auditivos da trilha essencial.
+  * Os capítulos `deep-dive` possuem contador separado de **Aprofundamentos Concluídos**.
 
 ## 4. Schemas de Dados Principais (`src/types/curriculum.ts`)
 
 ```ts
-export type TheoryCategory = 'harmonia' | 'ritmo' | 'braco' | 'tecnica' | 'acustica';
+export type TheoryCategory = 'acustica' | 'braco' | 'harmonia' | 'ritmo' | 'tecnica';
+export type ChapterKind = 'core' | 'deep-dive';
 
-export interface GlossaryTerm {
-  id: string;                 // ex: "tritono", "semitom", "shell-voicing"
-  term: string;               // Nome exibido
-  symbol?: string;            // ex: "♭5 / ♯4", "Δ7", "ø"
-  category: TheoryCategory;
-  shortDefinition: string;    // Texto curto para o tooltip em hover
-  fullExplanation: string;    // Texto completo para a página do Dicionário
-  formula?: string;           // ex: "1 - 3 - 5 - 7" ou "6 semitons"
-  audioExample?: {
-    type: 'note' | 'interval' | 'chord' | 'scale';
-    midiNotes: number[];
-    label: string;
-  };
-  relatedChapterId?: string;
+export interface WhenToUseItem {
+  context: string;
+  example: string;
 }
 
-export interface FretboardPreset {
-  tuningId: string;           // default: 'standard' (E2 A2 D3 G3 B3 E4)
-  frets?: number;             // default: 12
-  highlightNotes?: string[];  // ex: ['C', 'D', 'E', 'F', 'G', 'A', 'B']
-  rootNote?: string;          // Destaque visual para a tônica
-  showIntervals?: boolean;    // Exibir grau/intervalo em vez do nome da nota
-  lockedPositions?: Array<{ string: number; fret: number; finger?: string; role?: string }>;
-}
-
-export interface CrossReferenceExercise {
-  id: string;
-  title: string;
-  description: string;
-  difficulty: 'iniciante' | 'intermediario' | 'avancado';
-  linkedChapterIds: string[]; // Permite reutilizar este exercício dentro dos capítulos
-  sourceDossierId?: string;   // Se veio de um Dossiê de Gênero
-  bpmRange: [number, number];
-  timeSignature: { numerator: number; denominator: number; accents: number[]; label?: string };
-  tabSnippet?: string[];      // Representação compacta de 6 linhas (e B G D A E)
-  practiceChecklist: string[];
-}
-
-export type EarTrainingMode = 'interval' | 'chord-quality' | 'scale-mode' | 'open-string';
-
-export interface EarTrainingPoolItem {
-  id: string;
-  label: string;
-  shortTag?: string;
-  semitoneOffsets?: number[];
-  midiNotes?: number[];
-  explanation: string;
-}
-
-export interface EarTrainingPreset {
-  id: string;
-  title?: string;
-  subtitle?: string;
-  mode: EarTrainingMode;
-  pool: EarTrainingPoolItem[];
-  questionsPerRound?: number; // padrão: 5
-  allowRootRandomization: boolean;
-  rootMidiRange?: [number, number];
-  defaultPlayback?: 'separated' | 'together';
-}
-
-export interface CircleOfFifthsPreset {
-  title?: string;
-  initialKeyId?: string;
-  showMinorRing?: boolean;
-  showHarmonicField?: boolean;
-}
-
-export interface ChapterBlock {
-  type:
-    | 'prose'
-    | 'deep-dive'
-    | 'fretboard'
-    | 'chord-xray'
-    | 'metronome'
-    | 'progression'
-    | 'interval-comparator'
-    | 'ear-training'
-    | 'circle-of-fifths'
-    | 'exercise'
-    | 'linked-dossier-challenge';
-  content?: string;           // Suporta sintaxe de marcação de termo: {{term:semitom|semitom}}
-  title?: string;
-  preset?: unknown;
-  exerciseId?: string;
-}
-
-export interface Chapter {
-  id: string;                 // ex: "cap-01"
-  number: number;
-  part: 1 | 2 | 3 | 4;
+export interface VolumeChapter {
+  id: string;                 // ex: "vol-01-core", "vol-01-acustica"
+  volumeId: string;           // ex: "vol-01"
+  code: string;               // ex: "1.1", "1.2", "1.3"
+  kind: ChapterKind;
   title: string;
   subtitle: string;
-  estimatedStudyDays: string; // ex: "5 a 7 dias"
+  estimatedStudyDays: string;
   categories: TheoryCategory[];
+  whyItMatters: string;       // O Problema Musical (Por que aprender isso?)
+  whenToUse: WhenToUseItem[]; // Onde e quando usar na música real
   blocks: ChapterBlock[];
 }
 
-export interface GenreDossier {
-  id: string;                 // ex: "rock-progressivo"
-  name: string;
-  tagline: string;
-  prerequisiteChapterIds: string[];
-  theoreticalDNA: Array<{ title: string; summary: string; linkedChapterId: string }>;
-  idiomaticTechniques: Array<{ name: string; description: string }>;
-  progressions: Array<{
-    id: string;
-    name: string;
-    chords: Array<{ label: string; midiNotes: number[]; beats: number }>;
-    bpm: number;
-    timeSignature: { numerator: number; denominator: number; accents: number[] };
-    analysis: string;
-  }>;
-  listeningReferences: Array<{
-    artist: string;
-    track: string;
-    focus: string;            // O que ouvir e analisar (sem violar direitos autorais)
-  }>;
-  exercises: CrossReferenceExercise[];
+export interface Volume {
+  id: string;                 // ex: "vol-01"
+  number: number;             // 1 a 10
+  part: 1 | 2 | 3 | 4;
+  partTitle: string;
+  title: string;
+  subtitle: string;
+  chapters: VolumeChapter[];  // Sempre 1 'core' primeiro + 0 ou mais 'deep-dive'
 }
+
+export type ChapterBlock =
+  | { type: 'prose'; heading?: string; paragraphs: string[] }
+  | { type: 'callout'; label?: string; title: string; items: string[] }
+  | { type: 'practical-context'; label?: string; title: string; items: WhenToUseItem[] }
+  | { type: 'deep-dive'; title: string; paragraphs: string[]; formula?: string }
+  | { type: 'interval-comparator'; title?: string; items: IntervalComparatorItem[] }
+  | { type: 'fretboard'; preset: FretboardPreset }
+  | { type: 'chord-xray'; title?: string; chords: ChordDiagramData[] }
+  | { type: 'metronome'; title?: string; defaultBpm: number; timeSignature: TimeSignatureConfig; compact?: boolean }
+  | { type: 'progression'; title?: string; progressions: ProgressionData[] }
+  | { type: 'ear-training'; preset: EarTrainingPreset }
+  | { type: 'circle-of-fifths'; preset?: CircleOfFifthsPreset }
+  | { type: 'exercise'; exerciseId: string; exercise?: CrossReferenceExercise }
+  | { type: 'linked-dossier-challenge'; dossierId: string; title: string; description: string; ctaLabel: string };
 ```
 
 ## 5. Sintaxe de Termos no Texto Corrido
-No campo `content` dos blocos de texto, usar um parser leve para transformar marcações como `{{term:semitom}}` ou `{{term:tritono|trítono}}` automaticamente no componente `<TermTooltip termId="..."/>`, garantindo fonte única de verdade no `glossary.ts`.
+No campo `paragraphs` e descrições, o parser [termParser.ts](file:///home/ghostshell/Área%20de%20trabalho/songStruct/src/utils/termParser.ts) transforma marcações `{{term:id}}` e `{{term:id|rótulo}}` em `<TermTooltip />`, garantindo integridade referencial com `glossary.ts`.

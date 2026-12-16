@@ -1,4 +1,10 @@
 export type TheoryCategory = 'acustica' | 'braco' | 'harmonia' | 'ritmo' | 'tecnica';
+export type ChapterKind = 'core' | 'deep-dive';
+
+export interface WhenToUseItem {
+  context: string;
+  example: string;
+}
 
 export interface AudioExample {
   type: 'note' | 'interval' | 'chord' | 'scale' | 'rhythm';
@@ -58,6 +64,7 @@ export interface FretboardPreset {
   tuningId?: string;
   frets?: number;
   initialPresetKey?: string;
+  customPresetLabel?: string;
   highlightNotes?: string[];
   rootNote?: string;
   showIntervals?: boolean;
@@ -195,6 +202,12 @@ export type ChapterBlock =
       items: string[];
     }
   | {
+      type: 'practical-context';
+      label?: string;
+      title: string;
+      items: WhenToUseItem[];
+    }
+  | {
       type: 'deep-dive';
       title: string;
       paragraphs: string[];
@@ -247,32 +260,35 @@ export type ChapterBlock =
       ctaLabel: string;
     };
 
-export interface Chapter {
+export interface VolumeChapter {
+  id: string;
+  volumeId: string;
+  code: string;
+  kind: ChapterKind;
+  title: string;
+  subtitle: string;
+  estimatedStudyDays: string;
+  categories: TheoryCategory[];
+  whyItMatters: string;
+  whenToUse: WhenToUseItem[];
+  blocks: ChapterBlock[];
+}
+
+export interface Volume {
   id: string;
   number: number;
   part: 1 | 2 | 3 | 4;
   partTitle: string;
   title: string;
   subtitle: string;
-  estimatedStudyDays: string;
-  categories: TheoryCategory[];
-  blocks: ChapterBlock[];
+  chapters: VolumeChapter[];
 }
 
-export interface ChapterOutlineItem {
-  id: string;
-  number: number;
-  title: string;
-  status: 'active' | 'roadmap';
-  theory: string;
-  practice: string;
-}
-
-export interface BookPartOutline {
+export interface VolumePartGroup {
   part: string;
   partNumber: 1 | 2 | 3 | 4;
   title: string;
-  chapters: ChapterOutlineItem[];
+  volumes: Volume[];
 }
 
 export interface GenreDossier {
